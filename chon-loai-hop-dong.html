@@ -1,0 +1,1412 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chọn Loại Hợp Đồng</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* Layout: cột trái là bộ câu hỏi theo 6 nhóm, cột phải là kết luận cập nhật trực tiếp; điện thoại xếp dọc, thanh kết luận dính đáy. */
+:root{
+  --bg:#f3f6f7; --surface:#ffffff; --surface2:#eaf0f2; --fg:#14232b; --muted:#566872; --line:#d3dce0;
+  --accent:#0a5c6b; --accent-fg:#ffffff; --accent-soft:#d9edf0;
+  --ld:#1b4f93; --ld-soft:#dfe9f7; --ds:#0b7a5c; --ds-soft:#d8f0e8; --gray:#8a5a00; --gray-soft:#fbefd0;
+  --danger:#b3261e; --danger-soft:#fbe4e1; --warn:#8a5a00; --warn-soft:#fbefd0; --ok:#17703f; --ok-soft:#dcf1e4;
+  --font-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1a1f; --surface:#15262d; --surface2:#1c3139; --fg:#e6eef1; --muted:#9db0b8; --line:#2b424b;
+  --accent:#58c2d4; --accent-fg:#06222a; --accent-soft:#143a44;
+  --ld:#8db8f5; --ld-soft:#17304f; --ds:#5fd1ac; --ds-soft:#10372c; --gray:#f0c15a; --gray-soft:#3b2e0d;
+  --danger:#ff8f86; --danger-soft:#4a1f1b; --warn:#f0c15a; --warn-soft:#3b2e0d; --ok:#74d69c; --ok-soft:#133a25; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1a1f; --surface:#15262d; --surface2:#1c3139; --fg:#e6eef1; --muted:#9db0b8; --line:#2b424b;
+  --accent:#58c2d4; --accent-fg:#06222a; --accent-soft:#143a44;
+  --ld:#8db8f5; --ld-soft:#17304f; --ds:#5fd1ac; --ds-soft:#10372c; --gray:#f0c15a; --gray-soft:#3b2e0d;
+  --danger:#ff8f86; --danger-soft:#4a1f1b; --warn:#f0c15a; --warn-soft:#3b2e0d; --ok:#74d69c; --ok-soft:#133a25; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(1.55rem,3.6vw,2.15rem);font-weight:700}
+h2{font-size:1.2rem;font-weight:700}
+h3{font-size:1.02rem;font-weight:600}
+header.top{padding-block:22px 14px;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+header.top p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.stamp{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--surface)}
+nav.tabs{display:flex;gap:4px;margin-block:14px 18px;flex-wrap:wrap}
+nav.tabs button{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:8px 16px;border-radius:8px;cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.jd textarea{width:100%;min-height:130px;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.btn{font:inherit;font-weight:600;font-size:14px;padding:9px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:5px 11px;font-size:13px}
+.muted{color:var(--muted)}
+.hint{font-size:13px;color:var(--muted)}
+section.grp{margin-top:18px}
+section.grp>header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}
+section.grp>header .gl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:10px;min-width:0}
+.q legend{font-weight:600;padding:0;margin-bottom:2px}
+.q fieldset{border:0;margin:0;padding:0;min-width:0}
+.q .core{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ld);margin-left:6px}
+.opt{display:flex;gap:9px;align-items:flex-start;padding:7px 9px;border-radius:7px;cursor:pointer;margin-top:3px;border:1px solid transparent}
+.opt:hover{background:var(--surface2)}
+.opt input{margin-top:4px;flex:none;accent-color:var(--accent)}
+.opt.sel{background:var(--accent-soft);border-color:var(--accent)}
+.opt.sug::after{content:"gợi ý từ mô tả";margin-left:auto;font-size:11px;white-space:nowrap;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:0 7px;align-self:center}
+.q input[type=number]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:min(220px,100%);font-variant-numeric:tabular-nums}
+.res{position:sticky;top:env(safe-area-inset-top,0px);max-height:100vh;overflow:auto;display:flex;flex-direction:column;gap:12px;padding-block:2px}
+@media(max-width:900px){.res{position:static;max-height:none}}
+.verdict{border-radius:var(--r);padding:16px 18px;border:2px solid var(--line);background:var(--surface)}
+.verdict.LD{border-color:var(--ld);background:var(--ld-soft)}
+.verdict.DS{border-color:var(--ds);background:var(--ds-soft)}
+.verdict.GRAY{border-color:var(--gray);background:var(--gray-soft)}
+.verdict .k{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.verdict.LD .k{color:var(--ld)} .verdict.DS .k{color:var(--ds)} .verdict.GRAY .k{color:var(--gray)}
+.verdict h2{margin:4px 0 6px;font-size:1.35rem}
+.meter{height:12px;border-radius:99px;overflow:hidden;display:flex;background:var(--surface2);margin-top:10px}
+.meter i{display:block;height:100%}
+.meter .l{background:var(--ld)} .meter .d{background:var(--ds)}
+.meterlab{display:flex;justify-content:space-between;font-size:12.5px;font-variant-numeric:tabular-nums;margin-top:4px}
+.alert{border-radius:8px;padding:9px 12px;margin:0 0 8px;font-size:14px;border:1px solid;display:flex;gap:9px}
+.alert b{flex:none;font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding-top:2px}
+.alert.danger{background:var(--danger-soft);border-color:var(--danger);color:var(--fg)} .alert.danger b{color:var(--danger)}
+.alert.warn{background:var(--warn-soft);border-color:var(--warn);color:var(--fg)} .alert.warn b{color:var(--warn)}
+.alert.info{background:var(--accent-soft);border-color:var(--accent);color:var(--fg)} .alert.info b{color:var(--accent)}
+.alert.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--fg)} .alert.ok b{color:var(--ok)}
+.kv{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px 12px;font-size:14px}
+.kv dt{color:var(--muted)} .kv dd{margin:0}
+ul.tight{margin:6px 0 0;padding-left:1.15em} ul.tight li{margin:3px 0}
+.chk li{list-style:none;margin-left:-1.15em;padding-left:1.6em;position:relative} .chk li::before{content:"\2610";position:absolute;left:0}
+details.card summary{cursor:pointer;font-weight:600}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-size:12px;text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0}
+td:first-child{font-weight:600;min-width:11em}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--surface);border-top:1px solid var(--line);display:none;gap:10px;align-items:center;justify-content:space-between}
+@media(max-width:900px){.bar{display:flex}}
+.bar span{font-weight:600;font-size:14px;min-width:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:1px 9px;border:1px solid var(--line);background:var(--surface2)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:14px}
+.prog{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:var(--accent);width:0}
+@media (prefers-reduced-motion:no-preference){.prog i,.meter i{transition:width .25s}}
+
+.bh{border-radius:var(--r);padding:16px 18px;border:2px solid var(--line);background:var(--surface)}
+.bh .bhk{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bh .bhico{display:inline-block;color:#fff;border-radius:6px;padding:2px 10px;letter-spacing:.05em}
+.bh .bhh{font-family:var(--font-display);font-size:1.45rem;font-weight:700;line-height:1.2;margin:8px 0 6px}
+.bh p{margin:4px 0;font-size:14.5px} .bh .bhc{color:var(--muted);font-size:13.5px}
+.bh.yes{border-color:var(--danger);background:var(--danger-soft)} .bh.yes .bhico{background:var(--danger)} .bh.yes .bhh,.bh.yes .bhk{color:var(--danger)}
+.bh.no{border-color:var(--ok);background:var(--ok-soft)} .bh.no .bhico{background:var(--ok)} .bh.no .bhh,.bh.no .bhk{color:var(--ok)}
+.bh.maybe{border-color:var(--warn);background:var(--warn-soft)} .bh.maybe .bhico{background:var(--warn);color:#14232b} .bh.maybe .bhh,.bh.maybe .bhk{color:var(--warn)}
+.bh.yes .bhico{color:#fff}
+.gauge{margin-top:12px} .gtrack{position:relative;height:12px;border-radius:99px;background:var(--surface2);border:1px solid var(--line)}
+.gfill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--fg);opacity:.75}
+.gmark{position:absolute;top:-5px;width:3px;height:20px;border-radius:2px;transform:translateX(-1px)}
+.glegend{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.glegend .dot{display:inline-block;width:9px;height:9px;border-radius:99px;margin-right:6px}
+.cklist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.ck{display:flex;gap:10px;font-size:14px;align-items:flex-start}
+.ck .ckp{flex:none;min-width:5.6em;text-align:center;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:3px 8px;border:1px solid;margin-top:1px}
+.ck.ok .ckp{color:var(--ok);background:var(--ok-soft);border-color:var(--ok)}
+.ck.bad .ckp{color:var(--danger);background:var(--danger-soft);border-color:var(--danger)}
+.ck.chk .ckp{color:var(--warn);background:var(--warn-soft);border-color:var(--warn)}
+.ck.na .ckp{color:var(--muted);background:var(--surface2);border-color:var(--line)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.mi,input.mi{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.fld{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.meterlab span{max-width:50%}
+.res .card h3{margin-bottom:2px}
+.tw table td:first-child{min-width:0}
+.bar.yes{border-top:3px solid var(--danger)} .bar.no{border-top:3px solid var(--ok)} .bar.maybe{border-top:3px solid var(--warn)}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.contact{display:flex;flex-direction:column;align-items:flex-end;text-align:right;text-decoration:none;color:var(--fg);border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:8px 14px;line-height:1.35}
+.contact .cl{font-size:12.5px;color:var(--muted)} .contact b{font-size:1.05rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.contact:hover{background:var(--surface2)}
+@media(max-width:700px){.side{align-items:flex-start}.contact{align-items:flex-start;text-align:left}}
+</style>
+</head><body><div class="wrap">
+<header class="top">
+  <div>
+    <h1>Chọn loại hợp đồng đúng bản chất</h1>
+    <p>Mô tả công việc và thời gian làm việc. Công cụ đối chiếu với Điều 13 Bộ luật Lao động 2019 và cho biết nên ký hợp đồng lao động hay hợp đồng dân sự, kèm nghĩa vụ BHXH, thuế và cảnh báo.</p>
+  </div>
+  <div class="side"><a class="stamp" href="index.html#hop-dong-ld" style="text-decoration:none;color:var(--accent)">← Về bộ mẫu hợp đồng</a><span class="stamp">Pháp luật áp dụng tại 10/2026</span>
+    <a class="contact" href="https://zalo.me/0915268096" target="_blank" rel="noopener"><span class="cl">Zalo tư vấn · Lớp HR · Lớp thực chiến HR (100k/tháng)</span><b>Zalo / SĐT 0915.268.096</b></a></div>
+</header>
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-tab="t1">Đánh giá</button>
+  <button role="tab" aria-selected="false" data-tab="t2">So sánh 6 loại</button>
+  <button role="tab" aria-selected="false" data-tab="t5">Part-time và toàn thời gian</button>
+  <button role="tab" aria-selected="false" data-tab="t4">Lương vùng</button>
+  <button role="tab" aria-selected="false" data-tab="t3">Căn cứ pháp lý</button>
+</nav>
+
+<div id="t1" class="tabpane">
+<div class="grid">
+  <div>
+    <div class="card jd">
+      <h3>Bước 1. Dán mô tả công việc (không bắt buộc)</h3>
+      <p class="hint" style="margin:4px 0 8px">Dán JD, nội dung thỏa thuận miệng hoặc đoạn mô tả bạn viết. Công cụ đọc từ khóa như chấm công, giờ hành chính, hoa hồng, nghiệm thu để điền sẵn đáp án gợi ý. Bạn xem và sửa lại bên dưới.</p>
+      <textarea id="jd" aria-label="Mô tả công việc" placeholder="Ví dụ: Nhân viên bán hàng tại cửa hàng, làm 8h-17h từ thứ 2 đến thứ 7, chấm công bằng vân tay, báo cáo trực tiếp cho quản lý cửa hàng, lương cứng 8 triệu cộng phụ cấp ăn trưa, làm lâu dài."></textarea>
+      <div class="row">
+        <button class="btn" id="btnSuggest" type="button">Đọc mô tả và gợi ý đáp án</button>
+        <button class="btn ghost" id="btnSample" type="button">Điền ví dụ</button>
+        <button class="btn ghost" id="btnReset" type="button">Làm lại</button>
+      </div>
+    </div>
+    <div id="form"></div>
+  </div>
+  <aside class="res" id="res" aria-live="polite"></aside>
+</div>
+</div>
+
+<div id="t2" class="tabpane" hidden></div>
+<div id="t3" class="tabpane" hidden></div>
+<div id="t4" class="tabpane" hidden></div>
+<div id="t5" class="tabpane" hidden></div>
+</div>
+<div class="bar" id="bar"><span id="barTxt">Chưa đủ dữ liệu</span><button class="btn small" id="barGo" type="button">Xem kết luận</button></div>
+<div class="toast" id="toast" hidden></div>
+<script>const QB = {
+ "groups": [
+  {
+   "id": "A",
+   "title": "Công việc và thời gian",
+   "note": "Mô tả công việc, thời hạn, giờ làm, mức thù lao. Phần này quyết định loại hợp đồng lao động cụ thể và nghĩa vụ BHXH."
+  },
+  {
+   "id": "B",
+   "title": "Quản lý, điều hành, giám sát",
+   "note": "Đây là phép thử chính của Điều 13 Bộ luật Lao động 2019. Trả lời theo cách vận hành thực tế, không theo điều khoản trên giấy."
+  },
+  {
+   "id": "C",
+   "title": "Cách trả tiền",
+   "note": "Tiền công trả theo thời gian hay theo kết quả nghiệm thu."
+  },
+  {
+   "id": "D",
+   "title": "Độc lập hay phụ thuộc",
+   "note": "Công cụ, chi phí, rủi ro và mức độ gắn với bộ máy công ty."
+  },
+  {
+   "id": "E",
+   "title": "Đối tượng đặc biệt",
+   "note": "Đánh dấu nếu đúng. Mỗi mục sinh thêm cảnh báo riêng."
+  },
+  {
+   "id": "F",
+   "title": "Dự định hiện tại",
+   "note": "Công ty đang định ký loại nào? Công cụ sẽ đối chiếu với kết luận."
+  }
+ ],
+ "questions": [
+  {
+   "id": "A0",
+   "g": "A",
+   "type": "month",
+   "w": 0,
+   "text": "Thời điểm ký hoặc áp dụng hợp đồng (tháng/năm)",
+   "hint": "Công cụ tra lương tối thiểu vùng, lương cơ sở, mức tham chiếu BHXH và giảm trừ gia cảnh theo thời điểm này.",
+   "default": "2026-10"
+  },
+  {
+   "id": "A1",
+   "g": "A",
+   "type": "single",
+   "w": 2,
+   "text": "Công việc thuộc loại nào?",
+   "hint": "Chọn loại sát nhất với công việc thực tế.",
+   "options": [
+    {
+     "v": "regular",
+     "t": "Công việc thường xuyên, liên tục trong hoạt động hằng ngày của công ty (bán hàng, kế toán, kho, hành chính, vận hành)",
+     "s": 2
+    },
+    {
+     "v": "probation",
+     "t": "Vị trí chính thức cần đánh giá năng lực trước khi nhận (thử việc)",
+     "s": 1
+    },
+    {
+     "v": "project",
+     "t": "Vụ việc, dự án, hạng mục có sản phẩm hoặc khối lượng xác định, xong là kết thúc",
+     "s": -2
+    },
+    {
+     "v": "service",
+     "t": "Dịch vụ chuyên môn độc lập (tư vấn, kế toán thuê ngoài, thiết kế, IT, pháp lý, vận chuyển thuê)",
+     "s": -2
+    },
+    {
+     "v": "referral",
+     "t": "Giới thiệu khách, bán hàng hưởng hoa hồng, không thường xuyên",
+     "s": -1
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "g": "A",
+   "type": "single",
+   "w": 0,
+   "text": "Thời hạn dự kiến của quan hệ này?",
+   "hint": "Ảnh hưởng loại thời hạn hợp đồng, BHXH và cách khấu trừ thuế.",
+   "options": [
+    {
+     "v": "d0",
+     "t": "Dưới 1 tháng"
+    },
+    {
+     "v": "d1",
+     "t": "Từ 1 đến dưới 3 tháng"
+    },
+    {
+     "v": "d2",
+     "t": "Từ 3 đến dưới 12 tháng"
+    },
+    {
+     "v": "d3",
+     "t": "Từ 12 đến 36 tháng"
+    },
+    {
+     "v": "d4",
+     "t": "Lâu dài, chưa ấn định ngày kết thúc"
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "g": "A",
+   "type": "single",
+   "w": 0,
+   "text": "So với nhân viên chính thức cùng loại việc, thời gian làm của người này?",
+   "hint": "Dùng để xác định làm việc không trọn thời gian (Điều 32 BLLĐ 2019).",
+   "options": [
+    {
+     "v": "full",
+     "t": "Đủ giờ như nhân viên chính thức (giờ hành chính hoặc đủ ca)"
+    },
+    {
+     "v": "less",
+     "t": "Ít hơn (dưới số giờ mỗi ngày hoặc số ngày mỗi tuần của nhân viên chính thức), có lịch cụ thể"
+    },
+    {
+     "v": "free",
+     "t": "Không có lịch cố định, tự sắp xếp theo công việc"
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "g": "A",
+   "type": "num",
+   "w": 0,
+   "text": "Số giờ làm mỗi ngày (nếu có lịch)",
+   "hint": "Để trống nếu không có lịch.",
+   "unit": "giờ/ngày",
+   "min": 0,
+   "max": 24
+  },
+  {
+   "id": "A5",
+   "g": "A",
+   "type": "num",
+   "w": 0,
+   "text": "Số ngày làm mỗi tuần (nếu có lịch)",
+   "hint": "Để trống nếu không có lịch.",
+   "unit": "ngày/tuần",
+   "min": 0,
+   "max": 7
+  },
+  {
+   "id": "A6",
+   "g": "A",
+   "type": "num",
+   "w": 0,
+   "text": "Thù lao dự kiến mỗi tháng",
+   "hint": "Tổng tiền công dự kiến, đơn vị đồng. Dùng kiểm tra lương tối thiểu và ngưỡng BHXH.",
+   "unit": "đồng/tháng",
+   "min": 0,
+   "step": 100000
+  },
+  {
+   "id": "A7",
+   "g": "A",
+   "type": "single",
+   "w": 0,
+   "text": "Địa bàn làm việc (vùng lương tối thiểu)",
+   "hint": "Mức cụ thể hiện ở kết luận theo thời điểm đã chọn. Hà Nội, TP.HCM, Hải Phòng nội thành thuộc vùng I.",
+   "options": [
+    {
+     "v": "1",
+     "t": "Vùng I"
+    },
+    {
+     "v": "2",
+     "t": "Vùng II"
+    },
+    {
+     "v": "3",
+     "t": "Vùng III"
+    },
+    {
+     "v": "4",
+     "t": "Vùng IV"
+    }
+   ],
+   "default": "1"
+  },
+  {
+   "id": "A10",
+   "g": "A",
+   "type": "num",
+   "w": 0,
+   "text": "Số người phụ thuộc đã đăng ký (để ước tính thuế)",
+   "hint": "Có thể để trống.",
+   "unit": "người",
+   "min": 0,
+   "max": 20
+  },
+  {
+   "id": "A8",
+   "g": "A",
+   "type": "single",
+   "w": 0,
+   "text": "Nếu thử việc: trình độ công việc để tính thời gian thử việc tối đa",
+   "hint": "Điều 25 BLLĐ 2019. Chỉ cần chọn khi công việc thuộc loại thử việc.",
+   "showIf": {
+    "q": "A1",
+    "v": "probation"
+   },
+   "options": [
+    {
+     "v": "ql",
+     "t": "Quản lý doanh nghiệp (tối đa 180 ngày)"
+    },
+    {
+     "v": "cd",
+     "t": "Từ cao đẳng trở lên (tối đa 60 ngày)"
+    },
+    {
+     "v": "tc",
+     "t": "Trung cấp, công nhân kỹ thuật, nhân viên nghiệp vụ (tối đa 30 ngày)"
+    },
+    {
+     "v": "kh",
+     "t": "Công việc khác (tối đa 6 ngày làm việc)"
+    }
+   ]
+  },
+  {
+   "id": "A9",
+   "g": "A",
+   "type": "single",
+   "w": 2,
+   "text": "Kết quả công việc có đo đếm và nghiệm thu được không?",
+   "hint": "Sản phẩm, khối lượng, số đơn hàng, hạng mục bàn giao.",
+   "options": [
+    {
+     "v": "yes",
+     "t": "Có. Khối lượng hoặc sản phẩm cụ thể, có biên bản nghiệm thu",
+     "s": -2
+    },
+    {
+     "v": "part",
+     "t": "Một phần. Có chỉ tiêu nhưng vẫn phải có mặt làm việc",
+     "s": 1
+    },
+    {
+     "v": "no",
+     "t": "Không. Chỉ là làm việc theo thời gian, không có đầu ra riêng",
+     "s": 2
+    }
+   ]
+  },
+  {
+   "id": "B1",
+   "g": "B",
+   "type": "single",
+   "w": 3,
+   "core": true,
+   "text": "Có người của công ty giao việc, nhắc việc, kiểm tra tiến độ hằng ngày không?",
+   "hint": "Cấp trên trực tiếp là dấu hiệu mạnh của quan hệ lao động.",
+   "options": [
+    {
+     "v": "yes",
+     "t": "Có. Có cấp trên trực tiếp giao việc và kiểm tra thường xuyên",
+     "s": 2
+    },
+    {
+     "v": "mid",
+     "t": "Có người phối hợp nhưng không quản lý trực tiếp, chỉ trao đổi theo dự án",
+     "s": -1
+    },
+    {
+     "v": "no",
+     "t": "Không. Chỉ có đầu mối nhận kết quả và nghiệm thu",
+     "s": -2
+    }
+   ]
+  },
+  {
+   "id": "B2",
+   "g": "B",
+   "type": "single",
+   "w": 3,
+   "core": true,
+   "text": "Có giờ giấc bắt buộc phải có mặt không?",
+   "hint": "Ca làm, giờ hành chính, giờ mở cửa hàng.",
+   "options": [
+    {
+     "v": "yes",
+     "t": "Có. Giờ hoặc ca cố định, đi muộn bị nhắc hoặc trừ",
+     "s": 2
+    },
+    {
+     "v": "mid",
+     "t": "Chỉ có khung họp, phối hợp tối thiểu. Giờ làm còn lại tự chọn",
+     "s": -1
+    },
+    {
+     "v": "no",
+     "t": "Không. Tự chọn thời gian, chỉ cần đúng hạn hoàn thành",
+     "s": -2
+    }
+   ]
+  },
+  {
+   "id": "B3",
+   "g": "B",
+   "type": "single",
+   "w": 3,
+   "core": true,
+   "text": "Có chấm công (vân tay, thẻ, app, sổ) và dùng làm căn cứ trả tiền không?",
+   "hint": "",
+   "options": [
+    {
+     "v": "yes",
+     "t": "Có",
+     "s": 2
+    },
+    {
+     "v": "no",
+     "t": "Không. Thanh toán theo kết quả, khối lượng nghiệm thu",
+     "s": -2
+    }
+   ]
+  },
+  {
+   "id": "B4",
+   "g": "B",
+   "type": "single",
+   "w": 2,
+   "text": "Địa điểm làm việc?",
+   "hint": "",
+   "options": [
+    {
+     "v": "yes",
+     "t": "Bắt buộc có mặt tại địa điểm công ty chỉ định",
+     "s": 2
+    },
+    {
+     "v": "dep",
+     "t": "Tùy tính chất việc (ví dụ lắp đặt tại công trình), không bắt buộc có mặt tại công ty",
+     "s": -1
+    },
+    {
+     "v": "no",
+     "t": "Tự chọn nơi làm",
+     "s": -2
+    }
+   ]
+  },
+  {
+   "id": "B5",
+   "g": "B",
+   "type": "single",
+   "w": 3,
+   "core": true,
+   "text": "Có phải tuân thủ nội quy, quy trình nội bộ và bị xử lý kỷ luật như nhân viên không?",
+   "hint": "",
+   "options": [
+    {
+     "v": "yes",
+     "t": "Có. Áp dụng nội quy lao động, quy trình nội bộ, có xử lý vi phạm",
+     "s": 2
+    },
+    {
+     "v": "no",
+     "t": "Không. Chỉ tuân thủ yêu cầu kỹ thuật và chất lượng đã ghi trong hợp đồng",
+     "s": -2
+    }
+   ]
+  },
+  {
+   "id": "B6",
+   "g": "B",
+   "type": "single",
+   "w": 2,
+   "text": "Khi nghỉ có phải xin phép, được duyệt như nhân viên không?",
+   "hint": "",
+   "options": [
+    {
+     "v": "yes",
+     "t": "Có. Làm đơn xin nghỉ, cấp trên duyệt",
+     "s": 2
+    },
+    {
+     "v": "no",
+     "t": "Không. Tự sắp xếp, chỉ cần bảo đảm tiến độ",
+     "s": -2
+    }
+   ]
+  },
+  {
+   "id": "B7",
+   "g": "B",
+   "type": "single",
+   "w": 2,
+   "text": "Có đánh giá KPI nhân sự, chuyên cần, thái độ định kỳ không?",
+   "hint": "Tiêu chí nghiệm thu sản phẩm trong hợp đồng không tính là KPI nhân sự.",
+   "options": [
+    {
+     "v": "yes",
+     "t": "Có. Đánh giá định kỳ gắn với thưởng, tăng lương hoặc xử lý",
+     "s": 2
+    },
+    {
+     "v": "no",
+     "t": "Không. Chỉ nghiệm thu kết quả từng đợt",
+     "s": -2
+    }
+   ]
+  },
+  {
+   "id": "B8",
+   "g": "B",
+   "type": "single",
+   "w": 2,
+   "text": "Có phải báo cáo hằng ngày hoặc họp giao ban bắt buộc không?",
+   "hint": "",
+   "options": [
+    {
+     "v": "yes",
+     "t": "Có",
+     "s": 2
+    },
+    {
+     "v": "no",
+     "t": "Không. Chỉ báo cáo kết quả theo mốc đã thỏa thuận",
+     "s": -2
+    }
+   ]
+  },
+  {
+   "id": "C1",
+   "g": "C",
+   "type": "single",
+   "w": 3,
+   "text": "Tiền công trả theo cách nào?",
+   "hint": "",
+   "options": [
+    {
+     "v": "fixed",
+     "t": "Số tiền cố định hằng tháng (lương)",
+     "s": 2
+    },
+    {
+     "v": "hour",
+     "t": "Theo giờ, ngày hoặc ca có mặt",
+     "s": 2
+    },
+    {
+     "v": "product",
+     "t": "Theo sản phẩm hoặc khối lượng đã nghiệm thu",
+     "s": -2
+    },
+    {
+     "v": "commission",
+     "t": "Hoa hồng theo % doanh số hoặc đơn hàng",
+     "s": -2
+    },
+    {
+     "v": "lump",
+     "t": "Trọn gói theo giai đoạn hoặc mốc nghiệm thu",
+     "s": -2
+    },
+    {
+     "v": "svcfee",
+     "t": "Phí dịch vụ hằng tháng gắn với phạm vi dịch vụ cụ thể",
+     "s": 0
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "g": "C",
+   "type": "single",
+   "w": 2,
+   "text": "Số tiền nhận mỗi tháng có thay đổi thật theo kết quả không?",
+   "hint": "",
+   "options": [
+    {
+     "v": "same",
+     "t": "Gần như đều nhau mỗi tháng, bất kể kết quả",
+     "s": 2
+    },
+    {
+     "v": "vary",
+     "t": "Thay đổi theo khối lượng, kết quả. Có tháng có thể bằng 0",
+     "s": -2
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "g": "C",
+   "type": "single",
+   "w": 1,
+   "text": "Có phụ cấp, hỗ trợ ăn trưa, xăng xe, điện thoại, thưởng lễ tết như nhân viên không?",
+   "hint": "",
+   "options": [
+    {
+     "v": "yes",
+     "t": "Có",
+     "s": 2
+    },
+    {
+     "v": "no",
+     "t": "Không",
+     "s": -1
+    }
+   ]
+  },
+  {
+   "id": "D1",
+   "g": "D",
+   "type": "single",
+   "w": 1,
+   "text": "Ai cung cấp công cụ làm việc (máy tính, thiết bị, xe, vật tư, văn phòng phẩm)?",
+   "hint": "",
+   "options": [
+    {
+     "v": "co",
+     "t": "Công ty cấp",
+     "s": 2
+    },
+    {
+     "v": "self",
+     "t": "Người làm tự trang bị",
+     "s": -2
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "g": "D",
+   "type": "single",
+   "w": 2,
+   "text": "Ai chịu chi phí và rủi ro khi làm không đạt kết quả?",
+   "hint": "",
+   "options": [
+    {
+     "v": "co",
+     "t": "Công ty chịu. Người làm vẫn được trả công",
+     "s": 2
+    },
+    {
+     "v": "self",
+     "t": "Người làm tự chịu chi phí, có thể bị phạt vi phạm hoặc không được thanh toán",
+     "s": -2
+    }
+   ]
+  },
+  {
+   "id": "D3",
+   "g": "D",
+   "type": "single",
+   "w": 2,
+   "text": "Người làm có được nhận việc từ nơi khác cùng lúc không?",
+   "hint": "",
+   "options": [
+    {
+     "v": "ban",
+     "t": "Bị cấm hoặc hạn chế, phải dành thời gian cho công ty",
+     "s": 2
+    },
+    {
+     "v": "free",
+     "t": "Tự do nhận việc của nhiều bên",
+     "s": -2
+    }
+   ]
+  },
+  {
+   "id": "D4",
+   "g": "D",
+   "type": "single",
+   "w": 1,
+   "text": "Người làm có được thuê người khác làm thay hoặc làm phụ không?",
+   "hint": "",
+   "options": [
+    {
+     "v": "self",
+     "t": "Phải tự làm trực tiếp, không được giao lại",
+     "s": 1
+    },
+    {
+     "v": "sub",
+     "t": "Được thuê phụ hoặc giao lại một phần",
+     "s": -2
+    }
+   ]
+  },
+  {
+   "id": "D5",
+   "g": "D",
+   "type": "multi",
+   "w": 2,
+   "text": "Người làm có những điều nào dưới đây?",
+   "hint": "Tick các mục có thật.",
+   "options": [
+    {
+     "v": "org",
+     "t": "Có chức danh trong sơ đồ tổ chức"
+    },
+    {
+     "v": "mail",
+     "t": "Có email tên miền công ty"
+    },
+    {
+     "v": "card",
+     "t": "Có thẻ nhân viên, mã nhân viên"
+    },
+    {
+     "v": "acct",
+     "t": "Có tài khoản hệ thống nội bộ (ERP, phần mềm quản trị)"
+    },
+    {
+     "v": "uni",
+     "t": "Mặc đồng phục hoặc đeo thẻ tên công ty"
+    },
+    {
+     "v": "sign",
+     "t": "Được phê duyệt hoặc ký thay công ty"
+    }
+   ]
+  },
+  {
+   "id": "D6",
+   "g": "D",
+   "type": "single",
+   "w": 2,
+   "text": "Người này từng là nhân viên của công ty và làm đúng việc đó trước khi đổi hình thức?",
+   "hint": "Đổi tên hợp đồng nhưng công việc không đổi là dấu hiệu trá hình.",
+   "options": [
+    {
+     "v": "yes",
+     "t": "Có, hoặc công ty định chuyển nhân viên hiện tại sang hình thức này",
+     "s": 2
+    },
+    {
+     "v": "no",
+     "t": "Không",
+     "s": 0
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "g": "E",
+   "type": "multi",
+   "w": 0,
+   "text": "Đối tượng đặc biệt",
+   "hint": "Tick nếu đúng.",
+   "options": [
+    {
+     "v": "mgr",
+     "t": "Giám đốc, người đại diện theo pháp luật, thành viên HĐQT/HĐTV hoặc người quản lý doanh nghiệp"
+    },
+    {
+     "v": "unpaid",
+     "t": "Người này khai là KHÔNG hưởng lương hoặc thù lao"
+    },
+    {
+     "v": "retire",
+     "t": "Đủ tuổi nghỉ hưu hoặc đang hưởng lương hưu"
+    },
+    {
+     "v": "foreign",
+     "t": "Người nước ngoài"
+    },
+    {
+     "v": "minor",
+     "t": "Dưới 18 tuổi"
+    },
+    {
+     "v": "student",
+     "t": "Sinh viên thực tập, học việc"
+    },
+    {
+     "v": "biz",
+     "t": "Có đăng ký kinh doanh (hộ kinh doanh, doanh nghiệp) và xuất được hóa đơn"
+    },
+    {
+     "v": "other",
+     "t": "Đang có hợp đồng lao động hoặc đóng BHXH ở nơi khác"
+    },
+    {
+     "v": "relative",
+     "t": "Là người thân của chủ sở hữu hoặc thành viên góp vốn"
+    },
+    {
+     "v": "food",
+     "t": "Làm trong khu vực thực phẩm, bếp ăn, nhà hàng"
+    }
+   ]
+  },
+  {
+   "id": "F1",
+   "g": "F",
+   "type": "single",
+   "w": 0,
+   "text": "Công ty đang định ký loại hợp đồng nào?",
+   "hint": "Bỏ qua nếu chưa biết.",
+   "options": [
+    {
+     "v": "",
+     "t": "Chưa biết, cần tư vấn"
+    },
+    {
+     "v": "probation",
+     "t": "Hợp đồng thử việc riêng"
+    },
+    {
+     "v": "ld",
+     "t": "Hợp đồng lao động toàn thời gian"
+    },
+    {
+     "v": "pt",
+     "t": "Hợp đồng lao động part-time"
+    },
+    {
+     "v": "seasonal",
+     "t": "Hợp đồng thời vụ, mùa vụ"
+    },
+    {
+     "v": "khoan",
+     "t": "Hợp đồng khoán việc"
+    },
+    {
+     "v": "dv",
+     "t": "Hợp đồng dịch vụ"
+    },
+    {
+     "v": "ctv",
+     "t": "Hợp đồng cộng tác viên"
+    }
+   ]
+  }
+ ]
+};
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = n => Math.round(n).toLocaleString('vi-VN');
+const LAW = { luongCoSo: 2530000, refBHXH: 2530000, tranBHXH: 50600000, vung: {1:5310000,2:4730000,3:4140000,4:3700000}, giamTruBT: 15500000, giamTruNPT: 6200000, nguongKhauTru: 5000000, anCaMien: 1200000 };
+const CONTRACTS = {
+  hdtv:{name:'Hợp đồng thử việc riêng', file:'01_Mau_HD_Thu_viec.docx', kind:'LD'},
+  hdld_tv:{name:'Hợp đồng lao động có điều khoản thử việc', file:'02_Mau_HDLD_Toan_thoi_gian.docx', kind:'LD'},
+  hdld:{name:'Hợp đồng lao động (toàn thời gian)', file:'02_Mau_HDLD_Toan_thoi_gian.docx', kind:'LD'},
+  pt:{name:'Hợp đồng lao động làm việc không trọn thời gian (part-time)', file:'03_Mau_HDLD_Part-time.docx', kind:'LD'},
+  khoan:{name:'Hợp đồng khoán việc', file:'04_Mau_HD_Khoan_viec.docx', kind:'DS'},
+  dv:{name:'Hợp đồng dịch vụ', file:'05_Mau_HD_Dich_vu.docx', kind:'DS'},
+  ctv:{name:'Hợp đồng cộng tác viên (bản chất hợp đồng dịch vụ)', file:'06_Mau_HD_CTV.docx', kind:'DS'}
+};
+const DOCS = {
+  hdtv:['Hồ sơ ứng viên, biên bản phỏng vấn','Tiêu chí đánh giá thử việc đã thông báo cho người lao động','Hợp đồng thử việc riêng, ghi thời gian không quá mức tối đa, lương thử việc từ 85% lương công việc','Biên bản đánh giá cuối kỳ thử việc, thông báo kết quả','Quyết định tiếp nhận và HĐLĐ chính thức nếu đạt'],
+  hdld_tv:['Hợp đồng lao động bằng văn bản hoặc điện tử, đủ nội dung Điều 21 BLLĐ','Mô tả công việc, quyết định tiếp nhận','Hồ sơ BHXH: tờ khai báo tăng lao động, chứng từ đóng BHXH, BHYT, BHTN','Bảng chấm công, bảng lương, phiếu lương hằng tháng','Biên bản đánh giá kết thúc thử việc, hồ sơ ATVSLĐ, khám sức khỏe nếu ngành đòi hỏi'],
+  hdld:['Hợp đồng lao động đủ nội dung Điều 21 BLLĐ, ký trước khi nhận việc','Mô tả công việc, quyết định tiếp nhận, hồ sơ nhân sự (CCCD, bằng cấp)','Hồ sơ BHXH và thuế TNCN, đăng ký người phụ thuộc nếu có','Bảng chấm công, bảng lương, phiếu lương','Phụ lục hợp đồng khi đổi lương, vị trí, thời hạn; huấn luyện ATVSLĐ'],
+  pt:['Hợp đồng ghi rõ giờ làm, ngày làm và lương theo giờ hoặc theo tháng (Điều 32 BLLĐ)','Bảng chấm công theo giờ thực tế, bảng quy đổi lương theo giờ','Bản khai của người lao động về hợp đồng lao động khác đang thực hiện song song','Hồ sơ BHXH nếu lương tháng từ mức tham chiếu trở lên','Bảng lương, phiếu lương, phụ lục khi đổi lịch làm'],
+  khoan:['Đề nghị giao khoán, phạm vi và khối lượng cụ thể','Hợp đồng khoán có tiêu chuẩn nghiệm thu và đơn giá theo khối lượng','Biên bản nghiệm thu từng đợt và biên bản thanh lý','Chứng từ thanh toán theo đợt nghiệm thu, không trả đều như lương','Chứng từ khấu trừ thuế TNCN hoặc hóa đơn, tài liệu chứng minh bên nhận khoán tự chủ và tự trang bị công cụ'],
+  dv:['Yêu cầu hoặc báo giá dịch vụ, phạm vi dịch vụ (SOW)','Hợp đồng dịch vụ, tiêu chuẩn chất lượng (SLA) nếu dịch vụ lặp lại','Biên bản nghiệm thu dịch vụ từng kỳ, báo cáo kết quả do bên cung ứng tự lập','Hóa đơn nếu có đăng ký kinh doanh, hoặc chứng từ khấu trừ thuế TNCN nếu là cá nhân','Chứng từ thanh toán theo hóa đơn hoặc theo nghiệm thu'],
+  ctv:['Hồ sơ năng lực, hợp đồng CTV không có giờ làm cố định, không có kỷ luật lao động','Bảng tính hoa hồng hoặc phí theo % hoặc theo sản phẩm, dữ liệu đơn hàng đối soát','Biên bản xác nhận kết quả, đối chiếu định kỳ','Chứng từ khấu trừ thuế TNCN hoặc hóa đơn nếu CTV có đăng ký kinh doanh','Cam kết bảo mật, thỏa thuận sở hữu trí tuệ nếu CTV tạo ra nội dung hoặc thiết kế']
+};
+const ANS = {}; const SUG = new Set();
+const qById = Object.fromEntries(QB.questions.map(q=>[q.id,q]));
+
+/* ---------- Dựng form ---------- */
+function buildForm(){
+  let h='';
+  QB.groups.forEach(g=>{
+    const qs=QB.questions.filter(q=>q.g===g.id);
+    h+=`<section class="grp"><header><div><div class="gl">Nhóm ${g.id}</div><h2>${esc(g.title)}</h2></div></header><p class="hint" style="margin:0 0 8px">${esc(g.note)}</p>`;
+    qs.forEach(q=>{
+      h+=`<div class="q" id="q-${q.id}" ${q.showIf?'hidden':''}><fieldset><legend>${esc(q.text)}${q.core?'<span class="core">dấu hiệu chính</span>':''}</legend>`;
+      if(q.hint) h+=`<div class="hint">${esc(q.hint)}</div>`;
+      if(q.type==='month'){
+        h+=`<div style="margin-top:6px"><input type="month" id="in-${q.id}" min="2020-01" data-q="${q.id}" aria-label="${esc(q.text)}" class="mi"></div>`;
+      } else if(q.type==='num'){
+        h+=`<div style="margin-top:6px"><input type="number" inputmode="numeric" id="in-${q.id}" min="${q.min??0}" ${q.max?`max="${q.max}"`:''} step="${q.step||1}" data-q="${q.id}" aria-label="${esc(q.text)}"> <span class="muted">${esc(q.unit||'')}</span></div>`;
+      } else {
+        q.options.forEach((o,i)=>{
+          const t=q.type==='multi'?'checkbox':'radio';
+          h+=`<label class="opt" data-q="${q.id}" data-v="${esc(o.v)}"><input type="${t}" name="${q.id}" value="${esc(o.v)}" data-q="${q.id}"><span>${esc(o.t)}</span></label>`;
+        });
+      }
+      h+='</fieldset></div>';
+    });
+    h+='</section>';
+  });
+  $('#form').innerHTML=h;
+  QB.questions.forEach(q=>{ if(q.default){ ANS[q.id]=q.default; } });
+  syncForm();
+}
+function syncForm(){
+  QB.questions.forEach(q=>{
+    const root=$('#q-'+q.id); if(!root) return;
+    if(q.showIf){ root.hidden = ANS[q.showIf.q]!==q.showIf.v; }
+    if(q.type==='num'||q.type==='month'){ const el=$('#in-'+q.id); if(el && document.activeElement!==el) el.value = ANS[q.id]??''; return; }
+    root.querySelectorAll('.opt').forEach(l=>{
+      const v=l.dataset.v; const inp=l.querySelector('input');
+      const on = q.type==='multi' ? (ANS[q.id]||[]).includes(v) : ANS[q.id]===v;
+      inp.checked=on; l.classList.toggle('sel',on); l.classList.toggle('sug',on && SUG.has(q.id));
+    });
+  });
+}
+$('#form').addEventListener('change',e=>{
+  const t=e.target; const id=t.dataset.q; if(!id) return; const q=qById[id];
+  SUG.delete(id);
+  if(q.type==='month'){ ANS[id]=t.value||undefined; }
+  else if(q.type==='num'){ ANS[id]= t.value===''?undefined:Number(t.value); }
+  else if(q.type==='multi'){ const a=new Set(ANS[id]||[]); t.checked?a.add(t.value):a.delete(t.value); ANS[id]=[...a]; }
+  else ANS[id]=t.value;
+  syncForm(); render();
+});
+
+/* ---------- Đọc mô tả ---------- */
+function suggest(text){
+  const s=' '+text.toLowerCase()+' '; const out={}; const has=r=>r.test(s);
+  if(has(/thử việc|học việc|tập sự/)) out.A1='probation';
+  else if(has(/cộng tác viên|\bctv\b|giới thiệu khách|hoa hồng|commission/)) out.A1='referral';
+  else if(has(/khoán|dự án|hạng mục|công trình|thi công|bàn giao sản phẩm/)) out.A1='project';
+  else if(has(/tư vấn|thiết kế|freelance|thuê ngoài|dịch vụ/)) out.A1='service';
+  else if(has(/nhân viên|hằng ngày|hàng ngày|giờ hành chính|thường xuyên|lương|thực tập|hỗ trợ/)) out.A1='regular';
+  let m;
+  if((m=s.match(/(?:tháng\s*)?(\d{1,2})\s*[\/\-]\s*(20\d\d)/))&&+m[1]>=1&&+m[1]<=12) out.A0=m[2]+'-'+('0'+m[1]).slice(-2);
+  if(has(/dưới 1 tháng|(?:trong|kéo dài|khoảng|làm)\s*\d+\s*ngày\b/)&&!has(/\/\s*tuần/)) out.A2='d0';
+  if((m=s.match(/(\d+)\s*tháng/))){const n=+m[1]; out.A2=n<1?'d0':n<3?'d1':n<12?'d2':n<=36?'d3':'d4';}
+  if(has(/lâu dài|không xác định thời hạn|không thời hạn/)) out.A2='d4';
+  if((m=s.match(/(\d+(?:[.,]\d+)?)\s*(?:giờ|tiếng|h)\s*(?:\/|mỗi|một|1|trên)\s*(?:1\s*)?ngày/))) out.A4=parseFloat(m[1].replace(',','.'));
+  if((m=s.match(/(\d+)\s*(?:ngày|buổi)\s*(?:\/|mỗi|một|trong)\s*(?:1\s*)?tuần/))) out.A5=+m[1];
+  if(has(/part.?time|bán thời gian|không trọn thời gian|k trọn thời gian|không đủ giờ|buổi (sáng|chiều|tối)/)||(out.A4&&out.A4<8)) out.A3='less';
+  else if(has(/tự sắp xếp|linh hoạt|tự chủ thời gian|freelance/)) out.A3='free';
+  else if(has(/giờ hành chính|8h|8 giờ|full.?time|toàn thời gian|\b0?8[:h]00/)) out.A3='full';
+  if((m=s.match(/(\d+(?:[.,]\d+)?)\s*(?:triệu|tr)\b/))) out.A6=Math.round(parseFloat(m[1].replace(',','.'))*1e6);
+  else if((m=s.match(/(\d{1,3}(?:[.,]\d{3})+)\s*(?:đ|đồng|vnd)/))) out.A6=+m[1].replace(/[.,]/g,'');
+  if(has(/nghiệm thu|bàn giao|sản phẩm|khối lượng|đầu ra/)) out.A9='yes'; else if(has(/nhân viên|chấm công|giờ hành chính/)) out.A9='no';
+  if(has(/không chấm công/)) out.B3='no'; else if(has(/chấm công|vân tay|check.?in|điểm danh/)) out.B3='yes';
+  if(has(/đầu mối nghiệm thu|không chịu sự quản lý/)) out.B1='no'; else if(has(/báo cáo (trực tiếp )?(cho|với)|trưởng phòng|quản lý trực tiếp|cấp trên|giám sát|kiểm tra tiến độ|quản lý cửa hàng/)) out.B1='yes';
+  if(has(/tự chọn thời gian|tự sắp xếp|chủ động thời gian/)) out.B2='no'; else if(has(/giờ hành chính|ca (sáng|chiều|tối)|\b8h|đúng giờ|giờ làm cố định|\b0?8[:h]00/)) out.B2='yes';
+  if(has(/làm từ xa|remote|tại nhà|tự chọn (nơi|địa điểm)/)) out.B4='no'; else if(has(/tại (văn phòng|công ty|cửa hàng|kho)|có mặt tại|cửa hàng|văn phòng/)) out.B4='yes';
+  if(has(/nội quy|quy trình|kỷ luật|đồng phục/)) out.B5='yes';
+  if(has(/xin phép|nghỉ phép|đơn nghỉ/)) out.B6='yes';
+  if(has(/\bkpi\b|đánh giá (định kỳ|hiệu suất)|chuyên cần/)) out.B7='yes';
+  if(has(/báo cáo (hằng|hàng) ngày|họp giao ban|họp sáng/)) out.B8='yes';
+  if(has(/hoa hồng|% doanh số|commission/)) out.C1='commission';
+  else if(has(/lương (cứng|cố định|tháng)|lương \d|hỗ trợ \d|\d\s*(?:triệu|tr)\s*\/\s*tháng/)) out.C1='fixed';
+  else if(has(/theo (giờ|ngày công|ca)\b/)) out.C1='hour';
+  else if(has(/trọn gói/)) out.C1='lump';
+  else if(has(/theo sản phẩm|theo khối lượng|nghiệm thu/)) out.C1='product';
+  if(out.C1==='fixed') out.C2='same'; if(out.C1==='commission'||out.C1==='product') out.C2='vary';
+  if(has(/phụ cấp|ăn trưa|xăng xe|điện thoại|thưởng (lễ|tết)/)) out.C3='yes';
+  if(has(/tự trang bị|máy (cá nhân|riêng)/)) out.D1='self'; else if(has(/công ty cấp|được cấp (máy|laptop)/)) out.D1='co';
+  if(has(/không độc quyền|nhận việc khác/)) out.D3='free'; else if(has(/độc quyền|không được làm cho/)) out.D3='ban';
+  const d5=[]; if(has(/sơ đồ tổ chức|chức danh/)) d5.push('org'); if(has(/email công ty/)) d5.push('mail'); if(has(/thẻ nhân viên/)) d5.push('card'); if(has(/tài khoản (erp|hệ thống)/)) d5.push('acct'); if(has(/đồng phục/)) d5.push('uni'); if(has(/quyền ký|ủy quyền ký|phê duyệt/)) d5.push('sign'); if(d5.length) out.D5=d5;
+  const e1=[]; if(has(/giám đốc|hội đồng quản trị|hđqt|người đại diện/)) e1.push('mgr'); if(has(/nghỉ hưu|lương hưu/)) e1.push('retire'); if(has(/người nước ngoài|expat/)) e1.push('foreign'); if(has(/thực tập/)) e1.push('student'); if(has(/hộ kinh doanh|đăng ký kinh doanh|xuất hóa đơn/)) e1.push('biz'); if(has(/dưới 18|\b1[5-7] tuổi/)) e1.push('minor'); if(has(/bếp|nhà hàng|thực phẩm/)) e1.push('food'); if(e1.length) out.E1=e1;
+  return out;
+}
+$('#btnSuggest').onclick=()=>{
+  const r=suggest($('#jd').value); const n=Object.keys(r).length;
+  if(!n){toast('Chưa nhận ra từ khóa nào. Hãy mô tả thêm giờ làm, cách trả tiền, ai quản lý.');return;}
+  Object.entries(r).forEach(([k,v])=>{ANS[k]=v; if(!qById[k]||(qById[k].type!=='num'&&qById[k].type!=='month')) SUG.add(k);});
+  syncForm(); render(); toast('Đã gợi ý '+n+' đáp án. Kiểm tra lại từng nhóm.');
+};
+const SAMPLE='Nhân viên bán hàng tại cửa hàng, làm 8h-17h từ thứ 2 đến thứ 7, chấm công bằng vân tay, báo cáo trực tiếp cho quản lý cửa hàng, phải theo nội quy và quy trình bán hàng, mặc đồng phục, có email công ty. Lương cứng 9 triệu cộng phụ cấp ăn trưa, làm lâu dài.';
+$('#btnSample').onclick=()=>{$('#jd').value=SAMPLE; $('#btnSuggest').click();};
+$('#btnReset').onclick=()=>{Object.keys(ANS).forEach(k=>delete ANS[k]); SUG.clear(); QB.questions.forEach(q=>{if(q.default)ANS[q.id]=q.default;}); $('#jd').value=''; syncForm(); render();};
+
+/* ---------- Dữ liệu lương vùng, lương cơ sở, giảm trừ theo thời điểm ---------- */
+const WAGE=[
+ {f:'2020-01',t:'2021-12',nd:'Nghị định 90/2019/NĐ-CP',m:[4420000,3920000,3430000,3070000],h:[21250,18800,16500,14700]},
+ {f:'2022-01',t:'2024-06',nd:'Nghị định 38/2022/NĐ-CP',m:[4680000,4160000,3640000,3250000],h:[22500,20000,17500,15600]},
+ {f:'2024-07',t:'2025-12',nd:'Nghị định 74/2024/NĐ-CP',m:[4960000,4410000,3860000,3450000],h:[23800,21200,18600,16600]},
+ {f:'2026-01',t:null,nd:'Nghị định 293/2025/NĐ-CP',m:[5310000,4730000,4140000,3700000],h:[25500,22700,20000,17800]}];
+const LCS=[
+ {f:'2019-07',t:'2023-06',v:1490000,nd:'Nghị định 38/2019/NĐ-CP'},
+ {f:'2023-07',t:'2024-06',v:1800000,nd:'Nghị định 24/2023/NĐ-CP'},
+ {f:'2024-07',t:'2026-06',v:2340000,nd:'Nghị định 73/2024/NĐ-CP'},
+ {f:'2026-07',t:null,v:2530000,nd:'Nghị định 161/2026/NĐ-CP'}];
+const GTR=[
+ {f:'2013-07',t:'2020-06',bt:9000000,npt:3600000,nd:'Nghị quyết 1326/2014/UBTVQH13'},
+ {f:'2020-07',t:'2025-12',bt:11000000,npt:4400000,nd:'Nghị quyết 954/2020/UBTVQH14'},
+ {f:'2026-01',t:null,bt:15500000,npt:6200000,nd:'Nghị quyết 110/2025/UBTVQH15'}];
+const NOW_YM='2026-10';
+const ymk=s=>{const m=/^(\d{4})-(\d{1,2})$/.exec(s||'');return m?(+m[1])*12+(+m[2])-1:null;};
+const ymFmt=s=>{const m=/^(\d{4})-(\d{1,2})$/.exec(s||'');return m?(('0'+m[2]).slice(-2)+'/'+m[1]):'';};
+function findP(tbl,k){return tbl.find(p=>k>=ymk(p.f)&&(p.t===null||k<=ymk(p.t)));}
+function lawAt(s){
+  let k=ymk(s); if(k===null){s=ANS.A0||NOW_YM;k=ymk(s);}
+  const nowK=ymk(NOW_YM); const future=k>nowK; const kk=future?nowK:k;
+  const w=findP(WAGE,kk), c=findP(LCS,kk), g=findP(GTR,kk);
+  return {ym:s,future,tooOld:!w,wage:w||null,lcs:c||LCS[0],gt:g||GTR[0],
+    ref:(c&&kk>=ymk('2025-07'))?c.v:null,tran:c?c.v*20:null};
+}
+function taxVN(ti){ if(ti<=0)return 0; const B=[[10e6,.05],[30e6,.10],[60e6,.20],[100e6,.30],[Infinity,.35]]; let t=0,lo=0; for(const [hi,r] of B){ if(ti>lo){t+=(Math.min(ti,hi)-lo)*r;} lo=hi; if(ti<=hi)break;} return t;}
+
+/* ---------- Bộ máy kết luận ---------- */
+function opt(q,v){return (qById[q].options||[]).find(o=>o.v===v);}
+function evaluate(){
+  let L=0,D=0,answered=0,coreAns=0,coreCtl=0; const contrib=[];
+  QB.questions.forEach(q=>{
+    if(!q.w) return; let s=null;
+    if(q.type==='multi'){
+      const n=(ANS[q.id]||[]).length; if(ANS[q.id]===undefined) return; s = n>=3?2:n>=1?1:-1;
+      contrib.push({q:q.id,s:s*q.w,txt:q.text+' ('+n+' mục)'});
+    } else { const v=ANS[q.id]; if(v===undefined) return; const o=opt(q.id,v); if(!o) return; s=o.s; contrib.push({q:q.id,s:s*q.w,txt:q.text+' → '+o.t}); }
+    answered++; if(s>0)L+=s*q.w; else if(s<0)D+=-s*q.w;
+    if(q.core){coreAns++; if(s>0)coreCtl++;}
+  });
+  const tot=L+D; const lp= tot? L/tot : 0.5;
+  const enough = ANS.A1!==undefined && coreAns>=3 && ANS.C1!==undefined;
+  const verdict = coreCtl>=2 || lp>=0.65 ? 'LD' : (coreCtl===0 && lp<=0.35 ? 'DS' : 'GRAY');
+  return {L,D,lp,enough,verdict,contrib,coreCtl,coreAns,answered};
+}
+function isPart(){return ANS.A3==='less'||(ANS.A3!=='full'&&ANS.A3!=='free'&&ANS.A4!==undefined&&ANS.A4<8);}
+function hrsMonth(){ if(ANS.A4===undefined) return null; return ANS.A5!==undefined? ANS.A4*ANS.A5*52/12 : ANS.A4*26; }
+function pick(){
+  const kind=ANS.A1, part = isPart(); const biz=(ANS.E1||[]).includes('biz');
+  let lab = kind==='probation' ? (part?'pt':'hdld_tv') : (part?'pt':'hdld');
+  let civ = (kind==='referral'||ANS.C1==='commission') ? 'ctv' : ((kind==='project'||ANS.C1==='product'||ANS.C1==='lump') ? 'khoan' : 'dv');
+  return {lab,civ,biz};
+}
+const intendedMap={probation:'hdtv',ld:'hdld',pt:'pt',seasonal:null,khoan:'khoan',dv:'dv',ctv:'ctv'};
+const dm={d0:'Dưới 1 tháng: hợp đồng ngắn, nên có văn bản.',d1:'Hợp đồng lao động xác định thời hạn (Điều 20 BLLĐ).',d2:'Hợp đồng xác định thời hạn, tối đa 36 tháng. Quá hạn mà tiếp tục làm: ký mới trong 30 ngày, nếu không sẽ thành không xác định thời hạn.',d3:'Hợp đồng xác định thời hạn, tối đa 36 tháng. Chỉ ký xác định thời hạn tối đa 2 lần, lần sau phải là không xác định thời hạn (trừ người cao tuổi theo Điều 148).',d4:'Không xác định thời hạn, hoặc xác định thời hạn tối đa 36 tháng rồi chuyển. Không dùng "hợp đồng thời vụ": loại này đã bỏ từ 01/01/2021.'};
+
+function build(){
+  const ev=evaluate(); const p=pick(); const out={ev,p,alerts:[],why:[],oblig:[],docs:[],flip:[],checks:[]};
+  const flags=ANS.E1||[]; const pay=ANS.A6; const region=+(ANS.A7||1); const dur=ANS.A2; const F=ANS.F1;
+  const lw=lawAt(ANS.A0); out.lw=lw; const minM=lw.wage?lw.wage.m[region-1]:null; const minH=lw.wage?lw.wage.h[region-1]:null;
+  out.minM=minM; out.minH=minH;
+  let main, alt=null;
+  if(ev.verdict==='LD'){ main=p.lab; if(p.lab==='hdld_tv') alt='hdtv'; }
+  else if(ev.verdict==='DS'){ main=p.civ; }
+  else { main=p.lab; alt=p.civ; }
+  const dir = ev.verdict==='DS' ? -1 : 1;
+  ev.contrib.filter(c=>Math.sign(c.s)===dir||ev.verdict==='GRAY').sort((a,b)=>Math.abs(b.s)-Math.abs(a.s)).slice(0,5).forEach(c=>out.why.push(c.txt));
+  const mgr=flags.includes('mgr'), unpaid=flags.includes('unpaid');
+  if(mgr){
+    if(unpaid){
+      out.alerts.push({l:'danger',t:'Người quản lý doanh nghiệp khai không hưởng lương: không có căn cứ đóng BHXH, nhưng công ty không được chi bất kỳ khoản tiền nào cho người này dưới tên khoán, dịch vụ hay thù lao. Nếu đã chi thì hồ sơ tự mâu thuẫn. Chốt một trong hai: không chi và lập nghị quyết ghi rõ không hưởng lương, hoặc chi và chuyển sang quyết định lương, thù lao theo nghị quyết.'});
+      main=null;
+    } else {
+      out.alerts.push({l:'danger',t:'Giám đốc, người đại diện theo pháp luật, thành viên HĐQT/HĐTV không nhận khoán hoặc dịch vụ cho chính chức vụ điều hành. Dùng hợp đồng lao động hoặc quyết định lương, thù lao theo nghị quyết. Người này không được tự ký cả hai bên: cần Chủ tịch HĐQT/HĐTV hoặc người được ủy quyền ký, kèm nghị quyết chấp thuận giao dịch (Điều 167 Luật Doanh nghiệp 2020 với công ty cổ phần, Điều 67 với công ty TNHH hai thành viên trở lên). Người quản lý doanh nghiệp hưởng tiền lương thuộc diện BHXH bắt buộc theo Luật BHXH 2024: đối chiếu cơ quan BHXH.'});
+      if(ev.verdict!=='LD'){ main=p.lab; alt=null; }
+    }
+  }
+  if(main){ out.main=CONTRACTS[main]; out.mainKey=main; if(alt) out.alt=CONTRACTS[alt]; out.docs=DOCS[main]||[]; }
+  const isLab = !!main && CONTRACTS[main].kind==='LD';
+  const hoursDay=ANS.A4, daysWeek=ANS.A5; const hrsWeek=(hoursDay&&daysWeek)?hoursDay*daysWeek:null;
+  const wantCivil=['khoan','dv','ctv'].includes(F);
+
+  /* trá hình */
+  const bad=[]; const A=ANS;
+  if(A.B3==='yes')bad.push('chấm công'); if(A.B2==='yes')bad.push('giờ giấc cố định'); if(A.C1==='fixed'||A.C2==='same')bad.push('trả tiền cố định đều hằng tháng'); if(A.B7==='yes')bad.push('KPI nhân sự'); if(A.B5==='yes')bad.push('nội quy và kỷ luật như nhân viên'); if(A.B6==='yes')bad.push('xin phép nghỉ'); if((A.D5||[]).length>=3)bad.push('email, thẻ, tài khoản, đồng phục như nhân viên'); if(A.D6==='yes')bad.push('đổi tên hợp đồng nhưng công việc cũ không đổi');
+  out.trahinh = (!isLab && main && bad.length>=2) ? bad : (wantCivil && ev.verdict==='LD' ? bad : null);
+
+  /* nghĩa vụ */
+  if(main){
+    if(isLab){
+      out.oblig.push(['Thuế TNCN', (dur==='d0'||dur==='d1') ? 'Hợp đồng dưới 3 tháng: khấu trừ 10% mỗi lần chi trả khi đạt ngưỡng (NĐ 253/2026: '+fmt(LAW.nguongKhauTru)+' đồng/lần, đối chiếu văn bản gốc), trừ khi người lao động có cam kết đủ điều kiện không khấu trừ.' : 'Hợp đồng từ 3 tháng: khấu trừ theo biểu lũy tiến 5 bậc (Luật 109/2025), sau khi trừ BHXH bắt buộc và giảm trừ gia cảnh '+fmt(lw.gt.bt)+' đồng bản thân, '+fmt(lw.gt.npt)+' đồng mỗi người phụ thuộc ('+lw.gt.nd+').']);
+      let lt = minM ? 'Không thấp hơn '+fmt(minM)+' đồng/tháng (vùng '+region+', '+lw.wage.nd+', tại '+ymFmt(lw.ym)+'), cộng ít nhất 7% nếu công việc đòi hỏi qua đào tạo nghề.' : 'Chưa có dữ liệu lương vùng cho thời điểm này.';
+      if(main==='pt' && minH) lt='Quy đổi theo giờ: không thấp hơn '+fmt(minH)+' đồng/giờ (vùng '+region+'). '+lt;
+      if(main==='hdtv'||main==='hdld_tv') lt+=' Lương thử việc từ 85% lương công việc (Điều 26 BLLĐ).';
+      out.oblig.push(['Lương tối thiểu',lt]);
+      if(main==='hdtv'||main==='hdld_tv'){ const e=ANS.A8; const m={ql:'180 ngày',cd:'60 ngày',tc:'30 ngày',kh:'6 ngày làm việc'}; out.oblig.push(['Thời gian thử việc', (e?('Tối đa '+m[e]+' (Điều 25 BLLĐ)'):'Chọn trình độ ở câu A8 để biết mức tối đa')+'. Mỗi công việc chỉ thử việc một lần.']); }
+      if(dur) out.oblig.push(['Loại thời hạn',dm[dur]]);
+      out.oblig.push(['Hợp đồng điện tử','Được giao kết bằng hợp đồng lao động điện tử theo Nghị định 337/2025 khi hai bên đồng ý và đủ điều kiện kỹ thuật (chữ ký số, nền tảng).']);
+    } else {
+      out.oblig.push(['Thuế', p.biz ? 'Bên nhận có đăng ký kinh doanh: lấy hóa đơn, tự kê khai nộp thuế theo phương pháp của hộ kinh doanh hoặc doanh nghiệp. Công ty chỉ khấu trừ nếu pháp luật yêu cầu.' : 'Bên nhận là cá nhân không đăng ký kinh doanh: khấu trừ 10% thuế TNCN mỗi lần chi khi đạt ngưỡng (NĐ 253/2026: '+fmt(LAW.nguongKhauTru)+' đồng/lần, đối chiếu văn bản gốc, TT 87/2026/TT-BTC). Lưu chứng từ khấu trừ, cam kết, MST cá nhân.']);
+      out.oblig.push(['Lương tối thiểu vùng','Không áp dụng vì đây không phải tiền lương.']);
+      out.oblig.push(['Thanh toán','Chỉ trả theo khối lượng hoặc kết quả đã nghiệm thu, có biên bản. Không trả đều hằng tháng như lương, không chấm công, không KPI nhân sự.']);
+    }
+  }
+
+  /* ---------- TRẠNG THÁI BHXH ---------- */
+  const ref=lw.ref;
+  let bh;
+  if(!main) bh={s:'maybe',h:'Chưa xác định',t:'Chưa có hợp đồng để ký nên chưa kết luận nghĩa vụ BHXH.'};
+  else if(mgr&&unpaid) bh={s:'no',h:'KHÔNG phải đóng BHXH',t:'Người quản lý khai không hưởng lương hoặc thù lao nên không có tiền lương làm căn cứ đóng. Công ty không được chi bất kỳ khoản nào cho người này.'};
+  else if(!isLab){
+    if(out.trahinh) bh={s:'yes',h:'CÓ RỦI RO PHẢI ĐÓNG BHXH',t:'Hợp đồng ghi là dân sự nhưng vận hành có dấu hiệu lao động ('+out.trahinh.join('; ')+'). Cơ quan BHXH hoặc thanh tra xác định lại theo Điều 13 BLLĐ 2019 thì công ty bị truy đóng BHXH, BHYT, BHTN.'};
+    else bh={s:'no',h:'KHÔNG phải đóng BHXH',t:'Quan hệ dân sự: bên nhận tự tham gia BHXH tự nguyện, BHYT hộ gia đình hoặc theo diện hộ kinh doanh.',c:'Chỉ đúng khi vận hành đúng bản chất: không chấm công, không giờ cố định, không cấp trên giao việc hằng ngày, trả theo kết quả nghiệm thu.'};
+  }
+  else if(dur==='d0') bh={s:'no',h:'KHÔNG phải đóng BHXH',t:'Hợp đồng dưới 1 tháng chưa thuộc diện BHXH bắt buộc.',c:'Nếu gia hạn hoặc ký tiếp làm tổng từ 1 tháng trở lên thì phải đóng từ thời điểm đó.'};
+  else if(main==='hdtv') bh={s:'maybe',h:'CHƯA BẮT BUỘC trong thời gian thử việc',t:'Hợp đồng thử việc riêng chưa phải hợp đồng lao động nên chưa bắt buộc đóng BHXH trong giai đoạn thử việc. Thực tiễn còn ý kiến trái chiều, nên hỏi cơ quan BHXH địa phương.',c:'Hết thử việc ký hợp đồng lao động và đóng BHXH từ ngày đó. Nếu thử việc nằm trong hợp đồng lao động thì đóng ngay.'};
+  else if(flags.includes('retire')) bh={s:'maybe',h:'CẦN XÁC MINH VỚI CƠ QUAN BHXH',t:'Người đủ tuổi nghỉ hưu hoặc đang hưởng lương hưu: điều kiện tham gia BHXH bắt buộc theo Luật BHXH 2024 cần đối chiếu từng trường hợp.'};
+  else if(main==='pt'){
+    if(ref===null) bh={s:'maybe',h:'CẦN XÁC MINH',t:'Ngưỡng tham chiếu BHXH cho người làm không trọn thời gian chỉ áp dụng từ 01/07/2025 (Luật BHXH 2024). Thời điểm đã chọn trước mốc này, công cụ không kết luận.'};
+    else if(pay===undefined) bh={s:'maybe',h:'CẦN NHẬP THÙ LAO ĐỂ KẾT LUẬN',t:'Làm không trọn thời gian: chỉ phải đóng BHXH khi lương tháng từ '+fmt(ref)+' đồng trở lên (mức tham chiếu tại '+ymFmt(lw.ym)+') và hợp đồng từ 1 tháng. Nhập thù lao ở câu A6.'};
+    else if(pay<ref && minH && hrsMonth() && minH*hrsMonth()>=ref) bh={s:'yes',h:'PHẢI đóng BHXH, BHYT, BHTN (trả lương đúng luật)',t:'Thù lao nhập '+fmt(pay)+' đồng thấp hơn ngưỡng '+fmt(ref)+' đồng, nhưng với lịch '+fmt(hrsMonth())+' giờ/tháng'+(ANS.A5===undefined?' (giả định 26 ngày/tháng)':'')+' thì lương tối thiểu theo giờ bắt buộc là '+fmt(minH*hrsMonth())+' đồng, đã vượt ngưỡng. Không thể vừa trả đúng lương tối thiểu giờ vừa miễn đóng BHXH.',c:'Muốn dưới ngưỡng BHXH hợp pháp thì phải giảm số giờ hoặc số ngày làm thực tế.'};
+    else if(pay>=ref) bh={s:'yes',h:'PHẢI đóng BHXH, BHYT, BHTN',t:'Lương '+fmt(pay)+' đồng/tháng đạt mức tham chiếu '+fmt(ref)+' đồng: phải đóng từ ngày hợp đồng có hiệu lực. Làm ít giờ không được miễn đóng.'};
+    else bh={s:'no',h:'KHÔNG phải đóng BHXH',t:'Làm không trọn thời gian, lương '+fmt(pay)+' đồng/tháng thấp hơn mức tham chiếu '+fmt(ref)+' đồng nên chưa thuộc diện đóng BHXH bắt buộc theo hợp đồng này.',c:'Nếu có thêm khoản trả thường xuyên, ổn định làm tổng lương từ '+fmt(ref)+' đồng trở lên thì phải đóng.'};
+  }
+  else bh={s:'yes',h:'PHẢI đóng BHXH, BHYT, BHTN',t:'Hợp đồng lao động từ 1 tháng trở lên: đóng đầy đủ từ ngày hợp đồng có hiệu lực. Người lao động đóng 10,5% (8% + 1,5% + 1%), công ty đóng 21,5% (17,5% + 3% + 1%). Trần tiền lương đóng '+(lw.tran?fmt(lw.tran):'...')+' đồng/tháng.'};
+  out.bh=bh;
+
+  /* ---------- KIỂM TRA TỰ ĐỘNG ---------- */
+  const ck=(s,h,t)=>out.checks.push({s,h,t});
+  // lương tối thiểu
+  if(!isLab) ck('na','Lương tối thiểu vùng','Không áp dụng với hợp đồng dân sự.');
+  else if(!minM) ck('chk','Lương tối thiểu vùng','Chưa có dữ liệu cho thời điểm đã chọn.');
+  else if(main==='pt'){
+    if(pay&&hrsMonth()){ const hrs=hrsMonth(); const hr=pay/hrs; if(hr<minH) ck('bad','Lương theo giờ so với tối thiểu vùng','Lương quy đổi '+fmt(hr)+' đồng/giờ ('+fmt(hrs)+' giờ/tháng) thấp hơn '+fmt(minH)+' đồng/giờ (vùng '+region+')'+(ANS.A5===undefined?' (giả định 26 ngày/tháng)':'')+'. Vi phạm lương tối thiểu.'); else ck('ok','Lương theo giờ so với tối thiểu vùng','Lương quy đổi '+fmt(hr)+' đồng/giờ, đạt mức tối thiểu '+fmt(minH)+' đồng/giờ.'); }
+    else ck('chk','Lương theo giờ so với tối thiểu vùng','Nhập thù lao (A6), số giờ mỗi ngày (A4) và số ngày mỗi tuần (A5) để kiểm tra. Mức tối thiểu vùng '+region+': '+fmt(minH)+' đồng/giờ.');
+  } else {
+    if(pay===undefined) ck('chk','Lương so với tối thiểu vùng','Nhập thù lao (A6). Mức tối thiểu vùng '+region+' tại '+ymFmt(lw.ym)+': '+fmt(minM)+' đồng/tháng.');
+    else if(pay<minM) ck('bad','Lương so với tối thiểu vùng','Thù lao '+fmt(pay)+' đồng thấp hơn mức tối thiểu vùng '+region+' ('+fmt(minM)+' đồng/tháng). Hợp đồng lao động trọn thời gian không được trả thấp hơn mức này.');
+    else if(pay<minM*1.07) ck('chk','Lương so với tối thiểu vùng','Đạt mức tối thiểu, nhưng nếu công việc đòi hỏi qua đào tạo nghề thì phải cao hơn ít nhất 7% ('+fmt(minM*1.07)+' đồng).');
+    else ck('ok','Lương so với tối thiểu vùng','Thù lao '+fmt(pay)+' đồng đạt mức tối thiểu vùng '+region+' ('+fmt(minM)+' đồng).');
+  }
+  // giờ làm
+  if(isLab){
+    if(hoursDay&&hoursDay>8) ck('bad','Giờ làm mỗi ngày','Làm '+hoursDay+' giờ/ngày vượt 8 giờ. Phần vượt là làm thêm giờ: cần sự đồng ý, trả ít nhất 150% và không quá 40 giờ/tháng, 200 giờ/năm (Điều 105, 107 BLLĐ).');
+    else if(hrsWeek&&hrsWeek>48) ck('bad','Giờ làm mỗi tuần','Làm '+hrsWeek+' giờ/tuần vượt 48 giờ (Điều 105 BLLĐ).');
+    else if(daysWeek===7) ck('bad','Nghỉ hằng tuần','Làm 7 ngày/tuần không có ngày nghỉ. Mỗi tuần nghỉ ít nhất 24 giờ liên tục (Điều 111 BLLĐ).');
+    else if(hoursDay||daysWeek) ck('ok','Giờ làm và nghỉ ngơi','Số giờ nhập nằm trong giới hạn 8 giờ/ngày, 48 giờ/tuần.');
+    else ck('chk','Giờ làm và nghỉ ngơi','Nhập số giờ mỗi ngày (A4) và số ngày mỗi tuần (A5).');
+  }
+  // part-time nhất quán
+  if(isLab){
+    if(isPart() && hrsWeek && hrsWeek>=40) ck('bad','Part-time có đúng là không trọn thời gian không','Lịch '+hrsWeek+' giờ/tuần gần bằng toàn thời gian. Nếu nhân viên chính thức cùng việc làm cùng số giờ thì đây là hợp đồng toàn thời gian: lương không thấp hơn tối thiểu vùng tháng và phải đóng BHXH.');
+    else if(ANS.A3==='full' && pay!==undefined && lw.ref && pay<lw.ref) ck('bad','Làm đủ giờ nhưng thù lao thấp','Làm đủ giờ như nhân viên chính thức mà chỉ trả '+fmt(pay)+' đồng/tháng, thấp hơn cả mức tham chiếu BHXH '+fmt(lw.ref)+' đồng. Không thể coi là part-time: vi phạm lương tối thiểu vùng và phải đóng BHXH.');
+    else if(isPart()) ck('ok','Part-time','Có lịch ngắn hơn nhân viên chính thức: ghi rõ giờ, ngày làm trong hợp đồng (Điều 32 BLLĐ).');
+  }
+  if(main==='pt' && hrsMonth() && minH){ const mn=minH*hrsMonth(); const hit=ref&&mn>=ref;
+    ck(hit?'bad':'chk','Mức trả tối thiểu cho lịch này','Lịch '+fmt(hrsMonth())+' giờ/tháng'+(ANS.A5===undefined?' (giả định 26 ngày/tháng)':'')+' × '+fmt(minH)+' đồng/giờ = '+fmt(mn)+' đồng/tháng.'+(ref?(hit?' Mức này đã đạt ngưỡng BHXH '+fmt(ref)+' đồng: với lịch này công ty không thể trả thấp hơn mà né BHXH, phải đóng BHXH.':' Mức này còn dưới ngưỡng BHXH '+fmt(ref)+' đồng nên nếu trả đúng mức tối thiểu thì chưa phải đóng BHXH; trả từ '+fmt(ref)+' đồng trở lên thì phải đóng.'):'')); }
+  // thử việc
+  if(main==='hdtv'||main==='hdld_tv') ck('chk','Thử việc','Mỗi công việc chỉ thử việc một lần. Thời gian tối đa theo trình độ (câu A8). Lương thử việc từ 85% lương công việc. Hết thử việc phải thông báo kết quả; đạt thì ký hợp đồng lao động.');
+  // nhất quán bản chất
+  if(ev.answered){
+    if(wantCivil && ev.verdict==='LD') ck('bad','Tên gọi hợp đồng và bản chất','Định ký hợp đồng dân sự nhưng bản chất là lao động.');
+    else if(wantCivil && ev.verdict==='GRAY') ck('chk','Tên gọi hợp đồng và bản chất','Vùng xám: cần dỡ bỏ dấu hiệu lao động trước khi ký hợp đồng dân sự.');
+    else if(out.trahinh) ck('bad','Tên gọi hợp đồng và bản chất','Có dấu hiệu trá hình: '+out.trahinh.join('; ')+'.');
+    else if(F) ck('ok','Tên gọi hợp đồng và bản chất','Loại hợp đồng định ký phù hợp với kết luận.');
+  }
+  // BHXH
+  ck(bh.s==='yes'?'bad':(bh.s==='no'?'ok':'chk'),'Nghĩa vụ BHXH',bh.h+'.');
+  if(pay!==undefined && lw.tran && pay>lw.tran) ck('chk','Trần tiền lương đóng BHXH','Thù lao vượt trần '+fmt(lw.tran)+' đồng: đóng BHXH theo mức trần.');
+  if(flags.length) ck('chk','Đối tượng đặc biệt','Có '+flags.filter(f=>f!=='unpaid').length+' mục đặc biệt được đánh dấu: xem phần cảnh báo.');
+
+  /* ---------- CẢNH BÁO ---------- */
+  out.checks.sort((a,b)=>({bad:0,chk:1,ok:2,na:3}[a.s]-{bad:0,chk:1,ok:2,na:3}[b.s]));
+  if(main && isLab && pay!==undefined && bh.s==='yes' && isPart() && ref && pay>=ref && pay<minM) out.alerts.push({l:'info',t:'Thù lao '+fmt(pay)+' đồng/tháng đạt ngưỡng BHXH nhưng thấp hơn lương tối thiểu tháng vùng '+region+'. Với part-time điều này chỉ hợp lệ khi lương theo giờ đạt tối thiểu giờ.'});
+  if(ev.verdict!=='DS' || wantCivil){ ev.contrib.filter(c=>c.s>0).sort((a,b)=>b.s-a.s).slice(0,6).forEach(c=>out.flip.push(c.txt)); }
+  if(F){
+    if(F==='seasonal') out.alerts.push({l:'danger',t:'Hợp đồng thời vụ không còn là loại riêng từ 01/01/2021. Ký thời vụ để né BHXH với hợp đồng từ 1 tháng là trái quy định. Dùng hợp đồng lao động xác định thời hạn.'});
+    if(wantCivil && ev.verdict==='LD') out.alerts.unshift({l:'danger',t:'Công ty định ký '+CONTRACTS[intendedMap[F]].name.toLowerCase()+' nhưng bản chất là quan hệ lao động. Nếu ký như vậy, hợp đồng bị xác định lại theo Điều 13 BLLĐ 2019, công ty bị truy đóng BHXH, BHYT, BHTN, có thể bị xử phạt hành chính và trách nhiệm hình sự khi trốn đóng đạt ngưỡng. Hãy ký '+(out.main?out.main.name.toLowerCase():'hợp đồng lao động')+', hoặc đổi cách vận hành theo mục "Muốn ký dân sự thì phải đổi" bên dưới.'});
+    if(wantCivil && ev.verdict==='GRAY') out.alerts.unshift({l:'warn',t:'Vùng xám: dấu hiệu chưa đủ rõ để ký hợp đồng dân sự một cách an toàn. Muốn ký '+CONTRACTS[intendedMap[F]].name.toLowerCase()+' phải dỡ bỏ các dấu hiệu lao động ở mục bên dưới trước khi ký, và vận hành đúng như vậy.'});
+    if(!wantCivil && F!=='seasonal' && ev.verdict==='DS') out.alerts.push({l:'info',t:'Quan hệ này có thể ký hợp đồng dân sự. Ký hợp đồng lao động vẫn hợp pháp nhưng phát sinh BHXH, kỷ luật lao động và các quyền của người lao động. Chọn theo đúng cách bạn vận hành.'});
+    if(F==='probation' && ANS.A1==='regular' && ev.verdict==='LD') out.alerts.push({l:'warn',t:'Thử việc chỉ áp dụng khi cần đánh giá năng lực và chỉ một lần cho một công việc, trong thời hạn tối đa theo trình độ. Dùng thử việc kéo dài để né BHXH là sai.'});
+  }
+  if(flags.includes('retire')) out.alerts.push({l:'info',t:'Người đủ tuổi nghỉ hưu hoặc đang hưởng lương hưu: kiểm tra điều kiện tham gia BHXH bắt buộc theo Luật BHXH 2024 với cơ quan BHXH. Hai bên có thể ký hợp đồng xác định thời hạn nhiều lần (Điều 148 BLLĐ). Vẫn phải ký hợp đồng lao động nếu có quản lý và trả công.'});
+  if(flags.includes('foreign')) out.alerts.push({l:'warn',t:'Người nước ngoài làm việc theo hợp đồng lao động cần giấy phép lao động hoặc giấy xác nhận không thuộc diện cấp phép. Kiểm tra diện BHXH bắt buộc áp dụng cho người nước ngoài.'});
+  if(flags.includes('minor')) out.alerts.push({l:'danger',t:'Người dưới 18 tuổi: chỉ làm công việc phù hợp, không làm việc nặng nhọc, độc hại, nguy hiểm. Người từ 15 đến dưới 18 tuổi cần người đại diện theo pháp luật đồng ý. Dưới 15 tuổi chỉ trong trường hợp luật cho phép. Không dùng khoán, dịch vụ để né.'});
+  if(flags.includes('student')) out.alerts.push({l:'warn',t:'Sinh viên thực tập: nếu chỉ thực tập theo thỏa thuận với nhà trường và không có quản lý, trả công như nhân viên thì dùng thỏa thuận thực tập. Nếu làm việc có trả tiền và chịu quản lý như nhân viên (giờ hành chính, chấm công) thì là hợp đồng lao động, dù gọi khoản tiền là "hỗ trợ".'});
+  if(flags.includes('other')) out.alerts.push({l:'info',t:'Người đang có hợp đồng lao động hoặc đóng BHXH ở nơi khác: lấy bản khai về hợp đồng song song và hỏi cơ quan BHXH cách xác định nơi đóng theo Luật BHXH 2024.'});
+  if(flags.includes('relative')) out.alerts.push({l:'info',t:'Người thân của chủ sở hữu hoặc thành viên góp vốn: hồ sơ dễ bị đối chiếu chặt. Lương hoặc tiền công phải có thật, có công việc thật, có chứng từ chi trả hợp lệ.'});
+  if(flags.includes('food')) out.alerts.push({l:'info',t:'Khu vực thực phẩm, bếp ăn, nhà hàng: bổ sung giấy khám sức khỏe, tập huấn an toàn thực phẩm và danh mục bệnh nghề nghiệp theo Phụ lục an toàn thực phẩm trong bộ hợp đồng.'});
+  if(main && !isLab && out.trahinh) out.alerts.push({l:'danger',t:'Dấu hiệu trá hình: '+out.trahinh.join('; ')+'. Với hợp đồng dân sự phải bỏ các điểm này trong vận hành, không chỉ trong câu chữ.'});
+  if(main && ev.verdict==='DS' && ANS.C1==='svcfee') out.alerts.push({l:'warn',t:'Phí dịch vụ cố định hằng tháng chỉ hợp lệ khi gắn với phạm vi dịch vụ cụ thể, có nghiệm thu từng kỳ và bên cung ứng tự chủ cách làm. Nếu không thì đó là lương.'});
+  if(lw.future) out.alerts.push({l:'info',t:'Thời điểm đã chọn sau '+ymFmt(NOW_YM)+': công cụ dùng mức hiện hành. Kiểm tra văn bản mới về lương tối thiểu vùng và lương cơ sở.'});
+  if(lw.tooOld) out.alerts.push({l:'warn',t:'Thời điểm đã chọn trước 01/2020: công cụ chưa có dữ liệu lương vùng.'});
+  if(!ev.enough) out.alerts.unshift({l:'info',t:'Chưa đủ dữ liệu. Trả lời thêm câu A1, ít nhất ba trong bốn dấu hiệu chính B1, B2, B3, B5 và câu C1 để có kết luận.'});
+  if(ev.answered && ev.verdict==='GRAY') out.alerts.push({l:'warn',t:'Vùng xám. Nguyên tắc thận trọng: ký hợp đồng lao động. Muốn ký hợp đồng dân sự phải đổi cách vận hành thực tế trước.'});
+
+  /* ---------- ĐIỀU KIỆN KÝ PART-TIME ---------- */
+  if(F==='pt'||main==='pt'){
+    const c=[]; const add=(s,h,t)=>c.push({s,h,t});
+    if(ANS.A3==='full') add('bad','Giờ làm ngắn hơn nhân viên chính thức','Bạn trả lời làm đủ giờ: không phải part-time. Phải ký hợp đồng toàn thời gian.');
+    else if(isPart()) add('ok','Giờ làm ngắn hơn nhân viên chính thức','Có lịch ngắn hơn theo ngày hoặc tuần (Điều 32 BLLĐ). Việc ngắn hơn phải có thật trong vận hành, không chỉ ghi trong hợp đồng.');
+    else add('chk','Giờ làm ngắn hơn nhân viên chính thức','Chưa rõ. Nhập số giờ mỗi ngày (A4), số ngày mỗi tuần (A5).');
+    if(hrsWeek&&hrsWeek>=40) add('bad','Lịch không gần bằng toàn thời gian','Lịch '+hrsWeek+' giờ/tuần quá gần toàn thời gian, dễ bị xác định là toàn thời gian.'); else if(hrsWeek) add('ok','Lịch không gần bằng toàn thời gian',hrsWeek+' giờ/tuần.');
+    if(minH&&pay&&hrsMonth()){ const hr=pay/hrsMonth(); add(hr<minH?'bad':'ok','Lương theo giờ không thấp hơn tối thiểu giờ',fmt(hr)+' đồng/giờ so với tối thiểu '+fmt(minH)+' đồng/giờ (vùng '+region+').'); } else add('chk','Lương theo giờ không thấp hơn tối thiểu giờ','Nhập thù lao, số giờ và số ngày để kiểm tra. Mức tối thiểu vùng '+region+': '+(minH?fmt(minH):'...')+' đồng/giờ.');
+    add('chk','Ghi rõ trong hợp đồng','Số giờ mỗi ngày, số ngày mỗi tuần, thời điểm bắt đầu và kết thúc ca, cách tính lương theo giờ hoặc theo tháng, quy định làm thêm giờ (mẫu 03 đã có các điều khoản này).');
+    add('chk','Giữ chứng cứ giờ làm thực tế','Bảng chấm công theo giờ. Nếu thực tế làm đủ ca như nhân viên chính thức thì bị xác định lại.');
+    add('chk','Bản khai hợp đồng khác','Lấy cam kết người lao động có hay không hợp đồng lao động ở nơi khác để xử lý BHXH, thuế.');
+    add('chk','Quyền lợi theo tỷ lệ','Nghỉ phép năm, nghỉ lễ, thưởng, phụ cấp tính theo thời gian làm việc thực tế hoặc theo thỏa thuận, không thấp hơn quy định chung.');
+    if(ref&&pay) add(pay>=ref?'bad':'ok','BHXH',pay>=ref?'Lương '+fmt(pay)+' đồng đạt ngưỡng '+fmt(ref)+' đồng: phải đóng BHXH dù làm ít giờ.':'Lương '+fmt(pay)+' đồng dưới ngưỡng '+fmt(ref)+' đồng: chưa phải đóng BHXH.');
+    out.pt=c;
+    out.ptFail=ANS.A3==='full'||(hrsWeek&&hrsWeek>=40);
+  }
+  /* ---------- ƯỚC TÍNH CHI PHÍ ---------- */
+  if(isLab && pay && bh.s!=='maybe' && lw.tran){
+    const base=Math.min(pay,lw.tran); const nld=bh.s==='yes'?base*0.105:0; const dn=bh.s==='yes'?base*0.215:0;
+    let tax=null; if(lw.ym>='2026-01'){ const ti=pay-nld-lw.gt.bt-(ANS.A10||0)*lw.gt.npt; tax=taxVN(ti); }
+    out.est={base:bh.s==='yes'?base:0,nld,dn,tax,net:pay-nld-(tax||0),total:pay+dn,dep:ANS.A10||0,gt:lw.gt};
+  }
+  return out;
+}
+
+/* ---------- Hiển thị ---------- */
+function gauge(R){
+  const pay=ANS.A6, lw=R.lw; if(pay===undefined) return '';
+  const marks=[]; if(lw.ref) marks.push({v:lw.ref,c:'var(--warn)',t:'Mức tham chiếu BHXH'}); if(R.minM) marks.push({v:R.minM,c:'var(--ld)',t:'Lương tối thiểu vùng '+(ANS.A7||1)});
+  const max=Math.max(pay,...marks.map(m=>m.v))*1.12; const pc=v=>Math.min(100,v/max*100);
+  return `<div class="gauge" role="img" aria-label="So sánh thù lao với mức tham chiếu BHXH và lương tối thiểu vùng"><div class="gtrack"><i class="gfill" style="width:${pc(pay)}%"></i>${marks.map(m=>`<b class="gmark" style="left:${pc(m.v)}%;background:${m.c}"></b>`).join('')}</div>
+  <ul class="glegend"><li><span class="dot" style="background:var(--fg)"></span>Thù lao nhập <b>${fmt(pay)}</b></li>${marks.map(m=>`<li><span class="dot" style="background:${m.c}"></span>${esc(m.t)} <b>${fmt(m.v)}</b></li>`).join('')}</ul></div>`;
+}
+function wageMini(R){
+  const lw=R.lw; if(!lw.wage) return ''; const r=+(ANS.A7||1);
+  return `<div class="card"><h3>Lương tối thiểu vùng tại ${ymFmt(lw.ym)}</h3><p class="hint" style="margin:2px 0 8px">${esc(lw.wage.nd)}</p><div class="tw"><table style="min-width:0"><thead><tr><th>Vùng</th><th>Tháng (đồng)</th><th>Giờ (đồng)</th></tr></thead><tbody>${[0,1,2,3].map(i=>`<tr class="${i===r-1?'hl':''}"><td>Vùng ${['I','II','III','IV'][i]}${i===r-1?' (đang chọn)':''}</td><td class="num">${fmt(lw.wage.m[i])}</td><td class="num">${fmt(lw.wage.h[i])}</td></tr>`).join('')}</tbody></table></div>
+  <p class="hint" style="margin:8px 0 0">Lương cơ sở ${fmt(lw.lcs.v)} đồng (${esc(lw.lcs.nd)})${lw.ref?`. Mức tham chiếu BHXH ${fmt(lw.ref)} đồng. Trần tiền lương đóng ${fmt(lw.tran)} đồng.`:'. Trước 01/07/2025 chưa áp dụng mức tham chiếu theo Luật BHXH 2024.'}</p></div>`;
+}
+function estBox(R){
+  const e=R.est; if(!e) return '';
+  return `<div class="card"><h3>Ước tính hằng tháng</h3><p class="hint" style="margin:2px 0 8px">Giả định toàn bộ thù lao là tiền lương chịu thuế và là căn cứ đóng BHXH. Chỉ tham khảo.</p><div class="tw"><table style="min-width:0"><tbody>
+  <tr><td>Thù lao</td><td class="num">${fmt(ANS.A6)}</td></tr>
+  <tr><td>Người lao động đóng BHXH, BHYT, BHTN (10,5%)</td><td class="num">− ${fmt(e.nld)}</td></tr>
+  <tr><td>Thuế TNCN ${e.tax===null?'(chỉ ước tính từ 2026)':'(giảm trừ '+fmt(e.gt.bt)+(e.dep?' + '+e.dep+' người phụ thuộc':'')+')'}</td><td class="num">${e.tax===null?'—':'− '+fmt(e.tax)}</td></tr>
+  <tr class="hl"><td>Người lao động nhận về</td><td class="num">${fmt(e.net)}</td></tr>
+  <tr><td>Công ty đóng BHXH, BHYT, BHTN (21,5%)</td><td class="num">+ ${fmt(e.dn)}</td></tr>
+  <tr class="hl"><td>Tổng chi phí công ty</td><td class="num">${fmt(e.total)}</td></tr></tbody></table></div></div>`;
+}
+const fl=f=>`<a class="tag" href="index.html#hd-${f.slice(0,2)}" style="text-decoration:none;color:var(--accent)">${esc(f)} – điền mẫu →</a>`;
+const CKL={ok:'Đạt',bad:'Vi phạm',chk:'Cần kiểm tra',na:'Không áp dụng'};
+function render(){
+  const R=build(); const ev=R.ev; const done=QB.questions.filter(q=>q.w&&(ANS[q.id]!==undefined)).length; const total=QB.questions.filter(q=>q.w).length;
+  const lpct=Math.round(ev.lp*100);
+  const vt={LD:['Quan hệ lao động','Ký hợp đồng lao động'],DS:['Quan hệ dân sự','Ký hợp đồng dân sự'],GRAY:['Vùng xám','Thận trọng: nghiêng về hợp đồng lao động']}[ev.verdict];
+  let h='';
+  if(!ev.answered){ h=`<div class="verdict"><div class="k">Kết luận</div><h2>Chưa có dữ liệu</h2><p class="muted" style="margin:0">Dán mô tả công việc và bấm "Đọc mô tả và gợi ý đáp án", hoặc trả lời các câu hỏi bên trái. Thử nút "Điền ví dụ" để xem cách hoạt động.</p></div>`; }
+  else {
+    h+=`<div class="verdict ${ev.verdict}"><div class="k">${ev.enough?'Kết luận':'Kết luận tạm thời'} · ${vt[0]}</div><h2>${R.main?esc(R.main.name):'Chưa có hợp đồng để ký'}</h2><div>${esc(vt[1])}${R.alt?'. Phương án phụ: '+esc(R.alt.name):''}</div>
+      <div class="meter" role="img" aria-label="Nghiêng lao động ${lpct}%, nghiêng dân sự ${100-lpct}%"><i class="l" style="width:${lpct}%"></i><i class="d" style="width:${100-lpct}%"></i></div>
+      <div class="meterlab"><span>Dấu hiệu lao động ${lpct}%</span><span>Dấu hiệu dân sự ${100-lpct}%</span></div>
+      <div class="prog" title="Đã trả lời ${done}/${total}"><i style="width:${Math.round(done/total*100)}%"></i></div><div class="hint">Đã trả lời ${done}/${total} câu có tính điểm · Thời điểm áp dụng ${ymFmt(R.lw.ym)}</div></div>`;
+    const b=R.bh; const ico={yes:'ĐÓNG',no:'KHÔNG ĐÓNG',maybe:'XÁC MINH'}[b.s];
+    h+=`<div class="bh ${b.s}" role="status"><div class="bhk"><span class="bhico">${ico}</span> Nghĩa vụ BHXH, BHYT, BHTN</div><div class="bhh">${esc(b.h)}</div><p>${esc(b.t)}</p>${b.c?`<p class="bhc">${esc(b.c)}</p>`:''}${gauge(R)}</div>`;
+    if(R.checks.length) h+=`<div class="card"><h3>Kiểm tra pháp lý tự động</h3><ul class="cklist">`+R.checks.map(c=>`<li class="ck ${c.s}"><span class="ckp">${CKL[c.s]}</span><div><b>${esc(c.h)}</b><div>${esc(c.t)}</div></div></li>`).join('')+`</ul></div>`;
+    if(R.pt) h+=`<div class="card"><h3>Muốn ký part-time thì cần những gì</h3><p class="hint" style="margin:2px 0 0">${R.ptFail?'Chưa đủ điều kiện ký part-time: ký hợp đồng toàn thời gian, trả không thấp hơn lương tối thiểu tháng và đóng BHXH đầy đủ.':'Part-time là hợp đồng lao động có thời giờ làm ngắn hơn. Vẫn có quản lý, chấm công, kỷ luật; khác ở số giờ, cách tính lương và ngưỡng BHXH.'}</p><ul class="cklist">`+R.pt.map(c=>`<li class="ck ${c.s}"><span class="ckp">${CKL[c.s]}</span><div><b>${esc(c.h)}</b><div>${esc(c.t)}</div></div></li>`).join('')+`</ul><p class="hint" style="margin:10px 0 0">Xem bảng so sánh part-time và toàn thời gian ở tab "Part-time và toàn thời gian".</p></div>`;
+    if(R.alerts.length) h+=`<div class="card"><h3>Cảnh báo</h3><div style="margin-top:8px">`+R.alerts.map(a=>`<div class="alert ${a.l}"><b>${{danger:'Rủi ro',warn:'Lưu ý',info:'Ghi chú',ok:'Ổn'}[a.l]}</b><span>${esc(a.t)}</span></div>`).join('')+`</div></div>`;
+    h+=wageMini(R); h+=estBox(R);
+    if(R.why.length) h+=`<div class="card"><h3>Vì sao có kết luận này</h3><ul class="tight">`+R.why.map(w=>`<li>${esc(w)}</li>`).join('')+`</ul></div>`;
+    if(R.main){
+      h+=`<div class="card"><h3>Mẫu và nghĩa vụ</h3><dl class="kv" style="margin-top:8px"><dt>Mẫu nên dùng</dt><dd>${fl(R.main.file)}${R.alt?` ${fl(R.alt.file)}`:''}</dd>`+R.oblig.map(o=>`<dt>${esc(o[0])}</dt><dd>${esc(o[1])}</dd>`).join('')+`</dl></div>`;
+      h+=`<div class="card"><h3>Hồ sơ cần lưu</h3><ul class="tight chk">`+R.docs.map(d=>`<li>${esc(d)}</li>`).join('')+`</ul></div>`;
+    }
+    if(R.flip.length) h+=`<details class="card"><summary>Muốn ký dân sự thì phải đổi những gì</summary><p class="hint" style="margin:6px 0 0">Các dấu hiệu dưới đây kéo quan hệ về hợp đồng lao động. Chỉ ký hợp đồng dân sự khi các điểm này đã bỏ thật trong vận hành, không chỉ bỏ trên giấy.</p><ul class="tight">`+R.flip.map(f=>`<li>${esc(f)}</li>`).join('')+`</ul></details>`;
+    h+=`<div class="row"><button class="btn" id="btnCopy" type="button">Sao chép báo cáo</button><span class="hint">Công cụ hỗ trợ tham khảo, không thay thế tư vấn pháp lý.</span></div>`;
+  }
+  $('#res').innerHTML=h;
+  $('#barTxt').textContent = ev.answered ? ((R.bh?R.bh.h:'')+' · '+(R.main?R.main.name:'Cần xử lý thêm')) : 'Chưa đủ dữ liệu';
+  const bar=$('#bar'); bar.className='bar '+(R.bh?R.bh.s:'');
+  const bc=$('#btnCopy'); if(bc) bc.onclick=()=>copyReport(R);
+  window.__R=R;
+}
+function reportText(R){
+  const L=[]; L.push('KẾT LUẬN LOẠI HỢP ĐỒNG (pháp luật áp dụng tại '+ymFmt(R.lw.ym)+')'); L.push('Kết luận: '+({LD:'Quan hệ lao động',DS:'Quan hệ dân sự',GRAY:'Vùng xám'}[R.ev.verdict])+' ('+Math.round(R.ev.lp*100)+'% dấu hiệu lao động)');
+  L.push('Hợp đồng nên ký: '+(R.main?R.main.name:'chưa xác định')+(R.alt?' | Phương án phụ: '+R.alt.name:''));
+  L.push('BHXH: '+R.bh.h+'. '+R.bh.t+(R.bh.c?' '+R.bh.c:''));
+  L.push(''); L.push('Vì sao:'); R.why.forEach(w=>L.push('- '+w));
+  L.push(''); L.push('Kiểm tra tự động:'); R.checks.forEach(c=>L.push('- ['+CKL[c.s]+'] '+c.h+': '+c.t));
+  L.push(''); L.push('Cảnh báo:'); R.alerts.forEach(a=>L.push('- ['+a.l+'] '+a.t));
+  L.push(''); L.push('Nghĩa vụ:'); R.oblig.forEach(o=>L.push('- '+o[0]+': '+o[1]));
+  L.push(''); L.push('Hồ sơ cần lưu:'); R.docs.forEach(d=>L.push('[ ] '+d));
+  return L.join('\n');
+}
+function copyReport(R){
+  const t=reportText(R);
+  (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Đã sao chép báo cáo')).catch(()=>{
+    const ta=document.createElement('textarea'); ta.value=t; ta.style.cssText='position:fixed;left:8px;right:8px;bottom:80px;height:40vh;z-index:9'; document.body.appendChild(ta); ta.select(); toast('Chọn và sao chép nội dung trong khung (Ctrl+C), bấm ra ngoài để đóng'); ta.onblur=()=>ta.remove();
+  });
+}
+let tt; function toast(m){const t=$('#toast'); t.textContent=m; t.hidden=false; clearTimeout(tt); tt=setTimeout(()=>t.hidden=true,3200);}
+
+/* ---------- Tra cứu lương vùng ---------- */
+function buildWage(){
+  const root=$('#t4');
+  root.innerHTML=`<div class="card" style="max-width:760px"><h3>Tra cứu theo thời điểm</h3><p class="hint" style="margin:4px 0 10px">Chọn tháng và năm. Công cụ trả về lương tối thiểu vùng, lương cơ sở, mức tham chiếu BHXH, trần tiền lương đóng BHXH và mức giảm trừ gia cảnh có hiệu lực tại thời điểm đó.</p>
+  <label class="fld" for="wq">Tháng/năm</label><input type="month" id="wq" value="${ANS.A0||NOW_YM}" min="2020-01" class="mi"><div id="wout" style="margin-top:14px"></div></div>
+  <h2 style="margin:22px 0 8px">Lịch sử lương tối thiểu vùng</h2><div class="tw"><table><thead><tr><th>Hiệu lực</th><th>Văn bản</th><th>Vùng I</th><th>Vùng II</th><th>Vùng III</th><th>Vùng IV</th></tr></thead><tbody>${WAGE.slice().reverse().map(w=>`<tr><td>${ymFmt(w.f)} đến ${w.t?ymFmt(w.t):'nay'}</td><td>${esc(w.nd)}</td>${w.m.map((m,i)=>`<td class="num">${fmt(m)}<div class="hint">${fmt(w.h[i])}/giờ</div></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <h2 style="margin:22px 0 8px">Lương cơ sở và mức tham chiếu BHXH</h2><div class="tw"><table style="min-width:520px"><thead><tr><th>Hiệu lực</th><th>Văn bản</th><th>Lương cơ sở</th><th>Trần đóng BHXH (20 lần)</th></tr></thead><tbody>${LCS.slice().reverse().map(w=>`<tr><td>${ymFmt(w.f)} đến ${w.t?ymFmt(w.t):'nay'}</td><td>${esc(w.nd)}</td><td class="num">${fmt(w.v)}</td><td class="num">${fmt(w.v*20)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="hint" style="margin:8px 0 0;max-width:70ch">Từ 01/07/2025 (Luật BHXH 2024) mức tham chiếu để xác định người làm không trọn thời gian có phải đóng BHXH bằng lương cơ sở. Trước mốc này công cụ không áp dụng ngưỡng đó.</p>
+  <h2 style="margin:22px 0 8px">Giảm trừ gia cảnh</h2><div class="tw"><table style="min-width:520px"><thead><tr><th>Hiệu lực</th><th>Văn bản</th><th>Bản thân</th><th>Mỗi người phụ thuộc</th></tr></thead><tbody>${GTR.slice().reverse().map(w=>`<tr><td>${ymFmt(w.f)} đến ${w.t?ymFmt(w.t):'nay'}</td><td>${esc(w.nd)}</td><td class="num">${fmt(w.bt)}</td><td class="num">${fmt(w.npt)}</td></tr>`).join('')}</tbody></table></div>`;
+  const upd=()=>{ const v=$('#wq').value; const lw=lawAt(v||NOW_YM); let o='';
+    if(lw.tooOld) o='<div class="alert warn"><b>Lưu ý</b><span>Trước 01/2020: chưa có dữ liệu.</span></div>';
+    else { o=(lw.future?'<div class="alert info"><b>Ghi chú</b><span>Thời điểm sau '+ymFmt(NOW_YM)+': hiển thị mức hiện hành, cần kiểm tra văn bản mới.</span></div>':'')+
+      `<div class="tw"><table style="min-width:0"><thead><tr><th>Vùng</th><th>Tháng (đồng)</th><th>Giờ (đồng)</th></tr></thead><tbody>${[0,1,2,3].map(i=>`<tr><td>Vùng ${['I','II','III','IV'][i]}</td><td class="num">${fmt(lw.wage.m[i])}</td><td class="num">${fmt(lw.wage.h[i])}</td></tr>`).join('')}</tbody></table></div>
+      <dl class="kv" style="margin-top:12px"><dt>Văn bản</dt><dd>${esc(lw.wage.nd)}</dd><dt>Lương cơ sở</dt><dd>${fmt(lw.lcs.v)} đồng (${esc(lw.lcs.nd)})</dd><dt>Mức tham chiếu BHXH</dt><dd>${lw.ref?fmt(lw.ref)+' đồng':'Chưa áp dụng (trước 01/07/2025)'}</dd><dt>Trần đóng BHXH</dt><dd>${fmt(lw.tran)} đồng</dd><dt>Giảm trừ gia cảnh</dt><dd>${fmt(lw.gt.bt)} đồng bản thân, ${fmt(lw.gt.npt)} đồng mỗi người phụ thuộc (${esc(lw.gt.nd)})</dd></dl>
+      <div class="row"><button class="btn small" id="useDate" type="button">Dùng thời điểm này cho đánh giá</button></div>`; }
+    $('#wout').innerHTML=o; const u=$('#useDate'); if(u) u.onclick=()=>{ANS.A0=v; syncForm(); render(); document.querySelector('nav.tabs button[data-tab="t1"]').click(); toast('Đã đặt thời điểm '+ymFmt(v));}; };
+  $('#wq').addEventListener('input',upd); upd();
+}
+
+/* ---------- Tab so sánh và pháp lý ---------- */
+const CMP=[
+ ['Bản chất','Điều khoản trong HĐLĐ hoặc hợp đồng riêng trước khi nhận chính thức','Việc làm có trả công, có quản lý, điều hành, giám sát','HĐLĐ thông thường, chỉ khác thời giờ làm ngắn hơn (Điều 32)','Dân sự: nhận khoán khối lượng hoặc sản phẩm, tự chủ cách làm','Dân sự: cung ứng dịch vụ độc lập','Dịch vụ dân sự, trả theo sản phẩm hoặc hoa hồng'],
+ ['Quản lý, giám sát','Có','Có','Có','Không, chỉ nghiệm thu','Không, chỉ nghiệm thu','Không nên có'],
+ ['Giờ làm cố định, chấm công','Có','Có','Có, theo số giờ thực tế','Không, chỉ có hạn hoàn thành','Không, chỉ có lịch dịch vụ','Không'],
+ ['Cách trả tiền','Tháng hoặc ngày, từ 85% lương công việc','Lương tháng, giờ, sản phẩm nhưng vẫn là lương','Lương theo giờ hoặc tháng, không thấp hơn tối thiểu giờ','Theo khối lượng nghiệm thu','Phí theo gói hoặc đợt nghiệm thu','Hoa hồng, theo sản phẩm'],
+ ['BHXH, BHYT, BHTN','Có nếu thử việc nằm trong HĐLĐ từ 1 tháng. Hợp đồng thử việc riêng: chưa bắt buộc','Có, từ 1 tháng trở lên','Có nếu lương từ 2.530.000 đồng/tháng và hợp đồng từ 1 tháng','Không nếu đúng bản chất. Có nếu bị xác định lại','Không nếu đúng bản chất','Không nếu đúng bản chất'],
+ ['Thuế TNCN','Lũy tiến nếu từ 3 tháng, 10% nếu dưới 3 tháng khi đạt ngưỡng','Lũy tiến 5 bậc nếu từ 3 tháng','Như HĐLĐ','Cá nhân không ĐKKD: khấu trừ 10% khi đạt ngưỡng','Có ĐKKD: hóa đơn. Không ĐKKD: khấu trừ 10%','Như dịch vụ'],
+ ['Mẫu','01 hoặc 02','02','03','04','05','06'],
+ ['Rủi ro bị xác định lại','Trung bình','Thấp','Trung bình đến cao','Cao nếu trả cố định hằng tháng','Cao nếu có giờ làm và chấm công','Cao nếu có lịch cố định, KPI, cấp trên']
+];
+const PTC=[
+ ['Giờ làm','Ngắn hơn giờ bình thường theo ngày hoặc tuần (Điều 32), ghi rõ trong hợp đồng','8 giờ/ngày, 48 giờ/tuần là tối đa bình thường (Điều 105)'],
+ ['Lương tối thiểu','Tính theo giờ: không thấp hơn lương tối thiểu giờ của vùng (vùng I: 25.500 đồng/giờ từ 01/01/2026)','Không thấp hơn lương tối thiểu tháng của vùng (vùng I: 5.310.000 đồng)'],
+ ['BHXH, BHYT, BHTN','Đóng khi lương tháng từ mức tham chiếu (2.530.000 đồng từ 01/07/2026) và hợp đồng từ 1 tháng; dưới mức này chưa bắt buộc','Đóng đầy đủ từ ngày hợp đồng có hiệu lực, mọi mức lương'],
+ ['Làm thêm giờ','Phần vượt giờ làm đã thỏa thuận cần có thỏa thuận; vượt giờ bình thường mới theo Điều 107','Phần vượt 8 giờ/ngày trả ít nhất 150%, giới hạn 40 giờ/tháng'],
+ ['Nghỉ phép, lễ','Hưởng theo thỏa thuận và quy định chung, tính theo thời gian làm việc thực tế','Nghỉ phép năm 12 ngày, nghỉ lễ hưởng nguyên lương'],
+ ['Chứng từ cần có','Hợp đồng ghi giờ và ngày làm, bảng chấm công theo giờ, bảng quy đổi lương giờ, cam kết hợp đồng khác','Hợp đồng đủ nội dung Điều 21, chấm công theo ngày, hồ sơ BHXH đầy đủ'],
+ ['Rủi ro hay gặp','Lịch thực tế gần đủ giờ hoặc trả dưới lương giờ tối thiểu thì bị xác định lại là toàn thời gian, truy đóng BHXH','Gọi là "thực tập", "hỗ trợ", "cộng tác" mà làm giờ hành chính thì vẫn là hợp đồng lao động toàn thời gian']
+];
+function buildPT(){
+  $('#t5').innerHTML=`<p class="muted" style="margin:0 0 10px;max-width:70ch">Part-time không phải loại hợp đồng riêng: đây là hợp đồng lao động có thời giờ làm việc ngắn hơn (Điều 32 Bộ luật Lao động 2019). Không có ngoại lệ về quản lý, kỷ luật, thuế. Chỉ có thể khác ở số giờ, lương theo giờ và ngưỡng BHXH.</p><div class="tw"><table style="min-width:640px"><thead><tr><th>Nội dung</th><th>Part-time (không trọn thời gian)</th><th>Toàn thời gian</th></tr></thead><tbody>${PTC.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="hint" style="margin:8px 0 0;max-width:70ch">Mức lương tối thiểu giờ và ngưỡng BHXH ở bảng này là của thời điểm 10/2026. Tab "Lương vùng" có số liệu theo từng thời điểm.</p>`;
+}
+function buildCmp(){
+  const H=['Tiêu chí','Thử việc','HĐLĐ','HĐLĐ part-time','Khoán việc','Dịch vụ','CTV'];
+  $('#t2').innerHTML=`<p class="muted" style="margin:0 0 10px;max-width:70ch">Bộ luật Lao động 2019 chỉ có hai loại hợp đồng lao động: không xác định thời hạn và xác định thời hạn đến 36 tháng. Thời vụ, part-time, thử việc, khoán, CTV không phải loại riêng. Mỗi tên gọi phải quy về hợp đồng lao động hoặc hợp đồng dân sự theo bản chất.</p><div class="tw"><table><thead><tr>${H.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${CMP.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function buildLaw(){
+  const rows=[
+   ['Phép thử bản chất','Điều 13 BLLĐ 2019: có việc làm trả công, tiền lương và sự quản lý, điều hành, giám sát thì là hợp đồng lao động, bất kể tên gọi.'],
+   ['Loại hợp đồng lao động','Điều 20 BLLĐ 2019: không xác định thời hạn, hoặc xác định thời hạn tối đa 36 tháng. Thời vụ dưới 12 tháng đã bỏ từ 01/01/2021.'],
+   ['Làm việc không trọn thời gian','Điều 32 BLLĐ 2019.'],
+   ['Thử việc','Điều 24 đến 27 BLLĐ 2019: tối đa 180, 60, 30, 6 ngày theo trình độ; lương từ 85%; một lần cho một công việc.'],
+   ['Hợp đồng dân sự','Điều 513 đến 518 Bộ luật Dân sự 2015 (dịch vụ).'],
+   ['BHXH','Luật BHXH 41/2024/QH15, Nghị định 158/2025/NĐ-CP. Mức tham chiếu '+fmt(LAW.refBHXH)+' đồng từ 01/7/2026 (Nghị định 161/2026/NĐ-CP). Trần tiền lương đóng '+fmt(LAW.tranBHXH)+' đồng.'],
+   ['Lương tối thiểu vùng','Nghị định 293/2025/NĐ-CP: vùng I 5.310.000, vùng II 4.730.000, vùng III 4.140.000, vùng IV 3.700.000 đồng/tháng, từ 01/01/2026.'],
+   ['Thuế TNCN','Luật 109/2025/QH15, Nghị định 253/2026/NĐ-CP, Thông tư 87/2026/TT-BTC. Giảm trừ bản thân 15,5 triệu, người phụ thuộc 6,2 triệu (Nghị quyết 110/2025). Biểu lũy tiến 5 bậc. Ngưỡng khấu trừ 10% là '+fmt(LAW.nguongKhauTru)+' đồng/lần theo nguồn thứ cấp, cần đối chiếu văn bản gốc.'],
+   ['Hợp đồng điện tử','Nghị định 337/2025/NĐ-CP.'],
+   ['Xử phạt lao động, BHXH','Nghị định 283/2026/NĐ-CP (từ 10/9/2026, thay Nghị định 12/2022). Trốn đóng BHXH đạt ngưỡng có thể bị xử lý hình sự theo Bộ luật Hình sự.'],
+   ['Người quản lý doanh nghiệp','Luật Doanh nghiệp 2020: Điều 167 (công ty cổ phần), Điều 67 (công ty TNHH hai thành viên trở lên) về giao dịch với người quản lý.']];
+  $('#t3').innerHTML=`<p class="muted" style="margin:0 0 10px;max-width:70ch">Kiểm tra theo pháp luật hiện hành đến ngày 15/10/2026. Một số số liệu lấy từ nguồn thứ cấp, đối chiếu văn bản gốc hoặc cơ quan BHXH, thuế trước khi áp dụng chính thức.</p><div class="tw"><table style="min-width:640px"><thead><tr><th>Nội dung</th><th>Căn cứ</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div>`;
+}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.tabpane').forEach(p=>p.hidden=p.id!==b.dataset.tab);
+});
+$('#barGo').onclick=()=>$('#res').scrollIntoView({behavior:'smooth'});
+buildForm(); buildCmp(); buildLaw(); buildWage(); buildPT(); render();
+</script></body></html>
