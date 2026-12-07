@@ -574,9 +574,107 @@ const R=[
   st:['Tháng 01/2027: gửi người lao động mẫu giấy ủy quyền quyết toán, nhận lại bản ký.','Rà soát đăng ký người phụ thuộc, mã số thuế cá nhân.','Chốt bảng lương, thưởng 2026 và số thuế đã khấu trừ, chuyển kế toán lập tờ khai.'],
   pre:['Bảng lương, thưởng 12 tháng 2026','Danh sách người phụ thuộc','Chứng từ khấu trừ thuế đã cấp'],err:['Nhận ủy quyền của người có thu nhập vãng lai ở nơi khác không đủ điều kiện']}
 ];
+/* ---------- Hướng dẫn chi tiết từng bước, ảnh chụp cổng nộp và liên kết (cập nhật 07/12/2026) ---------- */
+const TVPL='https://thuvienphapluat.vn/van-ban/';
+const GUIDE={
+ 'r-pli':{
+  st:['Từ ngày 29/5/2026 Cổng Dịch vụ công Quốc gia do Trung tâm Dữ liệu quốc gia (Bộ Công an) vận hành tại dichvucong.gov.vn; cổng cũ vpcp.dichvucong.gov.vn được duy trì trong thời gian chuyển đổi và vẫn có thủ tục này. Mở vpcp.dichvucong.gov.vn, bấm "Đăng nhập" (góc phải trên) bằng tài khoản định danh của doanh nghiệp.',
+   'Gõ vào ô tìm kiếm: "báo cáo tình hình sử dụng lao động", bấm Enter. Nếu kết quả trống, bấm lại biểu tượng kính lúp hoặc mở thẳng trang thủ tục (liên kết bên dưới).',
+   'Chọn đúng thủ tục "Thủ tục liên thông đăng ký điều chỉnh đóng bảo hiểm xã hội bắt buộc, bảo hiểm y tế, bảo hiểm thất nghiệp và báo cáo tình hình sử dụng lao động" (mã 3.000153). Không chọn nhầm thủ tục đăng ký đóng BHXH thông thường.',
+   'Bấm "Nộp trực tuyến", chọn cơ quan nhận báo cáo lao động là Sở Nội vụ nơi đặt trụ sở, chi nhánh hoặc văn phòng đại diện, bấm "Đăng ký". Thấy thông báo thành công thì bấm "Thoát".',
+   'Nhập biểu mẫu khai báo và gửi hồ sơ trên hệ thống BHXH. Sau đó Cổng tự lấy dữ liệu lao động từ cơ sở dữ liệu BHXH và gửi báo cáo về hệ thống một cửa của địa phương theo kỳ báo cáo.',
+   'Lưu mã hồ sơ, chụp màn hình thông báo thành công; vào mục tra cứu hồ sơ trên Cổng để kiểm tra trạng thái.',
+   'Hà Nội: Trung tâm Dịch vụ việc làm Hà Nội mở kênh chuyên trách hces.vn (4 bước: nhập mã số thuế và thông tin liên hệ, nhận mã xác minh qua email → nhập danh sách lao động thủ công bằng nút "Thêm người" hoặc "Tải file mẫu" rồi "Import Excel" → bấm "Tiếp tục", đính kèm PDF báo cáo có chữ ký, dấu → kiểm tra và bấm "Nộp báo cáo"). Kênh hces.vn đã đóng; congvieclam.hanoi.gov.vn đóng tiếp nhận kỳ năm 2026 trong ngày 07/12/2026.',
+   'TP.HCM: theo Công văn 28771/SNV-VLATLĐ, nộp qua Cổng Dịch vụ công Quốc gia; chỉ khi không nộp được mới dùng Google Form của Sở Nội vụ. Sau hạn 05/12/2026 Sở không tiếp nhận.',
+   'Kỳ tiếp theo: báo cáo 6 tháng đầu năm 2027 nộp trước 05/6/2027, làm theo đúng các bước trên.'],
+  img:[['hinh/dvc-trang-chu.png','Bước 1. Trang chủ Cổng Dịch vụ công Quốc gia (vpcp.dichvucong.gov.vn): ô tìm kiếm ở giữa, nút "Đăng nhập" góc phải trên.'],
+   ['hinh/dvc-thu-tuc-lien-thong.png','Bước 3. Trang thủ tục liên thông mã 3.000153, phần "Trình tự thực hiện" ghi rõ 7 bước của Cổng.'],
+   ['hinh/hn-congvieclam-kenh-hces.png','Hà Nội. Cổng thông tin việc làm thành phố thông báo mở kênh chuyên trách hces.vn để nộp báo cáo.'],
+   ['hinh/hn-hces-buoc1-mst.png','Hà Nội, bước 1 trên hces.vn: nhập mã số thuế, hệ thống gửi mã xác minh qua email, không cần mật khẩu.']],
+  lk:[['Trang thủ tục liên thông mã 3.000153 (Cổng DVC Quốc gia)','https://vpcp.dichvucong.gov.vn/p/home/dvc-chi-tiet-thu-tuc-nganh-doc.html?ma_thu_tuc=3.000153'],
+   ['Cổng Dịch vụ công Quốc gia (cổng chuyển đổi)','https://vpcp.dichvucong.gov.vn/'],
+   ['Cổng Dịch vụ công Quốc gia (cổng mới)','https://dichvucong.gov.vn/'],
+   ['Hà Nội: hướng dẫn 4 bước nộp trên hces.vn','https://congvieclam.hanoi.gov.vn/tin-tuc/thong-bao-cua-trung-tam/huong-dan-chi-tiet-quy-trinh-nop-bao-cao-tinh-hinh-su-dung/1258'],
+   ['Hà Nội: thông báo kết thúc tiếp nhận kỳ năm 2026','https://congvieclam.hanoi.gov.vn/tin-tuc/thong-bao-cua-trung-tam/thong-bao-ket-thuc-tiep-nhan-bao-cao-tinh-hinh-su-dung-lao/1262'],
+   ['Mẫu 01/PLI bản Word','https://cdn.thuvienphapluat.vn/phap-luat/2022-2/BDHQ/061126/mau-so-01-pli-bao-cao-tinh-hinh-su-dung-lao-dong-cuoi-nam-2026.doc'],
+   ['Mẫu 01/PLI bản Excel','https://cdn.thuvienphapluat.vn/phap-luat/2022-2/BDHQ/061126/mau-so-01-pli-bao-cao-tinh-hinh-su-dung-lao-dong-cuoi-nam-2026.xlsx'],
+   ['Nghị định 145/2020/NĐ-CP (toàn văn)',TVPL+'lao-dong-tien-luong/decree-145-2020-nd-cp-elaboration-of-the-labor-code-on-working-conditions-and-labor-relations-461788.aspx']]},
+ 'r-ctl':{
+  st:['Chốt số liệu cả năm 2026: số lao động cho thuê lại, danh sách bên thuê lại, công việc, thời hạn cho thuê, tiền lương bình quân, tình hình thực hiện hợp đồng, vụ việc phát sinh.',
+   'Lập Mẫu số 09/PLIII Phụ lục III Nghị định 145/2020/NĐ-CP; người đại diện theo pháp luật ký, đóng dấu.',
+   'Gửi Chủ tịch UBND tỉnh và Sở Nội vụ nơi đặt trụ sở trước 20/12/2026 (20/12 là Chủ nhật, nên gửi xong chậm nhất Thứ Bảy 19/12; nộp giấy thì gửi trong tuần làm việc trước đó). Hoạt động ở tỉnh khác thì gửi thêm địa phương đó.',
+   'Kênh nộp: chưa có cổng trực tuyến chung cho báo cáo này. Nộp trực tiếp hoặc bưu chính; nếu Sở có email hoặc link riêng thì làm theo hướng dẫn của Sở.',
+   'Giữ bản đóng dấu đã nhận hoặc biên lai bưu chính.'],
+  lk:[['Nghị định 145/2020/NĐ-CP (Mẫu 09/PLIII nằm ở Phụ lục III)',TVPL+'lao-dong-tien-luong/decree-145-2020-nd-cp-elaboration-of-the-labor-code-on-working-conditions-and-labor-relations-461788.aspx']]},
+ 'r-atvsld':{
+  st:['Tìm công văn hướng dẫn báo cáo ATVSLĐ năm 2026 của Sở Nội vụ tỉnh mình (danh sách 34 tỉnh ở liên kết bên dưới). Hà Nội có Công văn 8933/SNV-VLATLĐ với hạn riêng 05/12/2026, sớm hơn hạn chung, nên kiểm tra ngay nếu chưa nộp.',
+   'Tải Phụ lục II Thông tư 07/2016/TT-BLĐTBXH. Sửa dòng nơi nhận "Sở Lao động – Thương binh và Xã hội" thành "Sở Nội vụ".',
+   'Điền số liệu năm 2026: tổng số lao động, lao động nữ, lao động làm nghề nặng nhọc, độc hại; số vụ, số người bị tai nạn lao động; bệnh nghề nghiệp; huấn luyện ATVSLĐ theo nhóm; khám sức khỏe định kỳ và phân loại; máy, thiết bị có yêu cầu nghiêm ngặt; quan trắc môi trường lao động; chi phí ATVSLĐ.',
+   'Người đại diện ký, đóng dấu; quét thành PDF.',
+   'Nộp theo kênh trong công văn của tỉnh (giấy, email hoặc phần mềm). TP.HCM dùng Phần mềm quản lý thông tin tạo lập cơ sở dữ liệu ATVSLĐ của thành phố (theo Công văn 5092/SNV-VLATLĐ năm 2025); kiểm tra công văn năm 2026 trước khi nộp.',
+   'Hạn chung: trước 10/01/2027 (10/01 là Chủ nhật, nên nộp xong trước Thứ Sáu 08/01). Lưu chứng từ.'],
+  lk:[['Danh sách văn bản hướng dẫn báo cáo ATVSLĐ 2026 của 34 tỉnh, thành (LuatVietnam)','https://luatvietnam.vn/lao-dong-tien-luong/danh-sach-van-ban-huong-dan-bao-cao-an-toan-ve-sinh-lao-dong-2026-cua-34-tinh-thanh-562-116104-article.html'],
+   ['Hà Nội: Công văn 8933/SNV-VLATLĐ năm 2026','https://luatvietnam.vn/lao-dong/cong-van-8933-snv-vlatld-ha-noi-2026-bao-cao-dinh-ky-cong-tac-an-toan-ve-sinh-lao-dong-457390-d2.html'],
+   ['Thông tư 07/2016/TT-BLĐTBXH (file Word, cổng Sở LĐTBXH Kon Tum cũ)','https://sldtbxh.kontum.gov.vn/Uploads/Vanban//TT07_2016_TT_BLDTBXHbanhanh2016_daky.doc'],
+   ['TP.HCM: Công văn 5092/SNV-VLATLĐ năm 2025 (phần mềm CSDL ATVSLĐ)','https://luatvietnam.vn/lao-dong/cong-van-5092-snv-vlatld-tp-ho-chi-minh-2025-bao-cao-tinh-hinh-tai-nan-lao-dong-6-thang-dau-nam-402645-d1.html']]},
+ 'r-tnld':{
+  st:['Lấy sổ theo dõi tai nạn lao động và biên bản điều tra các vụ trong năm 2026 (từ 01/01 đến 31/12/2026).',
+   'Lập báo cáo theo Phụ lục XII Nghị định 39/2016/NĐ-CP: số vụ, số người bị nạn, số người chết, bị thương nặng; phân theo nghề nghiệp, loại tai nạn, yếu tố gây chấn thương, nguyên nhân; số ngày nghỉ; thiệt hại và chi phí.',
+   'Không có tai nạn trong năm vẫn phải nộp, ghi rõ "không phát sinh tai nạn lao động".',
+   'Người đại diện ký, đóng dấu, quét PDF.',
+   'Gửi Sở Nội vụ nơi đặt trụ sở chính (trực tiếp, bưu điện, thư điện tử hoặc kênh trực tuyến do Sở hướng dẫn). TP.HCM nộp trên Phần mềm CSDL ATVSLĐ của thành phố.',
+   'Hạn: trước 10/01/2027. Lưu chứng từ gửi.'],
+  lk:[['TP.HCM: Công văn 5092/SNV-VLATLĐ năm 2025 (cách nộp báo cáo TNLĐ trên phần mềm)','https://luatvietnam.vn/lao-dong/cong-van-5092-snv-vlatld-tp-ho-chi-minh-2025-bao-cao-tinh-hinh-tai-nan-lao-dong-6-thang-dau-nam-402645-d1.html'],
+   ['Nghị định 39/2016/NĐ-CP (Phụ lục XII)','https://caselaw.vn/van-ban-phap-luat/116622-nghi-dinh-39-2016-nd-cp-huong-dan-luat-an-toan-ve-sinh-lao-dong']]},
+ 'r-ytld':{
+  st:['Hỏi trạm y tế phường, xã hoặc trung tâm kiểm soát bệnh tật (CDC) tỉnh nơi đặt trụ sở về kênh nhận báo cáo năm 2026 (giấy, email hay biểu mẫu trực tuyến).',
+   'Lập báo cáo theo Phụ lục 8 Thông tư 19/2016/TT-BYT: tình hình lao động; kết quả khám sức khỏe định kỳ và phân loại; bệnh nghề nghiệp; quan trắc môi trường lao động; tổ chức sơ cứu, cấp cứu.',
+   'Đối chiếu số liệu với hồ sơ khám sức khỏe định kỳ, kết quả quan trắc và báo cáo tai nạn lao động để các báo cáo khớp nhau.',
+   'Người đại diện ký, đóng dấu, quét PDF.',
+   'TP.HCM: kỳ 6 tháng năm 2026 nộp qua biểu mẫu trực tuyến theo Công văn 2807/TTKSBT (gửi về 168 trạm y tế). Hà Nội: theo Công văn 1431/KSBT-BNN. Kỳ năm chờ CDC công bố kênh, nếu chưa có thì gửi giấy hoặc email cho trạm y tế.',
+   'Hạn: trước 10/01/2027. Lưu chứng từ.'],
+  lk:[['Hạn nộp báo cáo y tế lao động năm 2026 (LuatVietnam)','https://luatvietnam.vn/lao-dong-tien-luong/han-nop-bao-cao-y-te-lao-dong-nam-2026-la-khi-nao-562-116727-article.html'],
+   ['Thông tư 19/2016/TT-BYT (file Word, cổng Bệnh viện PHCN Huế)','https://bvphcn.thuathienhue.gov.vn/UploadFiles/TinTuc/2016/9/26/19_2016_ttbyt_322881.docx']]},
+ 'r-bhtn':{
+  st:['Đăng nhập phần mềm kê khai BHXH điện tử (I-VAN) hoặc Cổng giao dịch điện tử BHXH Việt Nam; lấy số lao động tham gia BHTN đầu năm, cuối năm và quỹ lương đóng BHTN cả năm 2026.',
+   'Đối chiếu với thông báo kết quả đóng BHXH, BHYT, BHTN (Mẫu C12-TS) hằng tháng của cơ quan BHXH; xử lý chênh lệch trước khi báo cáo.',
+   'Lập công văn báo cáo theo nội dung gợi ý (không có mẫu riêng): số lao động thuộc diện tham gia BHTN đầu năm, cuối năm; tăng, giảm trong năm; số đã tham gia; quỹ tiền lương đóng BHTN; số tiền đã đóng.',
+   'Người đại diện ký, đóng dấu, quét PDF.',
+   'Gửi Sở Nội vụ nơi đặt trụ sở theo kênh Sở hướng dẫn; hỏi trước nếu tỉnh có biểu mẫu hoặc link riêng.',
+   'Hạn: trước 15/01/2027 (chậm nhất Thứ Năm 14/01). Lưu chứng từ.'],
+  img:[['hinh/bhxh-giao-dich-dien-tu.png','Bước 1. Cổng giao dịch điện tử BHXH Việt Nam (dichvucong.baohiemxahoi.gov.vn): đăng nhập, dùng mục "Tra cứu hồ sơ" để lấy số liệu đóng.']],
+  lk:[['Cổng giao dịch điện tử BHXH Việt Nam','https://dichvucong.baohiemxahoi.gov.vn/'],
+   ['Nghị định 374/2025/NĐ-CP (file Word, vbpl.vn)','https://vbpl.vn/TW/Lists/vbpq/Attachments/186281/374_2025_ND-CP_688344.doc']]},
+ 'r-bd50':{
+  st:['Theo dõi số lao động tăng, giảm. Mọi biến động phải thông báo cho Trung tâm Dịch vụ việc làm (khoản 6 Điều 32 Nghị định 374/2025/NĐ-CP); khi tăng hoặc giảm từ 50 người trở lên thì lập thêm Mẫu số 33 (khoản 10).',
+   'Lập Mẫu số 33 và file Excel danh sách lao động biến động; người đại diện ký, đóng dấu, quét PDF.',
+   'TP.HCM: mở biểu mẫu "Thông báo biến động lao động" của Trung tâm Dịch vụ việc làm TP.HCM theo Công văn 19819/SNV-TTDVVL (liên kết bên dưới), điền tên doanh nghiệp, mã số thuế, số lao động tăng, giảm, đính kèm file.',
+   'Tỉnh khác: gửi Trung tâm Dịch vụ việc làm của tỉnh theo kênh tỉnh hướng dẫn (xem bảng tra 34 tỉnh ở mục "Hướng dẫn từng bước và tra cứu công văn theo tỉnh").',
+   'Lưu email xác nhận hoặc ảnh chụp màn hình đã gửi.'],
+  img:[['hinh/hcm-form-bien-dong.jpg','TP.HCM. Biểu mẫu trực tuyến "Thông báo biến động lao động" của Trung tâm Dịch vụ việc làm TP.HCM.']],
+  lk:[['TP.HCM: biểu mẫu thông báo biến động lao động','https://byvn.net/9Oq8'],
+   ['TP.HCM: Công văn 19819/SNV-TTDVVL (bản lưu trên trang này)','tai-lieu/Cong_van_19819_SNV_TTDVVL_TPHCM.pdf'],
+   ['Nghị định 374/2025/NĐ-CP (file Word, vbpl.vn)','https://vbpl.vn/TW/Lists/vbpq/Attachments/186281/374_2025_ND-CP_688344.doc']]},
+ 'r-tet':{
+  st:['Theo dõi công văn của Sở Nội vụ tỉnh về khảo sát tiền lương năm 2026 và thưởng Tết 2027 (thường ban hành trong tháng 12).',
+   'Lấy số liệu từ bảng lương cả năm: tiền lương bình quân, cao nhất, thấp nhất; kế hoạch thưởng Tết Dương lịch và Tết Nguyên đán 2027 đã duyệt.',
+   'Nộp theo link biểu mẫu trực tuyến trong công văn; chụp màn hình xác nhận đã gửi.',
+   'Không thấy công văn của tỉnh thì gọi Sở Nội vụ hỏi trước, tránh nộp nhầm biểu mẫu của năm cũ.']},
+ 'r-tncn':{
+  st:['Tháng 01/2027: gửi người lao động mẫu giấy ủy quyền quyết toán thuế TNCN (Mẫu 08/UQ-QTT-TNCN theo Thông tư 80/2021/TT-BTC), nhận lại bản ký của người đủ điều kiện ủy quyền.',
+   'Rà soát mã số thuế cá nhân và đăng ký người phụ thuộc; bổ sung trước khi lập tờ khai.',
+   'Chốt bảng lương, thưởng năm 2026 và số thuế đã khấu trừ; kế toán lập tờ khai 05/QTT-TNCN và các phụ lục trên phần mềm HTKK.',
+   'Đăng nhập Thuế điện tử (thuedientu.gdt.gov.vn), chọn "Doanh nghiệp", đăng nhập bằng mã số thuế và chữ ký số; vào mục khai thuế, tải tệp tờ khai, ký số và nộp.',
+   'Hạn nộp chậm nhất 31/03/2027. Lưu thông báo chấp nhận tờ khai của cơ quan thuế.'],
+  img:[['hinh/thue-etax-dang-nhap.png','Bước 4. Trang Thuế điện tử (eTax): khung "Đăng nhập hệ thống" bên phải, chọn "Doanh nghiệp".']],
+  lk:[['Thuế điện tử (eTax) cho doanh nghiệp','https://thuedientu.gdt.gov.vn/']]}
+};
+R.forEach(r=>{const g=GUIDE[r.id];if(g)Object.assign(r,g);});
+function imgs(r){return r.img&&r.img.length?`<h4 style="margin:12px 0 4px">Ảnh chụp từng bước</h4><div class="shots">${r.img.map(([s,c])=>`<figure class="shot" style="margin:0"><a href="${s}" target="_blank" rel="noopener"><img src="${s}" alt="${esc(c)}" loading="lazy" style="width:100%;display:block;border-bottom:1px solid var(--line)"></a><figcaption class="cap">${esc(c)}</figcaption></figure>`).join('')}</div>`:'';}
+function links(r){return r.lk&&r.lk.length?`<h4 style="margin:12px 0 4px">Liên kết, biểu mẫu, văn bản</h4><ul>${r.lk.map(([t,u])=>`<li><a href="${u}"${/^https?:/.test(u)?' target="_blank" rel="noopener noreferrer"':''}>${esc(t)}</a></li>`).join('')}</ul>`:'';}
 function renderR(){$('#reps').innerHTML=R.map(r=>`<details class="rp" id="${r.id}" data-k="${r.k}"><summary><span class="ico${r.k==='ld'?'':' o'}">${r.ic}</span><span><h3>${esc(r.t)}</h3><span class="meta">${esc(r.h)}</span></span><span class="bdg ${/QUA HẠN/.test(r.h)?'past':'mid'}">Xem</span></summary><div class="body">
 <dl class="kv"><dt>Ai phải nộp</dt><dd>${esc(r.who)}</dd><dt>Căn cứ, hạn</dt><dd>${esc(r.cc)}</dd><dt>Mẫu, nội dung</dt><dd>${esc(r.mau)}</dd><dt>Nơi nhận</dt><dd>${esc(r.noi)}</dd></dl>
-<h4 style="margin:0 0 4px">Cách nộp</h4><ol class="steps">${r.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+<h4 style="margin:0 0 4px">Cách nộp</h4><ol class="steps">${r.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${imgs(r)}${links(r)}
 <div class="cols"><div class="box p"><h4>Chuẩn bị</h4><ul>${r.pre.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div><div class="box e"><h4>Lỗi hay gặp</h4><ul>${r.err.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div></div>
 ${r.note?`<div class="note">${esc(r.note)}</div>`:''}</div></details>`).join('')}
 
