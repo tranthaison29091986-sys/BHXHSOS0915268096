@@ -69,6 +69,10 @@ a{color:var(--brand-ink)}button,input,select,textarea{font:inherit;color:inherit
 .td-t{font-size:14.5px;line-height:1.4}.td-t .code{margin-right:6px}.td-t .tag2{margin-left:4px}
 .tr .dn{margin:0;white-space:nowrap}
 @media(max-width:760px){.tr{grid-template-columns:58px minmax(0,1fr);row-gap:6px}.tr>.badge,.tr>.btn,.tr>.dn{grid-column:2;justify-self:start}.bch{padding:16px}}
+
+.zinfo{margin-left:auto;flex:0 1 560px;display:block;font-size:13px;line-height:1.35;color:var(--fg);text-decoration:none;border-left:3px solid var(--brand);padding:2px 0 2px 12px}.zinfo b{color:var(--brand-ink)}.zinfo small{display:block;font-size:12.5px;font-weight:700;color:var(--brand)}.zinfo:hover small{text-decoration:underline}.zinfo+.zbtn{margin-left:0}
+.zbar{display:none;background:var(--brand-soft);border-bottom:1px solid var(--brand-line);color:var(--fg);text-decoration:none;font-size:13px;line-height:1.4;padding:7px 14px}.zbar b,.zbar u{color:var(--brand-ink)}
+@media(max-width:1280px){.zinfo{display:none}.zbar{display:block}}
 </style>
 </head>
 <body>
@@ -107,8 +111,10 @@ main{padding:28px clamp(16px,3vw,36px) 60px;max-width:1760px;width:100%;margin:0
   <button class="mnu" id="mnu" aria-label="Mở menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
   <a class="logo" href="#home"><div class="lg">SOS</div><div><b>Nhóm BHXH <span>SOS</span></b><small>BHXH · Lao động · Thủ tục</small></div></a>
   <div class="gs"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><input id="gq" type="search" placeholder="Tìm thủ tục, hồ sơ, biểu mẫu… (vd: tăng vốn, giải thể, mẫu 12)" aria-label="Tìm kiếm" autocomplete="off"><div class="gsr" id="gsr"></div></div>
+  <a class="zinfo" href="https://zalo.me/g/vrytgzvrfmytgoshboa9"><b>Hỗ trợ:</b> giải trình BHXH truy thu, lệch lao động · Lương &amp; BHXH · Nội quy lao động · Báo cáo HR · Luật Lao động, Luật Việc làm<small>Vào nhóm hỗ trợ: liên hệ Zalo 0915.268.096 →</small></a>
   <a class="zbtn" href="https://zalo.me/g/vrytgzvrfmytgoshboa9">Zalo 0915.268.096</a>
 </header>
+<a class="zbar noprint" href="https://zalo.me/g/vrytgzvrfmytgoshboa9"><b>Hỗ trợ:</b> giải trình BHXH truy thu, lệch lao động · Lương &amp; BHXH · Nội quy lao động · Báo cáo HR · Luật Lao động, Luật Việc làm · <u>Vào nhóm Zalo 0915.268.096</u></a>
 <div class="app">
 <aside class="side" id="side"></aside>
 <main id="view"></main>
@@ -815,7 +821,7 @@ const lvl=x=>{if(done.has(kid(x)))return['ok','Đã nộp'];const n=left(x.d);re
 const dueBadge=()=>{const n=LICH.filter(x=>!done.has(kid(x))&&!x.p&&left(x.d)>=0&&left(x.d)<=7).length;return n?`${n} SẮP HẠN`:'MỚI'};
 const CODEMAP={'LD-01':['f-r01','bao-cao-ld','link-tinh'],'LD-02':['f-r02','bao-cao-ld'],'LD-04':['f-r07','bao-cao-ld'],'LD-05':['f-r06','bao-cao-ld'],'LD-08':['f-r08','bao-cao-ld','link-tinh'],'AT-01':['f-r03','bao-cao-ld'],'AT-02':['f-r04','bao-cao-ld'],'AT-04':['f-r05','bao-cao-ld'],'QU-01':['f-pc1','quy-pctt'],'PC-01':['f-pc04','tai-lieu'],'BH-01':['','kien-thuc-ld'],'BH-02':['','kien-thuc-ld'],'CD-01':['f-kp1','cong-doan'],'TX-01':['',''],'TX-02':['',''],'NB-01':['','tai-lieu'],'NB-02':['hd-02','hop-dong-ld']};
 const MONTHS=[['2026-11','Tháng 11/2026'],['2026-12','Tháng 12/2026'],['2027-01','Tháng 01/2027'],['sau','Từ 02/2027'],['all','Tất cả']];
-const ADMIN=`<div class="warn" style="border-left:4px solid var(--brand)"><b>Lưu ý:</b> số tài khoản nộp tiền và link nộp báo cáo khác nhau theo từng phường, xã và từng tỉnh, thành. Cần thông tin của tỉnh nào, vui lòng liên hệ <b>Admin – Zalo 0915.268.096</b> hoặc hỏi trong <a href="${ZL}">nhóm Zalo</a>.</div>`;
+const ADMIN=``;
 const gid=c=>'bc-'+c.toLowerCase();
 const GMAP=c=>{const g=G[c]||{};return [g.form?'f-'+g.form:'',G[c]?gid(c):'',g.prov?'link-tinh':'']};
 LICH.push(
