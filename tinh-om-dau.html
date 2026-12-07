@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Công cụ tính ngày nghỉ ốm đau theo Giấy ra viện · Công văn 327/BHXH-CĐBHXH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#EA5626;--brand2:#D4430E;--ink:#C2410C;--soft:#FFF1EA;--bl:#F8C8B4;--navy:#172D58;--bg:#F0F1F5;--sf:#fff;--sunk:#EEF0F4;--line:#E4E7EC;--fg:#1C1F26;--mu:#545B6A;--ok:#1F7A4D;--oks:#E3F4EA;--warn:#8A5A00;--ws:#FFF4DC;--bad:#B3261E;--bs:#FDE7E4;--f:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:16px;--sh:0 1px 2px rgba(23,45,88,.05),0 10px 30px -14px rgba(23,45,88,.22)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--f)}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+a{color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px max(16px,calc((100vw - 1160px)/2))}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
+.logo b{background:linear-gradient(135deg,#FF7A4D,var(--brand2));color:#fff;border-radius:12px;width:44px;height:44px;display:grid;place-items:center;font-weight:800;font-size:15px}
+.logo span{font-weight:800;font-size:18px;line-height:1.1}.logo span i{font-style:normal;color:var(--brand)}
+.logo small{display:block;font-weight:500;font-size:12.5px;color:var(--mu)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 15px;font-weight:600;font-size:14.5px;text-decoration:none;color:var(--fg);cursor:pointer}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.sm{padding:6px 11px;font-size:13.5px}
+.wrap{max-width:1160px;margin:0 auto;padding:22px 16px 80px}
+.hero{background:var(--navy);color:#fff;border-radius:22px;padding:28px 32px}
+.hero .kick{color:#FF8A5C;font-weight:700;letter-spacing:.08em;font-size:13px;text-transform:uppercase}
+.hero h1{color:#fff;font-size:clamp(1.6rem,3.6vw,2.4rem);margin:.3em 0 .35em}
+.hero p{color:#D5DCEA;max-width:75ch;margin:0}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);margin-top:18px}
+.card h2{font-size:1.2rem;display:flex;gap:10px;align-items:center}
+.card h2 .n{background:var(--brand);color:#fff;border-radius:9px;font-size:14px;padding:2px 9px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 16px}
+label.f{display:block;font-weight:600;font-size:14px}
+label.f span{display:block;margin-bottom:4px}
+label.f small{display:block;font-weight:400;color:var(--mu);font-size:12.5px;margin-top:3px}
+input[type=date],input[type=time],select,textarea{width:100%;border:1px solid #C9CFDA;border-radius:10px;padding:9px 11px;background:#fff;font-size:15px}
+textarea{min-height:58px;resize:vertical}
+.days{display:flex;flex-wrap:wrap;gap:8px}
+.days label{display:inline-flex;align-items:center;gap:6px;border:1px solid #C9CFDA;border-radius:99px;padding:6px 13px;font-weight:600;font-size:14px;background:#fff;cursor:pointer}
+.days input{accent-color:var(--brand)}
+.days label:has(input:checked){background:var(--soft);border-color:var(--brand);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600}
+.sw input{width:20px;height:20px;accent-color:var(--brand)}
+.hide{display:none!important}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--sunk);font-weight:700;font-size:13.5px}
+td.c,th.c{text-align:center}
+td.big{font-weight:800;font-size:18px;color:var(--ink);text-align:center;white-space:nowrap}
+.tot{display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:var(--navy);color:#fff;border-radius:16px;padding:16px 22px;margin-top:14px}
+.tot b{font-size:34px;color:#FF8A5C;font-variant-numeric:tabular-nums;line-height:1}
+.tot span{color:#D5DCEA}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;border:1px solid}
+.pill.ok{background:var(--oks);color:var(--ok);border-color:#BFE3CD}
+.pill.half{background:var(--ws);color:var(--warn);border-color:#F0D58E}
+.pill.no{background:var(--sunk);color:var(--mu);border-color:var(--line)}
+.pill.off{background:#EDE9FE;color:#5B3FBF;border-color:#D6CCF7}
+.pill.out{background:#E0EEFF;color:#1B5AA8;border-color:#BBD6F5}
+.err{background:var(--bs);color:var(--bad);border:1px solid #F3B8B2;border-radius:12px;padding:10px 14px;font-weight:600;margin-top:14px}
+.note{background:var(--ws);border:1px solid #F0D58E;color:#5C3D00;border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:14px}
+.rule{margin:0;padding-left:20px}
+.rule li{margin:4px 0}
+.foot{color:var(--mu);font-size:13.5px;text-align:center;margin-top:28px}
+@media print{.top,.noprint,.hero p{display:none!important}body{background:#fff}.card{box-shadow:none}.wrap{padding:0}}
+@media(max-width:640px){.hero{padding:22px 18px}.tot b{font-size:28px}th,td{padding:6px 7px;font-size:13.5px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html#home"><b>SOS</b><span>Nhóm BHXH <i>SOS</i><small>BHXH · Lao động · Thủ tục</small></span></a>
+  <span class="sp"></span>
+  <a class="btn sm" href="index.html#bao-cao">← Về trang chính</a>
+</header>
+<main class="wrap">
+<section class="hero">
+  <div class="kick">Công cụ nhập liệu · Công văn 327/BHXH-CĐBHXH ngày 10/06/2026</div>
+  <h1>Tính số ngày nghỉ ốm đau theo Giấy ra viện</h1>
+  <p>Nhập ca làm việc, ngày nghỉ hằng tuần, giờ và ngày nhập viện, ra viện, thời gian bác sĩ chỉ định nghỉ ngoại trú. Công cụ tách thành 2 dòng: dòng theo Giấy ra viện (giờ vào, giờ ra) và dòng theo ngày bác sĩ cho nghỉ, rồi cho ra số ngày nghỉ thực tế được tính.</p>
+</section>
+
+<section class="card">
+  <h2><span class="n">1</span> Ca làm việc và ngày nghỉ của đơn vị</h2>
+  <div class="g">
+    <label class="f"><span>Loại ca của người lao động</span>
+      <select id="ca">
+        <option value="A">Ca A – Hành chính 2 khúc (7h30–12h00, 12h40–16h10)</option>
+        <option value="B">Ca B – Hành chính liên tục (8h00–12h00, 13h00–17h00)</option>
+        <option value="2">Ca 2 – Chiều tối (14h00–22h00)</option>
+        <option value="3">Ca 3 – Đêm (22h00 hôm trước – 06h00 hôm sau)</option>
+        <option value="tu">Ca khác: tự nhập giờ</option>
+      </select>
+    </label>
+    <div id="tu" class="hide" style="grid-column:1/-1">
+      <div class="g">
+        <label class="f"><span>Khung 1: bắt đầu</span><input type="time" id="f1s" value="08:00"></label>
+        <label class="f"><span>Khung 1: kết thúc</span><input type="time" id="f1e" value="12:00"></label>
+        <label class="f"><span>Khung 2: bắt đầu</span><input type="time" id="f2s" value="13:00"></label>
+        <label class="f"><span>Khung 2: kết thúc</span><input type="time" id="f2e" value="17:00"><small>Ca chỉ có 1 khung thì để 2 ô khung 2 giống nhau. Giờ kết thúc 00:00 hiểu là 24h00.</small></label>
+      </div>
+    </div>
+  </div>
+  <p style="margin:14px 0 6px;font-weight:600;font-size:14px">Ngày nghỉ hằng tuần của đơn vị</p>
+  <div class="days" id="off">
+    <label><input type="checkbox" value="1"> Thứ 2</label>
+    <label><input type="checkbox" value="2"> Thứ 3</label>
+    <label><input type="checkbox" value="3"> Thứ 4</label>
+    <label><input type="checkbox" value="4"> Thứ 5</label>
+    <label><input type="checkbox" value="5"> Thứ 6</label>
+    <label><input type="checkbox" value="6"> Thứ 7</label>
+    <label><input type="checkbox" value="0" checked> Chủ nhật</label>
+  </div>
+  <label class="f" style="margin-top:14px"><span>Ngày lễ, Tết hoặc ngày nghỉ khác của đơn vị trong khoảng này (nếu có)</span>
+    <textarea id="hol" placeholder="Ví dụ: 02/09/2026, 03/09/2026"></textarea>
+    <small>Nhập theo dạng dd/mm/yyyy, cách nhau bằng dấu phẩy. Các ngày này không được tính hưởng ốm đau.</small></label>
+</section>
+
+<section class="card">
+  <h2><span class="n">2</span> Giấy ra viện</h2>
+  <div class="g">
+    <label class="f"><span>Ngày nhập viện</span><input type="date" id="nd" value="2026-11-04"></label>
+    <label class="f"><span>Giờ nhập viện</span><input type="time" id="ng" value="03:47"></label>
+    <label class="f"><span>Ngày ra viện</span><input type="date" id="rd" value="2026-11-09"></label>
+    <label class="f"><span>Giờ ra viện</span><input type="time" id="rg" value="08:30"></label>
+  </div>
+  <div style="margin-top:16px">
+    <label class="sw"><input type="checkbox" id="nt" checked> Giấy ra viện có ghi bác sĩ chỉ định nghỉ ngoại trú (nghỉ thêm sau khi ra viện)</label>
+  </div>
+  <div class="g" id="ntbox" style="margin-top:12px">
+    <label class="f"><span>Bác sĩ cho nghỉ từ ngày</span><input type="date" id="td" value="2026-11-10"></label>
+    <label class="f"><span>Đến hết ngày</span><input type="date" id="te" value="2026-11-13"></label>
+  </div>
+  <div class="acts noprint">
+    <button class="btn pri" id="calc" type="button">Tính số ngày nghỉ</button>
+    <button class="btn" id="ex" type="button">Nạp lại ví dụ mẫu</button>
+  </div>
+</section>
+
+<div id="out"></div>
+
+<section class="card">
+  <h2><span class="n">3</span> Cách tính theo Công văn 327/BHXH-CĐBHXH</h2>
+  <ol class="rule">
+    <li><b>Ngày nhập viện:</b> tính phần ca làm việc bị mất từ giờ nhập viện đến hết ngày. Nhập viện trước giờ vào ca thì coi như mất từ đầu ca.</li>
+    <li><b>Ngày ra viện:</b> nếu Giấy ra viện có chỉ định nghỉ ngoại trú thì ngày ra viện tính đủ 01 ngày. Nếu không có thì tính phần ca bị mất từ đầu ngày đến giờ ra viện.</li>
+    <li><b>Ngưỡng 4 giờ:</b> phần ca bị mất từ 4 giờ trở lên tính 01 ngày; dưới 4 giờ nhưng lớn hơn 0 tính nửa ngày; bằng 0 thì không tính.</li>
+    <li><b>Các ngày nằm viện ở giữa</b> và <b>các ngày nghỉ ngoại trú</b> tính đủ 01 ngày mỗi ngày.</li>
+    <li><b>Ngày nghỉ hằng tuần, ngày lễ, Tết</b> không tính vào số ngày hưởng chế độ ốm đau, nên công cụ loại các ngày này ra khỏi kết quả.</li>
+    <li><b>Nhập viện và ra viện cùng một ngày:</b> tính phần giao giữa khoảng giờ nằm viện và khung ca trong ngày đó.</li>
+  </ol>
+  <div class="note"><b>Lưu ý phạm vi áp dụng.</b> Cách tính dựa trên Công văn 327/BHXH-CĐBHXH ngày 10/06/2026 của BHXH TP. Đồng Nai, căn cứ Công văn 301/CTL&amp;BHXH-BHXH ngày 03/03/2026 của Cục Tiền lương và Bảo hiểm xã hội. Công văn chỉ nêu 4 ví dụ; các trường hợp ngoài 4 ví dụ (nhập viện và ra viện cùng ngày, ca phức tạp) được suy ra theo cùng nguyên tắc. Đơn vị ở địa phương khác nên xác nhận với cơ quan BHXH quản lý trước khi lập hồ sơ. Kết quả ở đây là số ngày hưởng trợ cấp ốm đau, không phải bảng chấm công thực tế.</div>
+</section>
+<p class="foot">Công cụ tham khảo của Nhóm BHXH SOS · Hồ sơ lập ngày 07/12/2026 · <a href="index.html#home">Về trang chính</a></p>
+</main>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const DAY=86400000,WD=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
+const CA={A:[[450,720],[760,970]],B:[[480,720],[780,1020]],'2':[[840,1320]],'3':[[0,360],[1320,1440]]};
+const pad=n=>String(n).padStart(2,'0');
+const tm=s=>{const a=s.split(':').map(Number);return a[0]*60+a[1]};
+const fh=m=>{const h=Math.floor(m/60),mm=Math.round(m%60);return h+'h'+(mm?pad(mm):'')};
+const hm=s=>{const a=s.split(':');return a[0]+'h'+a[1]};
+const dt=s=>{const a=s.split('-').map(Number);return Date.UTC(a[0],a[1]-1,a[2])};
+const fd=t=>{const d=new Date(t);return pad(d.getUTCDate())+'/'+pad(d.getUTCMonth()+1)+'/'+d.getUTCFullYear()};
+const wd=t=>WD[new Date(t).getUTCDay()];
+const num=x=>String(x).replace('.',',');
+function frames(){
+  const v=$('ca').value;
+  if(v!=='tu')return CA[v];
+  const r=[];
+  [['f1s','f1e'],['f2s','f2e']].forEach(p=>{const s=tm($(p[0]).value);let e=tm($(p[1]).value);if(e===0)e=1440;if(e>s)r.push([s,e])});
+  return r;
+}
+const caName=()=>$('ca').options[$('ca').selectedIndex].text;
+const ov=(f,a,b)=>f.reduce((t,x)=>t+Math.max(0,Math.min(x[1],b)-Math.max(x[0],a)),0);
+const conv=m=>m>=240?1:(m>0?.5:0);
+function holidays(){const set=new Set();(($('hol').value||'').match(/\d{1,2}\/\d{1,2}\/\d{4}/g)||[]).forEach(s=>{const a=s.split('/').map(Number);set.add(Date.UTC(a[2],a[1]-1,a[0]))});return set}
+function offDays(){return new Set([...document.querySelectorAll('#off input:checked')].map(i=>+i.value))}
+function calc(){
+  const f=frames(),off=offDays(),hol=holidays();
+  const nd=dt($('nd').value),rd=dt($('rd').value);
+  const X=tm($('ng').value),Y=tm($('rg').value);
+  const nt=$('nt').checked;
+  if(!$('nd').value||!$('rd').value||!$('ng').value||!$('rg').value)return {err:'Hãy nhập đủ ngày và giờ nhập viện, ra viện.'};
+  if(!f.length)return {err:'Chưa có khung giờ ca làm việc hợp lệ.'};
+  if(rd<nd||(rd===nd&&Y<X))return {err:'Thời điểm ra viện phải sau thời điểm nhập viện.'};
+  let td=0,te=0;
+  if(nt){
+    if(!$('td').value||!$('te').value)return {err:'Hãy nhập khoảng ngày bác sĩ cho nghỉ ngoại trú, hoặc bỏ chọn ô chỉ định nghỉ ngoại trú.'};
+    td=dt($('td').value);te=dt($('te').value);
+    if(te<td)return {err:'Ngày kết thúc nghỉ ngoại trú phải sau hoặc bằng ngày bắt đầu.'};
+  }
+  const isOff=t=>off.has(new Date(t).getUTCDay())||hol.has(t);
+  const offWhy=t=>hol.has(t)?'ngày lễ, nghỉ riêng của đơn vị':'ngày nghỉ hằng tuần';
+  const rows=[];
+  for(let t=nd;t<=rd;t+=DAY){
+    const r={t,grp:1};
+    if(isOff(t)){r.v=0;r.k='off';r.d='Nghỉ ('+offWhy(t)+'), không tính hưởng ốm đau';rows.push(r);continue}
+    if(nd===rd){
+      const m=ov(f,X,Y);r.v=nt?1:conv(m);
+      r.d=nt?'Nhập viện và ra viện cùng ngày, có chỉ định nghỉ ngoại trú, tính đủ 01 ngày':'Nhập viện '+hm($('ng').value)+', ra viện '+hm($('rg').value)+' cùng ngày: phần ca trùng thời gian nằm viện '+fh(m)+(m>=240?' (từ 4 giờ trở lên)':(m>0?' (dưới 4 giờ)':' (không trùng ca)'));
+      r.k=r.v>=1?'ok':(r.v>0?'half':'no');
+    }else if(t===nd){
+      const m=ov(f,X,1440);r.v=conv(m);
+      r.d='Nhập viện '+hm($('ng').value)+': phần ca bị mất '+fh(m)+(m>=240?' (từ 4 giờ trở lên)':(m>0?' (dưới 4 giờ)':' (không ảnh hưởng ca)'));
+      r.k=r.v>=1?'ok':(r.v>0?'half':'no');
+    }else if(t===rd){
+      if(nt){r.v=1;r.d='Ngày ra viện '+hm($('rg').value)+', Giấy ra viện có chỉ định nghỉ ngoại trú nên tính đủ 01 ngày';}
+      else{const m=ov(f,0,Y);r.v=conv(m);r.d='Ra viện '+hm($('rg').value)+', không nghỉ ngoại trú: phần ca bị mất '+fh(m)+(m>=240?' (từ 4 giờ trở lên)':(m>0?' (dưới 4 giờ)':' (không ảnh hưởng ca)'));}
+      r.k=r.v>=1?'ok':(r.v>0?'half':'no');
+    }else{r.v=1;r.k='ok';r.d='Nằm viện trọn ngày, tính đủ 01 ngày';}
+    rows.push(r);
+  }
+  const stayVal=rows.reduce((a,r)=>a+r.v,0);
+  const stayCal=Math.round((rd-nd)/DAY)+1;
+  const stayOff=rows.filter(r=>r.k==='off').length;
+  let outRows=[],outVal=0,doc=null;
+  if(nt){
+    for(let t=td;t<=te;t+=DAY){
+      const r={t,grp:2};
+      if(t<=rd){r.v=0;r.k='no';r.d='Đã tính trong dòng 1 (nằm trong thời gian nằm viện)';outRows.push(r);continue}
+      if(isOff(t)){r.v=0;r.k='off';r.d='Nghỉ ('+offWhy(t)+'), không tính hưởng ốm đau'}
+      else{r.v=1;r.k='out';r.d='Nghỉ ngoại trú theo chỉ định, tính đủ 01 ngày'}
+      outRows.push(r);
+    }
+    outVal=outRows.reduce((a,r)=>a+r.v,0);
+    doc={cal:Math.round((te-td)/DAY)+1,off:outRows.filter(r=>r.k==='off').length};
+  }
+  return {rows,outRows,stayVal,stayCal,stayOff,outVal,doc,total:stayVal+outVal,nd,rd,td,te,nt,X,Y,off,hol,caName:caName()};
+}
+const pill=r=>{const m={ok:['ok','1 ngày'],half:['half','0,5 ngày'],no:['no','0 ngày'],off:['off','Không tính'],out:['out','1 ngày']}[r.k];return '<span class="pill '+m[0]+'">'+(r.k==='off'||r.k==='no'?m[1]:num(r.v)+' ngày')+'</span>'};
+function render(){
+  const o=$('out');const c=calc();
+  if(c.err){o.innerHTML='<div class="err">'+c.err+'</div>';return}
+  let h='<section class="card"><h2><span class="n">4</span> Kết quả: tách thành 2 dòng</h2>';
+  h+='<div style="overflow:auto"><table><thead><tr><th>Dòng</th><th>Căn cứ</th><th>Từ</th><th>Đến</th><th class="c">Số ngày lịch</th><th class="c">Trừ ngày nghỉ hằng tuần, lễ</th><th class="c">Số ngày hưởng</th></tr></thead><tbody>';
+  h+='<tr><td><b>1</b></td><td>Theo Giấy ra viện: giờ vào, giờ ra, ngày vào, ngày ra</td><td>'+wd(c.nd)+' '+fd(c.nd)+', '+hm($('ng').value)+'</td><td>'+wd(c.rd)+' '+fd(c.rd)+', '+hm($('rg').value)+'</td><td class="c">'+c.stayCal+'</td><td class="c">'+c.stayOff+'</td><td class="big">'+num(c.stayVal)+'</td></tr>';
+  if(c.nt)h+='<tr><td><b>2</b></td><td>Theo ngày bác sĩ cho nghỉ ngoại trú và ngày nghỉ thực tế</td><td>'+wd(c.td)+' '+fd(c.td)+'</td><td>'+wd(c.te)+' '+fd(c.te)+'</td><td class="c">'+c.doc.cal+'</td><td class="c">'+c.doc.off+'</td><td class="big">'+num(c.outVal)+'</td></tr>';
+  else h+='<tr><td><b>2</b></td><td colspan="5">Giấy ra viện không có chỉ định nghỉ ngoại trú</td><td class="big">0</td></tr>';
+  h+='</tbody></table></div>';
+  h+='<div class="tot"><b>'+num(c.total)+'</b><span>ngày nghỉ hưởng chế độ ốm đau ('+c.caName+'; nghỉ hằng tuần: '+([...c.off].sort().map(d=>WD[d]).join(', ')||'không')+')</span></div>';
+  h+='<h3 style="margin-top:20px;font-size:1.05rem">Chi tiết từng ngày</h3><div style="overflow:auto"><table><thead><tr><th>Ngày</th><th>Thứ</th><th>Dòng</th><th>Diễn giải</th><th class="c">Kết quả</th></tr></thead><tbody>';
+  c.rows.concat(c.outRows).forEach(r=>{h+='<tr><td>'+fd(r.t)+'</td><td>'+wd(r.t)+'</td><td class="c">'+r.grp+'</td><td>'+r.d+'</td><td class="c">'+pill(r)+'</td></tr>'});
+  h+='</tbody></table></div>';
+  h+='<div class="note">Ngày được tính 0,5 chỉ là nửa ngày hưởng trợ cấp ốm đau do BHXH chi trả. Nửa còn lại, nếu người lao động có đi làm thì chấm công bình thường, nếu không đi làm thì chấm theo chính sách nội bộ của đơn vị. Khai Mẫu 01B-HSB đúng số ngày ở trên.</div>';
+  h+='<div class="acts noprint"><button class="btn" id="cp" type="button">Sao chép bảng diễn giải</button><button class="btn" id="pr" type="button">In hoặc lưu PDF</button></div></section>';
+  o.innerHTML=h;
+  $('cp').onclick=()=>copyText(c);
+  $('pr').onclick=()=>window.print();
+}
+function copyText(c){
+  const L=['BẢNG DIỄN GIẢI CÁCH TÍNH SỐ NGÀY NGHỈ HƯỞNG ỐM ĐAU THEO GIẤY RA VIỆN','Căn cứ: Công văn 327/BHXH-CĐBHXH ngày 10/06/2026 của BHXH TP. Đồng Nai','Ca làm việc áp dụng: '+c.caName,'',
+  'Dòng 1. Theo Giấy ra viện: nhập viện '+hm($('ng').value)+' ngày '+fd(c.nd)+', ra viện '+hm($('rg').value)+' ngày '+fd(c.rd)+': '+num(c.stayVal)+' ngày'];
+  if(c.nt)L.push('Dòng 2. Bác sĩ cho nghỉ ngoại trú từ '+fd(c.td)+' đến hết '+fd(c.te)+' ('+c.doc.cal+' ngày lịch, trừ '+c.doc.off+' ngày nghỉ): '+num(c.outVal)+' ngày');
+  L.push('','Chi tiết:');
+  c.rows.concat(c.outRows).forEach(r=>L.push(fd(r.t)+' ('+wd(r.t)+'): '+r.d+' → '+(r.k==='off'||r.k==='no'?'0':num(r.v))+' ngày'));
+  L.push('','TỔNG: '+num(c.total)+' ngày');
+  const tx=L.join('\n');
+  (navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>{$('cp').textContent='Đã sao chép'},()=>{const a=document.createElement('textarea');a.value=tx;document.body.appendChild(a);a.select();try{document.execCommand('copy');$('cp').textContent='Đã sao chép'}catch(e){}a.remove()});
+}
+function ex(){
+  $('ca').value='A';$('nd').value='2026-11-04';$('ng').value='03:47';$('rd').value='2026-11-09';$('rg').value='08:30';
+  $('nt').checked=true;$('td').value='2026-11-10';$('te').value='2026-11-13';$('hol').value='';
+  document.querySelectorAll('#off input').forEach(i=>i.checked=(i.value==='0'));
+  sync();render();
+}
+function sync(){$('tu').classList.toggle('hide',$('ca').value!=='tu');$('ntbox').classList.toggle('hide',!$('nt').checked)}
+document.querySelectorAll('input,select,textarea').forEach(e=>e.addEventListener('input',()=>{sync();render()}));
+$('calc').onclick=render;$('ex').onclick=ex;
+sync();render();
+})();
+</script>
+</body>
+</html>
