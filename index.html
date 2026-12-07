@@ -36,6 +36,39 @@ a{color:var(--brand-ink)}button,input,select,textarea{font:inherit;color:inherit
 .cbg .f{display:block;margin:0 0 8px}.cbg .f>span{display:block}.cbg .f input{width:100%;height:auto;min-height:46px;margin:0}.ff.sub{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.opi:not(.on) .ff.sub{display:none}
 .hdt td{vertical-align:top;font-size:13.5px;line-height:1.5;min-width:90px}.hdt input.tin{width:100%;min-width:110px;min-height:34px;padding:4px 8px;font-size:13.5px;margin:2px 0}.hdt .tcb{width:16px;height:16px;min-height:0;vertical-align:middle;accent-color:var(--brand)}
 .hsec2{padding:0 22px}.hsec2>summary{cursor:pointer;padding:16px 0;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:17px}.hsec2>summary small{color:var(--muted);font-weight:600;font-size:13px}.hsec2[open]>summary{border-bottom:1px solid var(--line);margin-bottom:14px}
+
+.bch{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:var(--r);padding:18px 22px;margin-bottom:14px}
+.bch>div:first-child{flex:1 1 420px}
+.bch h1{color:#fff;margin:6px 0 4px;font-size:clamp(22px,2.4vw,30px)}
+.bch p{margin:0;color:rgba(255,255,255,.85);font-size:14.5px;max-width:760px}
+.bch-s{display:flex;flex-wrap:wrap;gap:8px}
+.bch-s span{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;font-size:12.5px;text-align:center;line-height:1.2;min-width:74px}
+.bch-s b{display:block;font-size:22px;margin-bottom:2px}
+.bch-s .qh b{color:#FDA29B}.bch-s .d7 b{color:#FFB37A}
+.bcs{margin:16px 0 0}
+.bcs h2{font-size:17px;display:flex;align-items:center;gap:8px;margin:0 0 2px}
+.bcs-n{display:inline-block;background:var(--brand);color:#fff;border-radius:10px;font-size:12px;padding:1px 8px;vertical-align:middle;font-weight:800}
+.bcs-p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.bcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.bcc{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:14px;padding:14px 16px}
+.bcc.qh{border-left-color:#D92D20}.bcc.d7{border-left-color:var(--brand)}.bcc.d15{border-left-color:#F79009}.bcc.d30{border-left-color:#2E90FA}.bcc.ok{border-left-color:var(--ok)}.bcc.ev{border-left-color:#7A5AF8}
+.bcc-h{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.bcc h3{font-size:15.5px;margin:0;line-height:1.35}
+.bcc-d{list-style:none;margin:0;padding:0;font-size:13.5px}
+.bcc-d li{padding:4px 0;border-top:1px dashed var(--line);line-height:1.4}
+.bcc-d b{color:var(--navy);margin-right:6px}
+.bcc-d .tag2{margin-right:4px}
+.bcc-x{margin:0;font-size:13.5px;line-height:1.45}
+.bcc-n{margin:0;font-size:13px;color:var(--muted);line-height:1.4}
+.bcc-a{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.bct-h{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tbl{display:grid;gap:6px}
+.tr{display:grid;grid-template-columns:76px minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;background:var(--surface)}
+.tr.qh{border-left-color:#D92D20}.tr.d7{border-left-color:var(--brand)}.tr.d15{border-left-color:#F79009}.tr.d30{border-left-color:#2E90FA}.tr.ok{border-left-color:var(--ok);opacity:.7}
+.td-d{text-align:center;line-height:1.15}.td-d b{display:block;font-size:17px;color:var(--navy)}.td-d small{font-size:11.5px;color:var(--muted)}
+.td-t{font-size:14.5px;line-height:1.4}.td-t .code{margin-right:6px}.td-t .tag2{margin-left:4px}
+.tr .dn{margin:0;white-space:nowrap}
+@media(max-width:760px){.tr{grid-template-columns:58px minmax(0,1fr);row-gap:6px}.tr>.badge,.tr>.btn,.tr>.dn{grid-column:2;justify-self:start}.bch{padding:16px}}
 </style>
 </head>
 <body>
@@ -785,16 +818,56 @@ const MONTHS=[['2026-11','Tháng 11/2026'],['2026-12','Tháng 12/2026'],['2027-0
 const ADMIN=`<div class="warn" style="border-left:4px solid var(--brand)"><b>Lưu ý:</b> số tài khoản nộp tiền và link nộp báo cáo khác nhau theo từng phường, xã và từng tỉnh, thành. Cần thông tin của tỉnh nào, vui lòng liên hệ <b>Admin – Zalo 0915.268.096</b> hoặc hỏi trong <a href="${ZL}">nhóm Zalo</a>.</div>`;
 const gid=c=>'bc-'+c.toLowerCase();
 const GMAP=c=>{const g=G[c]||{};return [g.form?'f-'+g.form:'',G[c]?gid(c):'',g.prov?'link-tinh':'']};
+LICH.push(
+ {d:'2026-12-28',c:'AT-02',t:'Hạn nội bộ: lập báo cáo tai nạn lao động cả năm 2026 (Phụ lục XII Nghị định 39/2016), không có tai nạn vẫn lập và ghi số 0',ck:'Năm',xm:'Nội bộ'},
+ {d:'2026-12-28',c:'AT-04',t:'Hạn nội bộ: lập báo cáo y tế lao động năm 2026 (Phụ lục 8 Thông tư 19/2016), hỏi trạm y tế hoặc CDC kênh nhận',ck:'Năm',xm:'Nội bộ'},
+ {d:'2026-12-31',c:'LD-04',t:'Hạn nội bộ: chốt số liệu đóng BHTN cả năm 2026, đối chiếu thông báo C12-TS để báo cáo trước 15/01/2027',ck:'Năm',xm:'Nội bộ'},
+ {d:'2026-12-31',c:'TX-02',t:'Hạn nội bộ: gửi người lao động Mẫu 08/UQ-QTT-TNCN, rà soát mã số thuế và người phụ thuộc',ck:'Năm',xm:'Nội bộ'},
+ {d:'2026-12-31',c:'CD-01',t:'Đóng kinh phí công đoàn tháng 11/2026 cùng kỳ chuyển tiền BHXH',ck:'Tháng',xm:'Nội bộ'},
+ {d:'2027-01-08',c:'AT-04',t:'Hạn nộp báo cáo y tế lao động năm 2026 (trước 10/01/2027; 10/01 là Chủ nhật nên nộp xong trước Thứ Sáu 08/01)',ck:'Năm',xm:'Điều 10 Thông tư 19/2016/TT-BYT'}
+);
+Object.assign(G['LD-02'],{
+ mau:'Mẫu số 33 Nghị định 374/2025/NĐ-CP (khi tăng hoặc giảm từ 50 người trở lên)',
+ cc:['Luật Việc làm 2025 (số 74/2025/QH15)','Khoản 6 Điều 32 Nghị định 374/2025/NĐ-CP: có biến động lao động thì thông báo tổ chức dịch vụ việc làm công nơi đặt trụ sở','Khoản 10 Điều 32 Nghị định 374/2025/NĐ-CP: tăng hoặc giảm từ 50 lao động trở lên thì thông báo theo Mẫu số 33','TP.HCM: Công văn 19819/SNV-TTDVVL của Sở Nội vụ'],
+ ai:'Doanh nghiệp, cơ quan, tổ chức thuộc diện bắt buộc tham gia bảo hiểm thất nghiệp có lao động tăng hoặc giảm.',
+ ky:'Khi phát sinh biến động (không có hạn cố định hằng tháng).',
+ dien:['Liệt kê người lao động tăng, giảm: họ tên, mã số BHXH, ngày vào hoặc ngày nghỉ, lý do giảm (hết hạn hợp đồng, nghỉ việc, sa thải, thỏa thuận…).','Đối chiếu với dữ liệu báo tăng, báo giảm BHXH, BHTN đã nộp.','Tăng hoặc giảm từ 50 người trở lên: lập thêm Mẫu số 33, người đại diện ký, đóng dấu, quét PDF; kèm file Excel danh sách.'],
+ nop:['TP.HCM: điền biểu mẫu trực tuyến "Thông báo biến động lao động" của Trung tâm Dịch vụ việc làm TP.HCM (byvn.net/9Oq8) theo Công văn 19819/SNV-TTDVVL, đính kèm file.','Tỉnh khác: gửi Trung tâm Dịch vụ việc làm tỉnh theo kênh tỉnh hướng dẫn (trực tiếp, bưu chính, email hoặc biểu mẫu trực tuyến).','Hướng dẫn từng bước có ảnh: trang Báo cáo T12 – T1, mục "Thông báo biến động lao động".'],
+ luu:['Lưu email xác nhận hoặc ảnh chụp màn hình đã gửi cùng danh sách biến động.']
+});
+const EVT=[
+ {c:'LD-02',w:'Khi phát sinh',n:'Mọi biến động lao động phải thông báo Trung tâm Dịch vụ việc làm (khoản 6 Điều 32 Nghị định 374/2025). Tăng hoặc giảm từ 50 người trở lên lập thêm Mẫu số 33 (khoản 10). TP.HCM nộp qua biểu mẫu trực tuyến theo Công văn 19819/SNV-TTDVVL.',m:['2026-11','2026-12','2027-01','sau']},
+ {c:'QU-01',w:'Đã qua hạn 30/11/2026',n:'Chưa nộp hoặc nộp thiếu quỹ năm 2026 thì liên hệ UBND phường, xã nơi đặt trụ sở để nộp bổ sung ngay. Đối chiếu số tài khoản trong công văn của địa phương trước khi chuyển tiền.',m:['2026-12']},
+ {c:'LD-08',w:'Theo công văn từng tỉnh',n:'Hạn của nhiều tỉnh đã qua trong tháng 11. Tỉnh chưa có công văn vẫn có thể yêu cầu trong tháng 12: xem bảng link 34 tỉnh hoặc gọi Sở Nội vụ.',m:['2026-12']},
+ {c:'NB-02',w:'Trước 01/01/2027',n:'Lương tối thiểu vùng mới áp dụng từ 01/01/2027 (Nghị định 399/2026/NĐ-CP): rà soát hợp đồng, thang bảng lương, mức đóng BHXH.',m:['2026-12']}
+];
+const EXT={'LD-01':'bao-cao-cuoi-nam.html#r-pli','LD-02':'bao-cao-cuoi-nam.html#r-bd50','LD-04':'bao-cao-cuoi-nam.html#r-bhtn','LD-05':'bao-cao-cuoi-nam.html#r-ctl','LD-08':'bao-cao-cuoi-nam.html#r-tet','AT-01':'bao-cao-cuoi-nam.html#r-atvsld','AT-02':'bao-cao-cuoi-nam.html#r-tnld','AT-04':'bao-cao-cuoi-nam.html#r-ytld','PC-01':'bao-cao-cuoi-nam.html#pccc','QU-01':'bao-cao-cuoi-nam.html#pctt','TX-02':'bao-cao-cuoi-nam.html#r-tncn'};
 VW.bc=()=>{const now=T0(),cm=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`,m=VW._mo||(MONTHS.some(x=>x[0]===cm)?cm:'2026-12'),pv=VW._pv||'',provs=[...new Set(LTT.map(x=>x.p))];
  const inM=(x,k)=>k==='all'||(k==='sau'?x.d>='2027-02':x.d.startsWith(k));
- const L=LICH.filter(x=>inM(x,m)&&(!x.p||!pv||x.p===pv)),cnt=k=>L.filter(x=>lvl(x)[0]===k).length;
+ const L=LICH.filter(x=>inM(x,m)&&(!x.p||!pv||x.p===pv)).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0),cnt=k=>L.filter(x=>lvl(x)[0]===k).length;
+ const MON=['BH-01','BH-02','TX-01','CD-01','NB-01'],isInt=x=>/Nội bộ/.test(x.xm||'')||/^Hạn nội bộ/.test(x.t);
  const codes=[...new Set(L.map(x=>x.c))].filter(c=>G[c]);
- return crumb('Báo cáo HCNS')+HDR(['Báo cáo hành chính – nhân sự','Cập nhật 12/2026'],'Báo cáo HCNS theo tháng','Chọn tháng → xem các báo cáo, nghĩa vụ phải làm trong tháng, số ngày còn lại → bấm vào từng báo cáo để xem hướng dẫn: ai phải nộp, cách điền, cách nộp, công văn địa phương, biểu mẫu và chế tài.')+ADMIN+
+ const A=codes.filter(c=>!MON.includes(c)&&L.some(x=>x.c===c&&!isInt(x))),B=codes.filter(c=>!MON.includes(c)&&!A.includes(c)),C=codes.filter(c=>MON.includes(c));
+ const E=EVT.filter(e=>G[e.c]&&(m==='all'||e.m.includes(m))&&!codes.includes(e.c));
+ const mt=MONTHS.find(x=>x[0]===m)[1],fd=s=>s.split('-').reverse().slice(0,2).join('/');
+ const btns=(c,g)=>{const mp=GMAP(c);return `<div class="bcc-a"><a class="btn sm pri" href="#${gid(c)}">Hướng dẫn</a>${EXT[c]?`<a class="btn sm" href="${EXT[c]}">Từng bước có ảnh</a>`:''}${mp[0]?`<a class="btn sm" href="#${mp[0]}">✍ Điền mẫu</a>`:''}${mp[2]?`<a class="btn sm" href="#link-tinh" data-lt="${g.prov}">Link tỉnh</a>`:''}</div>`};
+ const card=c=>{const g=G[c],it=L.filter(x=>x.c===c),own=it.filter(x=>!x.p),pr=it.filter(x=>x.p),nx=it.filter(x=>!done.has(kid(x))&&left(x.d)>=0)[0],lv=nx?lvl(nx):(it.every(x=>done.has(kid(x)))?['ok','Đã nộp']:['qh','Đã qua hạn']);
+  return `<article class="bcc ${lv[0]}"><div class="bcc-h"><span class="code">${c}</span><span class="badge ${lv[0]}">${lv[1]}</span></div><h3>${e_(g.t)}</h3><ul class="bcc-d">${own.map(x=>`<li><b>${fd(x.d)}</b>${isInt(x)?'<span class="tag2">nội bộ</span> ':''}${e_(x.t.replace(/^Hạn nội bộ:\s*/,''))}</li>`).join('')}${pr.length?`<li><b>${pr.length} tỉnh</b> có hạn riêng trong tháng (xem lịch chi tiết bên dưới)</li>`:''}</ul><p class="bcc-n"><b>Nộp cho:</b> ${e_(g.noi)}</p>${btns(c,g)}</article>`};
+ const evc=e=>{const g=G[e.c];return `<article class="bcc ev"><div class="bcc-h"><span class="code">${e.c}</span><span class="badge far">${e_(e.w)}</span></div><h3>${e_(g.t)}</h3><p class="bcc-x">${e_(e.n)}</p><p class="bcc-n"><b>Nộp cho:</b> ${e_(g.noi)}</p>${btns(e.c,g)}</article>`};
+ const sx=(t,sub,arr,f)=>arr.length?`<section class="bcs"><h2>${t}<span class="bcs-n">${arr.length}</span></h2>${sub?`<p class="bcs-p">${sub}</p>`:''}<div class="bcg">${arr.map(f).join('')}</div></section>`:'';
+ const tot=A.length+B.length+C.length+E.length;
+ return crumb('Báo cáo HCNS')+`<section class="bch"><div><span class="pill o">Cập nhật 07/12/2026</span><h1>Báo cáo HCNS theo tháng</h1><p>Chọn tháng để xem đủ mọi báo cáo, nghĩa vụ trong tháng, hạn và số ngày còn lại. Bấm "Hướng dẫn" để xem ai phải nộp, cách điền, cách nộp, công văn địa phương, biểu mẫu và chế tài.</p></div><div class="bch-s"><span class="qh"><b>${cnt('qh')}</b>Quá hạn</span><span class="d7"><b>${cnt('d7')}</b>≤ 7 ngày</span><span><b>${cnt('d15')}</b>≤ 15 ngày</span><span><b>${cnt('d30')}</b>≤ 30 ngày</span><span><b>${cnt('ok')}</b>Đã nộp</span></div></section>`+ADMIN+
  `<div class="mtabs">${MONTHS.map(([k,t])=>{const n=LICH.filter(x=>inM(x,k)&&!x.p&&!done.has(kid(x))&&left(x.d)>=0&&left(x.d)<=15).length;return `<button data-mo="${k}" class="${k===m?'on':''}">${t}${n?`<i>${n}</i>`:''}</button>`}).join('')}<a class="mtl" href="#bao-cao-ds">Danh mục ${GCODES.length} hướng dẫn →</a></div>
- ${codes.length?`<div class="box"><h2>Việc cần làm trong ${MONTHS.find(x=>x[0]===m)[1].toLowerCase()}</h2><div class="gchips">${codes.map(c=>{const it=L.filter(x=>x.c===c),nx=it.filter(x=>!done.has(kid(x))&&left(x.d)>=0).sort((a,b)=>a.d<b.d?-1:1)[0],lv=nx?lvl(nx):['ok','Xong'];return `<a class="gc ${lv[0]}" href="#${gid(c)}"><span class="code">${c}</span><b>${G[c].t}</b><small>${nx?`Hạn ${nx.d.split('-').reverse().join('/')} · ${lv[1]}`:'Đã xử lý / quá hạn'}</small><em>Xem hướng dẫn →</em></a>`}).join('')}</div></div>`:''}
- <div class="lsum"><span class="qh">Quá hạn <b>${cnt('qh')}</b></span><span class="d7">≤ 7 ngày <b>${cnt('d7')}</b></span><span class="d15">≤ 15 ngày <b>${cnt('d15')}</b></span><span class="d30">≤ 30 ngày <b>${cnt('d30')}</b></span><span class="ok">Đã nộp <b>${cnt('ok')}</b></span><label class="f" style="margin:0 0 0 auto;min-width:220px"><select id="pvsel" aria-label="Lọc tỉnh"><option value="">Lương thưởng Tết: tất cả tỉnh</option>${provs.map(p=>`<option${p===pv?' selected':''}>${p}</option>`).join('')}</select></label></div>
- <h2 class="gt">Lịch hạn nộp chi tiết</h2><div class="lst">${L.length?L.map((x,i)=>{const [c,t]=lvl(x),D2=pd(x.d),g=G[x.c]||{},mp=GMAP(x.c),wk=D2.getDay()===0||D2.getDay()===6;return `<article class="li ${c}"><div class="ld"><b>${String(D2.getDate()).padStart(2,'0')}</b><span>Th${D2.getMonth()+1}/${D2.getFullYear()}</span><small>${WD[D2.getDay()]}</small></div><div class="lb"><div class="lt"><span class="code">${x.c}</span><span class="badge ${c}">${t}</span>${wk?'<span class="tag2">Cuối tuần – nộp sớm</span>':''}${/CHƯA XÁC MINH|cần đối chiếu/i.test(x.xm)?'<span class="tag2 w">Cần đối chiếu</span>':/Nội bộ/.test(x.xm)?'<span class="tag2">Hạn nội bộ</span>':''}</div><h3>${e_(x.t)}</h3><p class="lm">${g.t?e_(g.t)+' · ':''}${x.ck?`Chu kỳ: ${e_(x.ck)}`:''}${g.noi?` · Nộp: ${e_(g.noi.split('–')[0].slice(0,80))}`:''}</p><div class="la">${mp[1]?`<a class="btn sm pri" href="#${mp[1]}">Hướng dẫn</a>`:''}${mp[0]?`<a class="btn sm" href="#${mp[0]}">✍ Điền mẫu</a>`:''}${mp[2]?`<a class="btn sm" href="#link-tinh" data-lt="${g.prov}">Link nộp theo tỉnh</a>`:''}<label class="dn"><input type="checkbox" data-done="${e_(kid(x))}"${done.has(kid(x))?' checked':''}> Đã nộp</label></div></div></article>`}).join(''):'<p>Không có báo cáo trong tháng này.</p>'}</div>
- <div class="box" style="margin-top:18px"><h2>Công cụ liên quan</h2><div class="cards"><a class="cd" href="https://tranthaison29091986-sys.github.io/QuyPhongChongThienTai/"><span class="ic2">PCTT</span><span><b>Công cụ Quỹ phòng chống thiên tai</b><small>Hướng dẫn, tính và lập danh sách nộp quỹ ↗</small></span></a><a class="cd" href="https://tranthaison29091986-sys.github.io/BaoCaoTaiNanLaoDong/"><span class="ic2">TNLĐ</span><span><b>Công cụ báo cáo tai nạn lao động</b><small>Hướng dẫn lập báo cáo TNLĐ ↗</small></span></a><a class="cd" href="#tai-lieu"><span class="ic2">TL</span><span><b>Kho tài liệu HCNS</b><small>Cẩm nang, bảng theo dõi, sổ quản lý người lao động</small></span></a></div></div>`+ADS};
+ <div class="box"><h2 style="margin-bottom:4px">${m==='all'?'Tất cả việc cần làm':m==='sau'?'Việc cần làm từ tháng 02/2027':'Việc cần làm trong '+mt.toLowerCase()} <span class="bcs-n">${tot}</span></h2><p class="bcs-p">Chia 4 nhóm: hạn nộp cho cơ quan nhà nước, việc chuẩn bị cho hạn tháng sau, nghĩa vụ hằng tháng và việc làm khi phát sinh.</p>
+ ${sx('1. Hạn nộp cho cơ quan nhà nước','Báo cáo có hạn nộp thực tế trong tháng.',A,card)}
+ ${sx('2. Chuẩn bị cho hạn tháng sau','Hạn nội bộ để kịp các báo cáo nộp đầu tháng sau.',B,card)}
+ ${sx('3. Nghĩa vụ hằng tháng','BHXH, thuế TNCN, kinh phí công đoàn, báo cáo nội bộ.',C,card)}
+ ${sx('4. Khi phát sinh và nhắc việc','Không có hạn cố định hoặc đã qua hạn nhưng cần kiểm tra.',E,evc)}
+ ${tot?'':'<p>Không có báo cáo trong tháng này.</p>'}</div>
+ <div class="box"><div class="bct-h"><h2 style="margin:0">Lịch hạn nộp chi tiết <span class="bcs-n">${L.length}</span></h2><label class="f" style="margin:0;min-width:220px"><select id="pvsel" aria-label="Lọc tỉnh"><option value="">Lương thưởng Tết: tất cả tỉnh</option>${provs.map(p=>`<option${p===pv?' selected':''}>${p}</option>`).join('')}</select></label></div>
+ <div class="tbl">${L.length?L.map(x=>{const [c,t]=lvl(x),D2=pd(x.d),wk=D2.getDay()===0||D2.getDay()===6;return `<div class="tr ${c}"><div class="td-d"><b>${fd(x.d)}</b><small>${WD[D2.getDay()]}</small></div><div class="td-t"><span class="code">${x.c}</span>${e_(x.t)} ${wk?'<span class="tag2">Cuối tuần – nộp sớm</span>':''}${isInt(x)?'<span class="tag2">Hạn nội bộ</span>':''}${/CHƯA XÁC MINH|cần đối chiếu/i.test(x.xm||'')?'<span class="tag2 w">Cần đối chiếu</span>':''}</div><span class="badge ${c}">${t}</span>${G[x.c]?`<a class="btn sm" href="#${gid(x.c)}">Hướng dẫn</a>`:'<span></span>'}<label class="dn"><input type="checkbox" data-done="${e_(kid(x))}"${done.has(kid(x))?' checked':''}> Đã nộp</label></div>`}).join(''):'<p>Không có mục nào.</p>'}</div></div>
+ <div class="box"><h2>Công cụ liên quan</h2><div class="cards"><a class="cd" href="bao-cao-cuoi-nam.html"><span class="ic2">T12</span><span><b>Báo cáo T12 – T1 từng bước</b><small>Ảnh chụp cổng nộp, liên kết, công văn theo tỉnh</small></span></a><a class="cd" href="https://tranthaison29091986-sys.github.io/QuyPhongChongThienTai/"><span class="ic2">PCTT</span><span><b>Công cụ Quỹ phòng chống thiên tai</b><small>Hướng dẫn, tính và lập danh sách nộp quỹ ↗</small></span></a><a class="cd" href="https://tranthaison29091986-sys.github.io/BaoCaoTaiNanLaoDong/"><span class="ic2">TNLĐ</span><span><b>Công cụ báo cáo tai nạn lao động</b><small>Hướng dẫn lập báo cáo TNLĐ ↗</small></span></a><a class="cd" href="#tai-lieu"><span class="ic2">TL</span><span><b>Kho tài liệu HCNS</b><small>Cẩm nang, bảng theo dõi, sổ quản lý người lao động</small></span></a></div></div>`+ADS};
+
 VW.bcds=()=>crumb('<a href="#bao-cao">Báo cáo HCNS</a>','Danh mục hướng dẫn')+HDR(['Danh mục','Cập nhật 12/2026'],'Danh mục báo cáo, nghĩa vụ HCNS','Mỗi mục có đầy đủ: căn cứ pháp lý, đối tượng, kỳ và hạn, nơi nộp, cách điền, cách nộp, công văn địa phương, biểu mẫu, chế tài.')+[...new Set(GCODES.map(c=>G[c].nhom))].map(n=>`<h2 class="gt">${n}</h2><div class="cards">${GCODES.filter(c=>G[c].nhom===n).map(c=>{const nx=LICH.filter(x=>x.c===c&&!x.p&&left(x.d)>=0).sort((a,b)=>a.d<b.d?-1:1)[0];return `<a class="cd" href="#${gid(c)}"><span class="ic2">${c}</span><span><b>${G[c].t}</b><small>${G[c].mau}${nx?` · hạn gần nhất ${nx.d.split('-').reverse().join('/')}`:''}</small><span class="go">Xem hướng dẫn →</span></span></a>`}).join('')}</div>`).join('')+ADS;
 VW.bcd=c=>{const g=G[c],up=LICH.filter(x=>x.c===c).sort((a,b)=>a.d<b.d?-1:1),nx=up.filter(x=>!x.p&&left(x.d)>=0)[0];const sec=(n,t,b)=>`<div class="box"><h2><span class="num">${n}</span>${t}</h2>${b}</div>`;const ol=a=>`<ol class="steps2">${a.map(s=>`<li>${e_(s)}</li>`).join('')}</ol>`;
  let prov='';if(g.prov==='ld'){const L=P34.filter(x=>x.link||x.note);prov=`<p>Các tỉnh, thành đã có kênh nộp riêng (Google Form, hệ thống, email, bản giấy):</p><div class="scroll"><table class="t stack"><thead><tr><th>Tỉnh, thành</th><th>Cách nộp</th><th></th></tr></thead><tbody>${L.map(x=>`<tr><td><b>${e_(x.p)}</b></td><td>${e_(x.note||'Nộp trực tuyến qua đường dẫn của Sở Nội vụ')}${x.email?`<br><small>✉ ${e_(x.email)}</small>`:''}</td><td>${/^https:/.test(x.link)?`<a class="btn sm pri" href="${e_(x.link)}">Mở link ↗</a>`:''}</td></tr>`).join('')}</tbody></table></div><div class="acts"><a class="btn" href="#link-tinh" data-lt="ld">Xem đủ 34 tỉnh, thành →</a></div>`}
