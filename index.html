@@ -114,7 +114,7 @@ main{padding:28px clamp(16px,3vw,36px) 60px;max-width:1760px;width:100%;margin:0
   <button class="mnu" id="mnu" aria-label="Mở menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h14M3 10h14M3 15h14"/></svg></button>
   <a class="logo" href="#home"><div class="lg">SOS</div><div><b>Nhóm BHXH <span>SOS</span></b><small>BHXH · Lao động · Thủ tục</small></div></a>
   <div class="gs"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><input id="gq" type="search" placeholder="Tìm thủ tục, hồ sơ, biểu mẫu… (vd: tăng vốn, giải thể, mẫu 12)" aria-label="Tìm kiếm" autocomplete="off"><div class="gsr" id="gsr"></div></div>
-  <a class="zinfo" href="https://zalo.me/g/vrytgzvrfmytgoshboa9"><b>Hỗ trợ:</b> giải trình BHXH truy thu, lệch lao động · Lương &amp; BHXH · Nội quy lao động · Báo cáo HR · Luật Lao động, Luật Việc làm<small>Vào nhóm hỗ trợ: liên hệ Zalo 0915.268.096 →</small></a>
+  <a class="zinfo" href="https://zalo.me/g/vrytgzvrfmytgoshboa9"><span><b>Hỗ trợ:</b> Giải trình BHXH truy thu, lệch lao động · Lương &amp; BHXH · Nội quy lao động</span><span>Báo cáo HR · Luật Lao động, Luật Việc làm · <em>Vào nhóm Zalo 0915.268.096 →</em></span></a>
   <a class="zbtn" href="https://zalo.me/g/vrytgzvrfmytgoshboa9">Zalo 0915.268.096</a>
 </header>
 <a class="zbar noprint" href="https://zalo.me/g/vrytgzvrfmytgoshboa9"><b>Hỗ trợ:</b> giải trình BHXH truy thu, lệch lao động · Lương &amp; BHXH · Nội quy lao động · Báo cáo HR · Luật Lao động, Luật Việc làm · <u>Vào nhóm Zalo 0915.268.096</u></a>
@@ -269,6 +269,45 @@ details.qa p{margin:0 0 16px;color:var(--muted)}
 .cbg{grid-column:1/-1;background:var(--sunk);border-radius:12px;padding:10px 12px;margin-bottom:10px}.cbg>span{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin-bottom:4px}.cbg label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14.5px;cursor:pointer}.cbg input{width:18px;height:18px;accent-color:var(--brand);flex:none;margin-top:2px}
 .hdtool{position:sticky;top:var(--topH);z-index:4}.hdprog b{font-size:14px}.cbx{display:flex;gap:8px;font-size:14px;align-items:flex-start;cursor:pointer}.cbx input{width:18px;height:18px;accent-color:var(--brand);flex:none;margin-top:2px}
 .hdp p{margin:5px 0}.hdp .phd{background:#FFF4DC;color:#B54708;border-radius:3px}.hdp .ok2{color:var(--ok)}
+
+/* ===== Giao diện tươi sáng – cập nhật 07/12/2026 ===== */
+:root{--brand:#FF7A1A;--brand2:#F26B0A;--brand-ink:#D9540B;--brand-soft:#FFF4E3;--brand-line:#FFD3A8;--brand-hi:#FFA24D;--navy:#1565C0;--navy2:#1E88E5;--navy-line:rgba(255,255,255,.18);--nav-muted:#D6ECFF;--bg:#EEF8FF;--sunk:#E8F4FD;--line:#D3E8F7;--fg:#13304F;--muted:#4A6480;--faint:#7E97B0;--ok:#2E9E4F;--ok-dot:#7ED957;--sun:#FFD54A;--leaf:#43A047;--shadow:0 1px 2px rgba(21,101,192,.06),0 12px 30px -16px rgba(21,101,192,.35)}
+body{background:linear-gradient(180deg,#DDF1FF 0,#EEF8FF 380px,#F6FBFF 100%) fixed}
+.top{background:#fff;border-bottom:3px solid var(--sun)}
+.lg{background:linear-gradient(135deg,#FF9A3D,#FF5E1A)!important}
+.side{background:linear-gradient(180deg,#1E88E5 0%,#1565C0 60%,#0F5AAE 100%)}
+.side a.it:hover{background:rgba(255,255,255,.12)}
+.side a.it.on{background:var(--brand);border-color:#FFB070;box-shadow:0 6px 14px -8px rgba(0,0,0,.45)}
+.side a.it.hl{border-color:rgba(255,213,74,.7);background:rgba(255,213,74,.14)}
+.hd,.bch{background:linear-gradient(120deg,#1E88E5 0%,#29B6F6 62%,#4FC3F7 100%)!important;box-shadow:0 16px 32px -20px rgba(21,101,192,.8)}
+.hd::after{background:rgba(255,213,74,.28)!important}
+.hd p,.bch p{color:#F3FAFF!important}
+.pill{background:rgba(255,255,255,.25)}.pill.o{background:var(--sun);color:#6B4100}
+.bch-s span{background:rgba(255,255,255,.24)}.bch-s .qh{background:#FF5A4E}.bch-s .d7{background:var(--brand)}.bch-s .qh b,.bch-s .d7 b{color:#fff}
+.box{border-color:var(--line);border-radius:20px}
+.box h2,.bcs h2,.gt{color:#1565C0}
+.num{background:linear-gradient(135deg,#FF9A3D,#FF5E1A)}
+.mtabs button{border-color:var(--line)}
+.mtabs button.on{background:linear-gradient(135deg,#1E88E5,#29B6F6);border-color:#1E88E5;box-shadow:0 8px 18px -12px rgba(21,101,192,.9)}
+.mtabs button i,.bcs-n{background:var(--sun);color:#6B4100}
+.code{background:#1E88E5}
+.bcc{border-radius:16px;box-shadow:0 10px 22px -18px rgba(21,101,192,.6)}
+.bcc.ev{border-left-color:var(--leaf)}
+.pvq{background:linear-gradient(135deg,#FFF9E3,#FFF1DE)!important;border:2px dashed #FFC24D!important}
+.pvq-h label b{color:#E65100}
+.tr{border-radius:14px}.td-d b{color:#1565C0}
+.zbtn{background:linear-gradient(135deg,#FF8A1F,#FF5E1A)!important}
+.zbar{background:#FFF8E1;border-bottom-color:#FFE08A}
+.gs{flex:1 1 240px}
+.zinfo{flex:0 1 640px;min-width:0;font-size:13.5px;line-height:1.45;border-left:4px solid var(--sun);padding:2px 0 2px 12px}
+.zinfo span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zinfo b{color:#1565C0}.zinfo em{font-style:normal;font-weight:800;color:var(--brand)}
+.zinfo:hover em{text-decoration:underline}
+
+.hero{background:linear-gradient(120deg,#1E88E5 0%,#29B6F6 62%,#4FC3F7 100%)!important;box-shadow:0 16px 32px -20px rgba(21,101,192,.8)}
+.hero em,.hero h1 em{color:#FFE27A!important}
+.hero .kick,.hero .ey{color:#FFF3B0!important}
+.hero p{color:#F3FAFF!important}
 </style>
 <div class="fab noprint" id="fab"><a class="fz" href="https://zalo.me/g/vrytgzvrfmytgoshboa9" aria-label="Nhóm Zalo">Zalo</a><button class="fa" id="aiOpen"><i>?</i><span>Hỏi trợ lý thủ tục</span></button></div>
 <section class="aip noprint" id="aip" aria-label="Trợ lý thủ tục">
