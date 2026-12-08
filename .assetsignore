@@ -3,3 +3,6 @@ wrangler.jsonc
 .assetsignore
 README.md
 .nojekyll
+.git
+.wrangler
+node_modules
