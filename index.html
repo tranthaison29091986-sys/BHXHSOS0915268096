@@ -734,18 +734,85 @@ const NAVL=[
  ['Tra cứu',[['home','GT','Trang chủ thủ tục'],['soan','BƯỚC','Soạn hồ sơ theo bước','MỚI','hl'],['dien-mau','WORD','Điền từng mẫu',String(FILL.length+HDS.length),'c'],['tra-cuu','?','Tra cứu nhanh',String(FAQ.length),'c'],['quy-trinh','⇢','Sơ đồ quy trình'],['bieu-mau','MẪU','Kho biểu mẫu',String(KHO.length+1),'c']]],
  ['Trợ lý & Tư vấn',[['nhom','ZALO','Nhóm hỗ trợ · 100k/tháng','100K','hl'],['ai','?','Hỏi trợ lý thủ tục'],['zalo','☎','Tư vấn 0915.268.096']]]
 ];
-function side(){const pr=PROCS.filter(p=>seen.has(p.id)).length;let h=`<div class="prog"><div><span>Thủ tục đã xem</span><span>${pr}/${PROCS.length}</span></div><div class="bar"><i style="width:${pr/PROCS.length*100}%"></i></div></div>`;
- NAVL.forEach(([g,L],gi)=>{h+=`<div class="gh">${g}</div>`+(gi===0?BCD():'')+L.map(([id,ic,t,b,c])=>`<a class="it${c==='hl'?' hl':''}" data-r="${id}" href="#${id}"><span class="ic">${ic}</span>${t}${b?(c==='c'?`<span class="cnt">${b}</span>`:`<span class="bd">${b==='DUE'?dueBadge():b}</span>`):''}</a>`).join('')});
- Object.entries(GROUPS).forEach(([k,[t]])=>{h+=`<div class="gh">${k}. ${t}</div>`+PROCS.filter(p=>p.g===k).map(p=>`<a class="it${seen.has(p.id)?' seen':''}" data-r="${p.id}" href="#${p.id}"><span class="ic">${p.ic}</span>${p.t}</a>`).join('')});
- h+=`<div class="sct">Tư vấn BHXH · lao động · thủ tục<b>0915.268.096</b>Zalo / Hotline – Nhóm BHXH SOS</div>`;$('#side').innerHTML=h;}
-
-/* ---------- MENU: Báo cáo lao động định kỳ (hạn nộp, cảnh báo sắp hết hạn) ---------- */
-const BCDL=[['bc-ld-01','Tình hình sử dụng lao động','2026-12-05'],['bc-ld-02','Tình hình biến động lao động','','Khi phát sinh'],['bao-cao-atvsld.html','Công tác an toàn, vệ sinh lao động','2027-01-10'],['bc-at-02','Tổng hợp tình hình tai nạn lao động','2027-01-10'],['bc-at-04','Y tế lao động','2027-01-10'],['bc-ld-05','Tình hình hoạt động cho thuê lại lao động','2026-12-20'],['bc-ld-04','Tình hình tham gia bảo hiểm thất nghiệp','2027-01-15'],['bc-ld-08','Tình hình tiền lương năm 2026 và thưởng Tết 2027','','Theo công văn từng tỉnh']];
-const bcdTag=(d,x)=>{if(!d)return `<span class="bcd-t g0">${x}</span>`;const n=left(d),dm=d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4),c=n<=7?'r':n<=30?'a':'g',s=n<0?`đã quá hạn ${-n} ngày`:n===0?'hết hạn hôm nay':`còn ${n} ngày`;return `<span class="bcd-t ${c}">Hạn ${dm} · ${s}</span>`};
-function BCD(){if(!document.getElementById('bcd-css')){const st=document.createElement('style');st.id='bcd-css';st.textContent='.bcd>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;color:#fff;font-size:15px;font-weight:700;line-height:1.3;min-height:44px;cursor:pointer;background:var(--brand);border:1px solid var(--brand);margin:2px 0}.bcd>summary .ic{flex:none;min-width:36px;height:26px;padding:0 4px;border-radius:7px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:11px;font-weight:800}.bcd>summary .bd{margin-left:auto;flex:none;font-size:10.5px;font-weight:800;background:#fff;color:var(--brand-ink,#C2410C);padding:1px 7px;border-radius:7px;white-space:nowrap}.bcd>summary::-webkit-details-marker{display:none}.bcd>summary .chev{margin-left:6px;font-size:11px;opacity:.7;transition:transform .2s}.bcd[open]>summary .chev{transform:rotate(90deg)}.bcd-l{margin:4px 0 8px 22px;border-left:2px solid rgba(255,255,255,.14);padding-left:8px;display:grid;gap:2px}.bcd-i{display:block;padding:7px 10px;border-radius:9px;color:#E3E8F2;text-decoration:none;font-size:13.5px;font-weight:600;line-height:1.3}.bcd-i:hover{background:var(--navy2);color:#fff}.bcd-i.on{background:rgba(234,86,38,.22);color:#fff;box-shadow:inset 3px 0 0 var(--brand)}.bcd-i span{display:block}.bcd-t{display:inline-block!important;margin-top:4px;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px}.bcd-t.r{background:#FDE7E4;color:#B3261E}.bcd-t.a{background:#FFF4DC;color:#8A5A00}.bcd-t.g{background:#E3F4EA;color:#1F7A4D}.bcd-t.g0{background:rgba(255,255,255,.1);color:#D5DCEA}';document.head.appendChild(st)}
- let op=true;try{op=localStorage.getItem('bcd_open')!=='0'}catch(e){}
- const cur=location.hash.slice(1),warn=BCDL.filter(x=>x[2]&&left(x[2])>=0&&left(x[2])<=30).length;
- return `<details class="bcd"${op?' open':''} ontoggle="try{localStorage.setItem('bcd_open',this.open?'1':'0')}catch(e){}"><summary><span class="ic">LĐ</span>Báo cáo lao động định kỳ<span class="bd">${warn?warn+' SẮP HẠN':'MỚI'}</span><span class="chev">▶</span></summary><div class="bcd-l">${BCDL.map(([id,t,d,x],i)=>`<a class="bcd-i${id===cur?' on':''}" href="${id.endsWith('.html')?id:'#'+id}"><span>${i+1}. ${t}</span>${bcdTag(d,x)}</a>`).join('')}<a class="bcd-i${cur==='link-tinh'?' on':''}" href="#link-tinh"><span>Nơi nộp theo tỉnh, thành</span></a><a class="bcd-i${cur==='tra-cuu'?' on':''}" href="#tra-cuu"><span>Hỏi đáp Mẫu 01/PLI</span></a></div></details>`}
+/* ---------- MENU BÊN (thiết kế lại 12/2026): nhóm theo nội dung, hạn nộp, cảnh báo, lọc nhanh ---------- */
+const SBG=[
+ ['ld','LĐ','Lao động – việc làm',['Lao động – việc làm'],[['link-tinh','Nơi nộp theo tỉnh, thành'],['tra-cuu','Hỏi đáp Mẫu 01/PLI']]],
+ ['bh','BH','BHXH – BHYT – BHTN',['BHXH – BHYT – BHTN'],[['om-dau','Công cụ tính ốm đau']]],
+ ['at','AT','An toàn, vệ sinh lao động',['An toàn vệ sinh lao động'],[['bao-cao-atvsld.html','Hướng dẫn chi tiết có ảnh (HN, HCM, 34 tỉnh)']]],
+ ['pc','PC','Phòng cháy chữa cháy',['Phòng cháy chữa cháy'],[['cuoi-nam','Soạn nhanh báo cáo PC04']]],
+ ['tx','TX','Thuế thu nhập cá nhân',['Thuế TNCN'],[]],
+ ['cq','CĐ','Công đoàn · Quỹ PCTT',['Công đoàn','Quỹ, nghĩa vụ tài chính'],[['cong-doan','Công cụ kinh phí công đoàn'],['quy-pctt','Công cụ Quỹ phòng chống thiên tai']]],
+ ['nb','NB','Nội bộ nhân sự',['Nội bộ'],[]]
+];
+const sbQ={v:''};
+const SBK={ld:'lao dong viec lam 01/pli bien dong su dung lao dong cho thue lai bhtn tien luong thuong tet',bh:'bhxh bhyt bhtn bao hiem xa hoi tang giam',at:'atvsld an toan ve sinh lao dong tai nan y te tnld',pc:'pccc pc04 phong chay chua chay cnch',tx:'thue tncn thu nhap ca nhan quyet toan khau tru',cq:'cong doan kpcd quy pctt phong chong thien tai',nb:'noi bo nhan su noi quy'};
+const sbE=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const sbNext=c=>{const L=LICH.filter(x=>x.c===c&&!x.p&&!/nội bộ/i.test(x.t)).sort((a,b)=>a.d<b.d?-1:1);return L.find(x=>left(x.d)>=0)||L.filter(x=>left(x.d)>=-15).pop()||null};
+const sbTag=x=>{if(!x)return '';const n=left(x.d),dm=x.d.slice(8,10)+'/'+x.d.slice(5,7),c=n<0?'r':n<=7?'r':n<=30?'a':'g',s=n<0?`quá hạn ${-n} ngày`:n===0?'hết hạn hôm nay':`còn ${n} ngày`;return `<span class="sb-t ${c}">${dm} · ${s}</span>`};
+const sbHref=id=>id.endsWith('.html')?id:'#'+id;
+function sbOpen(k,def){try{const v=localStorage.getItem('sb_'+k);return v===null?def:v==='1'}catch(e){return def}}
+function side(){
+ if(!document.getElementById('sb-css')){const st=document.createElement('style');st.id='sb-css';st.textContent=`
+#side .sb-q{position:sticky;top:0;z-index:2;background:var(--navy,#172D58);padding:2px 0 8px}
+#side .sb-q input{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;border-radius:10px;padding:9px 12px;font:inherit;font-size:14px}
+#side .sb-q input::placeholder{color:#AFB9CC}
+#side .sb-due{display:block;text-decoration:none;color:#fff;background:linear-gradient(135deg,#EA5626,#C2410C);border-radius:14px;padding:11px 12px;margin:2px 0 6px}
+#side .sb-due b{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+#side .sb-due b em{font-style:normal;background:#fff;color:#C2410C;border-radius:7px;padding:1px 7px;font-size:11px}
+#side .sb-due ul{list-style:none;margin:7px 0 0;padding:0;display:grid;gap:4px}
+#side .sb-due li{display:flex;gap:8px;font-size:12.5px;line-height:1.3;color:#FFE6DA}
+#side .sb-due li i{font-style:normal;font-weight:800;color:#fff;min-width:38px}
+#side .sb-g>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:10px;color:#fff;font-size:14.5px;font-weight:600;line-height:1.3;min-height:40px;cursor:pointer}
+#side .sb-g>summary::-webkit-details-marker{display:none}
+#side .sb-g>summary:hover{background:var(--navy2)}
+#side .sb-g>summary .ic{flex:none}
+#side .sb-g>summary .cv{margin-left:auto;font-size:10px;opacity:.6;transition:transform .2s}
+#side .sb-g[open]>summary .cv{transform:rotate(90deg)}
+#side .sb-g>summary .dot{flex:none;width:8px;height:8px;border-radius:50%}
+#side .dot.r{background:#FF6B57}#side .dot.a{background:#F5B83D}#side .dot.g{background:#43C08A}
+#side .sb-l{margin:2px 0 8px 24px;border-left:2px solid rgba(255,255,255,.12);padding-left:8px;display:grid;gap:1px}
+#side .sb-i{display:block;padding:6px 9px;border-radius:8px;color:#DCE3EF;text-decoration:none;font-size:13.5px;font-weight:500;line-height:1.3}
+#side .sb-i:hover{background:var(--navy2);color:#fff}
+#side .sb-i.on{background:rgba(234,86,38,.22);color:#fff;box-shadow:inset 3px 0 0 var(--brand)}
+#side .sb-i.tool{color:#AFC0DA;font-size:13px}
+#side .sb-i.tool span::before{content:"→ ";color:var(--brand)}
+#side .sb-i span{display:block}
+#side .sb-t{display:inline-block;margin-top:3px;font-size:11px;font-weight:700;border-radius:6px;padding:0 7px;line-height:18px}
+#side .sb-t.r{background:#FDE7E4;color:#B3261E}#side .sb-t.a{background:#FFF4DC;color:#8A5A00}#side .sb-t.g{background:#E3F4EA;color:#1F7A4D}
+#side .sb-hide{display:none!important}
+#side .sb-none{color:#AFB9CC;font-size:13px;padding:8px 10px}`;document.head.appendChild(st)}
+ const cur=location.hash.slice(1)||'home',pr=PROCS.filter(p=>seen.has(p.id)).length;
+ const it=(id,ic,t,b,c)=>`<a class="it${c==='hl'?' hl':''}" data-r="${id}" href="${sbHref(id)}"><span class="ic">${ic}</span>${t}${b?(c==='c'?`<span class="cnt">${b}</span>`:`<span class="bd">${b==='DUE'?dueBadge():b}</span>`):''}</a>`;
+ const sub=(id,t,tag,tool,kw)=>`<a class="sb-i${tool?' tool':''}${id===cur?' on':''}" data-s="${sbE(kw||'')}" href="${sbHref(id)}"><span>${t}</span>${tag||''}</a>`;
+ const grp=(k,ic,t,items,dot)=>{const has=items.includes('sb-i on');return `<details class="sb-g" data-k="${k}" data-s="${sbE(SBK[k]||'')}"${has||sbOpen(k,false)?' open':''}><summary><span class="ic">${ic}</span>${t}${dot?`<span class="dot ${dot}"></span>`:''}<span class="cv">▶</span></summary><div class="sb-l">${items}</div></details>`};
+ // Hạn sắp tới
+ const up=LICH.filter(x=>!x.p&&!/nội bộ/i.test(x.t)&&!done.has(kid(x))&&left(x.d)>=0).sort((a,b)=>a.d<b.d?-1:1),n7=up.filter(x=>left(x.d)<=7).length;
+ let h=`<div class="sb-q"><input id="sbq" type="search" placeholder="Lọc menu: báo cáo, mẫu, thủ tục…" value="${sbE(sbQ.v)}" autocomplete="off"></div>`;
+ h+=`<a class="sb-due" href="#bao-cao"><b>Hạn nộp sắp tới <em>${n7?n7+' trong 7 ngày':'Xem lịch'}</em></b><ul>${up.slice(0,3).map(x=>`<li><i>${x.d.slice(8,10)}/${x.d.slice(5,7)}</i><span>${sbE(x.t.replace(/^Hạn\s*/,'').replace(/^./,m=>m.toUpperCase()).slice(0,58))}${x.t.length>62?'…':''}</span></li>`).join('')}</ul></a>`;
+ // Báo cáo & nghĩa vụ HCNS
+ h+=`<div class="gh">Báo cáo &amp; nghĩa vụ HCNS</div>`+it('bao-cao','BC','Lịch báo cáo theo tháng','DUE','hl')+it('cuoi-nam','T12','Báo cáo T12 – T1 · PCCC','MỚI');
+ SBG.forEach(([k,ic,t,nh,tools])=>{const cs=GCODES.filter(c=>nh.includes(G[c].nhom));if(!cs.length&&!tools.length)return;let best=null;
+  const items=cs.map(c=>{const x=sbNext(c);if(x&&(!best||x.d<best.d))best=x;return sub(gid(c),G[c].t.replace(/^Báo cáo /,'').replace(/^./,m=>m.toUpperCase()),sbTag(x),0,c+' '+(SBK[k]||''))}).join('')+tools.map(([id,tt])=>sub(id,tt,'',1,SBK[k]||'')).join('');
+  const dot=best?(left(best.d)<=7?'r':left(best.d)<=30?'a':'g'):'';h+=grp(k,ic,t,items,dot)});
+ h+=it('bao-cao-ds','HD','Tất cả hướng dẫn báo cáo',String(GCODES.length),'c')+it('link-tinh','34','Link nộp 34 tỉnh, thành')+it('tai-lieu','TL','Kho tài liệu HCNS');
+ // Lao động, hợp đồng
+ h+=`<div class="gh">Lao động · Hợp đồng</div>`+it('hop-dong-ld','HĐ','Bộ 7 mẫu hợp đồng','MỚI','hl')+it('chon-hd','?','Chọn loại hợp đồng')+it('om-dau','ỐM','Công cụ tính ốm đau','MỚI')+it('kien-thuc-ld','KT','Kiến thức lao động · BHXH');
+ // Thủ tục doanh nghiệp
+ h+=`<div class="gh">Thủ tục doanh nghiệp · ${pr}/${PROCS.length} đã xem</div>`+it('soan','BƯỚC','Soạn hồ sơ theo bước','MỚI','hl')+it('dien-mau','WORD','Điền từng mẫu',String(FILL.length+HDS.length),'c')+it('bieu-mau','MẪU','Kho biểu mẫu',String(KHO.length+1),'c')+it('quy-trinh','⇢','Sơ đồ quy trình')+it('tra-cuu','?','Tra cứu nhanh',String(FAQ.length),'c');
+ Object.entries(GROUPS).forEach(([k,[t]])=>{const L=PROCS.filter(p=>p.g===k);h+=grp('p'+k,k,t+` (${L.length})`,L.map(p=>sub(p.id,p.t+(seen.has(p.id)?' ✓':''))).join(''),'')});
+ // Hỗ trợ
+ h+=`<div class="gh">Trợ lý · Tư vấn</div>`+it('nhom','ZALO','Nhóm hỗ trợ · 100k/tháng','100K','hl')+it('ai','?','Hỏi trợ lý thủ tục')+it('zalo','☎','Tư vấn 0915.268.096');
+ h+=`<p class="sb-none sb-hide" id="sbnone">Không có mục phù hợp.</p><div class="sct">Tư vấn BHXH · lao động · thủ tục<b>0915.268.096</b>Zalo / Hotline – Nhóm BHXH SOS</div>`;
+ const S=$('#side');S.innerHTML=h;
+ S.querySelectorAll('.sb-g').forEach(d=>d.addEventListener('toggle',()=>{if(!sbQ.v)try{localStorage.setItem('sb_'+d.dataset.k,d.open?'1':'0')}catch(e){}}));
+ const q=S.querySelector('#sbq'),norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase();
+ const apply=()=>{const v=norm(sbQ.v.trim());let any=0;
+  S.querySelectorAll('.it,.sb-i').forEach(a=>{const ok=!v||norm(a.textContent+' '+(a.dataset.s||'')).includes(v);a.classList.toggle('sb-hide',!ok);if(ok&&v)any++});
+  S.querySelectorAll('.sb-g').forEach(d=>{const vis=[...d.querySelectorAll('.sb-i')].some(a=>!a.classList.contains('sb-hide'))||(v&&norm(d.querySelector('summary').textContent+' '+(d.dataset.s||'')).includes(v));if(v){const sm=norm(d.querySelector('summary').textContent+' '+(d.dataset.s||'')).includes(v);if(sm)d.querySelectorAll('.sb-i').forEach(a=>a.classList.remove('sb-hide'));d.classList.toggle('sb-hide',!vis);if(vis)d.open=true}else d.classList.remove('sb-hide')});
+  S.querySelectorAll('.gh,.sb-due').forEach(e=>e.classList.toggle('sb-hide',!!v));
+  S.querySelector('#sbnone').classList.toggle('sb-hide',!v||any>0)};
+ q.addEventListener('input',()=>{sbQ.v=q.value;apply()});if(sbQ.v)apply();
+}
 
 /* ---------- TẢI FILE ---------- */
 let DL=null;(async()=>{try{if(window.claude&&claude.use)DL=await claude.use('downloads')}catch(e){}})();
