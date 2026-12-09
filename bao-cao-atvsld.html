@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Báo cáo công tác ATVSLĐ năm 2026 · Nhóm BHXH SOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#EA5626;--brand2:#D4430E;--ink:#C2410C;--soft:#FFF1EA;--bl:#F8C8B4;--navy:#172D58;--navy2:#233861;--bg:#F0F1F5;--sf:#fff;--sunk:#EEF0F4;--line:#E4E7EC;--fg:#1C1F26;--mu:#545B6A;--fa:#8A92A3;--ok:#1F7A4D;--oks:#E3F4EA;--warn:#8A5A00;--ws:#FFF4DC;--bad:#B3261E;--bs:#FDE7E4;--f:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--r:16px;--sh:0 1px 2px rgba(23,45,88,.05),0 10px 30px -14px rgba(23,45,88,.22)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--f)}
+h1,h2,h3,h4{line-height:1.2;text-wrap:balance;margin:0 0 .45em}
+a{color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px max(16px,calc((100vw - 1160px)/2))}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
+.logo b{background:linear-gradient(135deg,#FF7A4D,var(--brand2));color:#fff;border-radius:12px;width:44px;height:44px;display:grid;place-items:center;font-weight:800;font-size:15px}
+.logo span{font-weight:800;font-size:18px;line-height:1.1}.logo span i{font-style:normal;color:var(--brand)}
+.logo small{display:block;font-weight:500;font-size:12.5px;color:var(--mu)}
+.top .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 15px;font-weight:600;font-size:14.5px;text-decoration:none;color:var(--fg);cursor:pointer}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.nv{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.sm{padding:6px 11px;font-size:13.5px}
+.wrap{max-width:1160px;margin:0 auto;padding:22px 16px 80px}
+.hero{background:var(--navy);color:#fff;border-radius:22px;padding:30px 32px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-90px;top:-90px;width:330px;height:330px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero .kick{color:#FF8A5C;font-weight:700;letter-spacing:.08em;font-size:13px;text-transform:uppercase}
+.hero h1{color:#fff;font-size:clamp(1.7rem,4vw,2.6rem);margin:.3em 0 .35em}
+.hero h1 em{font-style:normal;color:#FF8A5C}
+.hero p{color:#D5DCEA;max-width:70ch;margin:0}
+.next{margin-top:18px;display:inline-flex;gap:12px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 16px;position:relative;z-index:1}
+.next b{color:#FF8A5C;font-size:22px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.chips a{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:13.5px;font-weight:600;text-decoration:none;color:var(--fg)}
+.chips a:hover{border-color:var(--brand);color:var(--ink)}
+section.blk{margin-top:30px}
+.blk>h2{font-size:1.45rem;display:flex;gap:10px;align-items:center}
+.blk>h2 .n{background:var(--brand);color:#fff;border-radius:9px;font-size:14px;padding:3px 9px}
+.lead{color:var(--mu);margin:-.2em 0 14px;max-width:80ch}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tl li{display:grid;grid-template-columns:118px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.tl .d{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;line-height:1.1}
+.tl .d small{display:block;font-weight:600;font-size:12px;color:var(--mu)}
+.tl .t{font-weight:600}.tl .t small{display:block;font-weight:400;color:var(--mu);font-size:13.5px}
+.tl li.past{opacity:.62}
+.tl li.soon{border-color:var(--bl);background:var(--soft)}
+.bdg{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap;border:1px solid}
+.bdg.past{color:var(--mu);background:var(--sunk);border-color:var(--line)}
+.bdg.soon{color:var(--bad);background:var(--bs);border-color:#F3B8B1}
+.bdg.mid{color:var(--warn);background:var(--ws);border-color:#F0D58C}
+.bdg.far{color:var(--ok);background:var(--oks);border-color:#A8DDBF}
+.bdg.ev{color:var(--navy);background:#E7ECF6;border-color:#C8D3EA}
+@media(max-width:640px){.tl li{grid-template-columns:70px 1fr}.tl li .bdg{grid-column:2;justify-self:start}}
+/* self check */
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.who label{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:14.5px}
+.who input{margin-top:4px;accent-color:var(--brand)}
+/* report cards */
+.rp{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);margin-top:14px;overflow:hidden}
+.rp.dim{opacity:.45}
+.rp>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 20px}
+.rp>summary::-webkit-details-marker{display:none}
+.rp .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:var(--navy)}
+.rp .ico.o{background:var(--brand)}
+.rp h3{margin:0;font-size:1.08rem}.rp .meta{color:var(--mu);font-size:13.5px}
+.rp .body{padding:0 20px 20px;border-top:1px solid var(--line)}
+.kv{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:8px 16px;margin:16px 0;font-size:15px}
+.kv dt{color:var(--mu);font-weight:600}.kv dd{margin:0}
+@media(max-width:640px){.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+.steps li{counter-increment:s;position:relative;padding:8px 12px 8px 46px;background:var(--sunk);border-radius:10px}
+.steps li:before{content:counter(s);position:absolute;left:10px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+.box{border-radius:12px;padding:12px 14px;font-size:14.5px}
+.box h4{font-size:14px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.box ul{margin:0;padding-left:1.1em}.box li{margin:3px 0}
+.box.p{background:#F4F7FC;border:1px solid #DCE4F2}.box.p h4{color:var(--navy)}
+.box.e{background:var(--bs);border:1px solid #F3C4BE}.box.e h4{color:var(--bad)}
+.box.n{background:var(--ws);border:1px solid #F0D58C}.box.n h4{color:var(--warn)}
+.src{font-size:13px;color:var(--fa);margin-top:10px}
+.note{background:var(--ws);border:1px solid #F0D58C;border-radius:12px;padding:10px 14px;font-size:14.5px;margin-top:12px}
+.note.r{background:var(--bs);border-color:#F3C4BE}
+.note.g{background:var(--oks);border-color:#A8DDBF}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--sunk);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* mock screens */
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:12px}
+.shot{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--sh)}
+.shot .cap{padding:10px 12px;font-size:14px}.shot .cap b{color:var(--ink)}
+.scr{background:#F7F8FA;border-bottom:1px solid var(--line);font-size:11.5px;line-height:1.35;position:relative;height:192px;overflow:hidden}
+.scr .bar{background:#E9ECF1;padding:5px 8px;display:flex;gap:5px;align-items:center}
+.scr .bar i{width:7px;height:7px;border-radius:50%;background:#C9CED7;display:inline-block}
+.scr .bar span{background:#fff;border-radius:5px;padding:1px 7px;color:#666;font-size:10px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scr .in{padding:9px 11px}
+.scr .hdr{background:#0B5E8E;color:#fff;font-weight:700;padding:5px 10px;font-size:11px}
+.fk{background:#fff;border:1px solid #D5DAE2;border-radius:5px;padding:4px 7px;margin:4px 0;color:#777}
+.fb{display:inline-block;background:#0B5E8E;color:#fff;border-radius:5px;padding:3px 9px;margin-top:4px;font-weight:600}
+.fb.g{background:#1F7A4D}.fb.w{background:#fff;color:#0B5E8E;border:1px solid #0B5E8E}
+.hit{outline:2.5px solid var(--brand);outline-offset:2px;border-radius:5px;box-shadow:0 0 0 6px rgba(234,86,38,.18)}
+.tabs3{display:flex;gap:4px;margin:4px 0}.tabs3 span{border:1px solid #D5DAE2;border-radius:5px;padding:2px 6px;background:#fff;font-size:10.5px;color:#666}
+.row6{border:1px solid #D5DAE2;border-radius:6px;background:#fff;padding:6px 8px;margin-top:5px}
+.row6 table{font-size:10px}.row6 th,.row6 td{padding:3px 4px}
+.tag{position:absolute;right:8px;bottom:8px;background:var(--brand);color:#fff;font-weight:800;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:12px}
+/* generator */
+.gen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.gen{grid-template-columns:1fr}}
+.fld{display:block;margin:10px 0 4px;font-weight:600;font-size:14px}
+.fld small{font-weight:400;color:var(--mu)}
+.ip{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:#fff}
+textarea.ip{min-height:92px;resize:vertical;font-size:14.5px;line-height:1.5}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.opts label{border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:13.5px;cursor:pointer;background:#fff}
+.opts input{accent-color:var(--brand);margin-right:4px}
+.paper{background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px 30px;font-family:"Times New Roman",Times,serif;font-size:14.5px;line-height:1.5;color:#000;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
+.paper .hd{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;text-align:center;font-size:13.5px}
+.paper .hd b{display:block}
+.paper h4{text-align:center;margin:18px 0 2px;font-size:15px}
+.paper .sub{text-align:center;font-weight:700;margin-bottom:12px}
+.paper p{margin:6px 0;text-align:justify}
+.paper .sig{display:grid;grid-template-columns:1fr 1fr;margin-top:20px;font-size:13.5px}
+.paper .sig div:last-child{text-align:center}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chk{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.chk label{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14.5px}
+.chk input{margin-top:5px;accent-color:var(--ok)}
+.chk input:checked+span{text-decoration:line-through;color:var(--fa)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;z-index:50}
+.foot{margin-top:34px;text-align:center;color:var(--mu);font-size:14px}
+@media print{body *{visibility:hidden}#paper,#paper *{visibility:visible}#paper{position:absolute;left:0;top:0;border:0;max-height:none;overflow:visible;width:100%;padding:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+ol.steps{padding-left:1.3em;display:grid;gap:6px}.mut{color:#6b7280}#theo-tinh h4{margin:14px 0 6px}
+.im{background:#F7F8FA;border-bottom:1px solid var(--line);cursor:zoom-in}.im img{width:100%;display:block}.crop{overflow:hidden}.crop img{max-width:none}.shots{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}select.ip{max-width:420px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html#home"><b>SOS</b><span>Nhóm BHXH <i>SOS</i><small>BHXH · Lao động · Thủ tục</small></span></a>
+  <span class="sp"></span>
+  <a class="btn sm" href="bao-cao-cuoi-nam.html">← Báo cáo cuối năm</a>
+  <a class="btn pri sm" href="https://zalo.me/0915268096" target="_blank" rel="noopener">Zalo 0915.268.096</a>
+</header>
+<main class="wrap">
+<section class="hero">
+  <div class="kick">Báo cáo cuối năm 2026 · Cập nhật 09/12/2026</div>
+  <h1>Báo cáo công tác <em>an toàn, vệ sinh lao động</em> năm 2026</h1>
+  <p>Hướng dẫn chi tiết từ A đến Z: ai phải nộp, mẫu Phụ lục II, hạn nộp, cách nộp từng bước có ảnh chụp màn hình thật cho Hà Nội và TP. Hồ Chí Minh, cách nộp và nơi nhận của 34 tỉnh, thành, cách điền từng chỉ tiêu và lỗi hay gặp.</p>
+  <div class="next"><span>Hạn chung trước 10/01/2027 (Chủ nhật), nên nộp xong trước Thứ Sáu 08/01/2027</span><b id="cd"></b></div>
+</section>
+<nav class="chips">
+  <a href="#tom-tat">1. Tóm tắt</a><a href="#ha-noi">2. Hà Nội (hces.vn)</a><a href="#hcm">3. TP. Hồ Chí Minh</a><a href="#tinh">4. 34 tỉnh, thành</a><a href="#cach-dien">5. Cách điền Phụ lục II</a><a href="#loi">6. Lỗi hay gặp, xử phạt</a><a href="#lien-he">Hỗ trợ</a>
+</nav>
+
+<section class="blk" id="tom-tat">
+  <h2><span class="n">1</span>Tóm tắt báo cáo công tác ATVSLĐ năm 2026</h2>
+  <div class="card">
+    <dl class="kv">
+      <dt>Ai phải nộp</dt><dd>Mọi người sử dụng lao động có thuê lao động theo hợp đồng lao động: doanh nghiệp, chi nhánh, hợp tác xã, hộ kinh doanh có thuê lao động, cơ quan, tổ chức. Công ty chỉ có nhân viên văn phòng <b>vẫn phải nộp</b>; chỉ tiêu nào không phát sinh thì ghi 0.</dd>
+      <dt>Mẫu</dt><dd>Phụ lục II ban hành kèm <a href="https://moit.gov.vn/van-ban-phap-luat/van-ban-phap-quy/-thong-tu-quy-dinh-mot-so-noi-dung-to-chuc-thuc-hien-cong-ta.html" target="_blank" rel="noopener">Thông tư 07/2016/TT-BLĐTBXH</a> (khoản 2 Điều 10). Mẫu in sẵn còn ghi "Kính gửi: Sở Lao động – Thương binh và Xã hội": <b>sửa thành Sở Nội vụ</b>.</dd>
+      <dt>Gửi tới</dt><dd><b>Sở Nội vụ</b> và <b>Sở Y tế</b> tỉnh, thành nơi đặt trụ sở chính. Hà Nội nộp trực tuyến trên hces.vn; TP.HCM nộp trên phần mềm của Sở Nội vụ; tỉnh khác theo công văn của Sở Nội vụ (xem mục 4).</dd>
+      <dt>Kỳ số liệu</dt><dd>Từ 01/01/2026 đến 31/12/2026 (số lao động lấy tại thời điểm báo cáo).</dd>
+      <dt>Hạn nộp</dt><dd>Trước ngày <b>10/01/2027</b>. Riêng: <b>Hà Nội trước 05/12/2026</b> (đã qua, nộp bổ sung ngay); <b>Đồng Nai trước 25/12/2026</b>; Huế, Lạng Sơn trước 10/01/2027.</dd>
+      <dt>Hình thức</dt><dd>Trực tiếp, bưu điện, fax, thư điện tử, hoặc hệ thống/biểu mẫu trực tuyến do Sở Nội vụ chỉ định.</dd>
+      <dt>Chậm, không nộp</dt><dd>Phạt 1–3 triệu đồng (cá nhân), tổ chức gấp đôi 2–6 triệu đồng theo Điều 31 <a href="https://luatvietnam.vn/lao-dong/nghi-dinh-283-2026-nd-cp-xu-phat-vi-pham-hanh-chinh-lao-dong-bao-hiem-xa-hoi-440485-d1.html" target="_blank" rel="noopener">Nghị định 283/2026/NĐ-CP</a> (hiệu lực 10/9/2026).</dd>
+    </dl>
+  </div>
+  <div class="cols">
+    <div class="box n"><h4>Chuẩn bị trước khi nộp</h4><ul><li>Danh sách lao động đến 31/12/2026 (nữ, chưa thành niên, cao tuổi, khuyết tật, nghề nặng nhọc độc hại).</li><li>Sổ thống kê tai nạn lao động, bệnh nghề nghiệp trong năm.</li><li>Kết quả khám sức khỏe định kỳ, phân loại sức khỏe.</li><li>Hồ sơ huấn luyện ATVSLĐ (nhóm 1–6), thẻ an toàn.</li><li>Danh sách máy, thiết bị có yêu cầu nghiêm ngặt, kết quả kiểm định.</li><li>Báo cáo quan trắc môi trường lao động, chứng từ chi phí ATVSLĐ năm 2026.</li></ul></div>
+    <div class="box p"><h4>Ba báo cáo nộp cùng đợt</h4><ul><li><b>Báo cáo công tác ATVSLĐ</b> – Phụ lục II TT 07/2016 → Sở Nội vụ, Sở Y tế (trang này).</li><li><b>Báo cáo tai nạn lao động</b> – Phụ lục XII NĐ 39/2016 → Sở Nội vụ.</li><li><b>Báo cáo y tế lao động</b> – Phụ lục 8 TT 19/2016 → Trạm y tế xã, phường.</li><li>Số liệu lao động, tai nạn, sức khỏe của 3 báo cáo phải khớp nhau.</li></ul></div>
+  </div>
+</section>
+
+<section class="blk" id="ha-noi">
+  <h2><span class="n">2</span>Hà Nội: nộp trên hces.vn – 6 bước</h2>
+  <p class="lead">Công văn 8933/SNV-VLATLĐ ngày 18/11/2026 của Sở Nội vụ Hà Nội: báo cáo ATVSLĐ năm 2026 gửi Sở Nội vụ <b>trước 05/12/2026</b>. Hạn đã qua nhưng kênh vẫn mở kỳ "Năm 2026": doanh nghiệp chưa nộp thì nộp bổ sung ngay để giảm rủi ro bị phạt. Nộp tại <a href="https://hces.vn/" target="_blank" rel="noopener">hces.vn</a> – không cần mật khẩu, đăng nhập bằng mã số thuế và mã xác minh gửi qua email.</p>
+  <figure class="shot" style="margin:0 0 14px;max-width:720px"><img src="hinh/hn-congvieclam-kenh-hces.png" alt="Cổng thông tin việc làm Hà Nội thông báo kênh hces.vn" style="width:100%" loading="lazy"><figcaption class="cap"><b>Ảnh chụp thật.</b> Cổng thông tin việc làm Hà Nội thông báo mở kênh chuyên trách hces.vn để nộp các báo cáo lao động.</figcaption></figure>
+  <div class="shots">
+    <figure class="shot"><div class="im"><img src="hinh/hn-hces-buoc1-mst.png" alt="Bước 1 hces.vn nhập mã số thuế" loading="lazy"></div><figcaption class="cap"><b>Bước 1. Đăng nhập.</b> Vào hces.vn → nhập <b>mã số thuế</b> (chi nhánh nhập dạng 0101234567-001) → <b>Tiếp tục</b> → nhập email, lấy mã xác minh trong hộp thư → điền thông tin đơn vị, chọn loại <b>"DN/Tổ chức/HTX"</b>.</figcaption></figure>
+    <figure class="shot"><div class="im crop" style="aspect-ratio:673/345"><img src="hinh/atvsld-hn-b2.png" style="width:170.88%" alt="Bước 2 chọn báo cáo công tác an toàn vệ sinh lao động" loading="lazy"></div><figcaption class="cap"><b>Bước 2. Chọn báo cáo.</b> Ở nhóm <b>"An toàn lao động"</b>, thẻ <b>"Báo cáo công tác an toàn, vệ sinh lao động"</b> (Phụ lục II, TT 07/2016), kỳ đang mở <b>Năm 2026</b> → bấm <b>"Khai báo →"</b>.</figcaption></figure>
+    <figure class="shot"><div class="im crop" style="aspect-ratio:1150/480"><img src="hinh/atvsld-hn-b3.png" style="width:100.00%" alt="Bước 3 kê khai thông tin chung" loading="lazy"></div><figcaption class="cap"><b>Bước 3. Thông tin chung.</b> Tên doanh nghiệp, ngành nghề sản xuất kinh doanh, loại hình, xã/phường, địa chỉ chi tiết, điện thoại (ô có dấu *). Mã số thuế tự hiện. "Cơ quan cấp trên trực tiếp quản lý": không có thì để trống.</figcaption></figure>
+    <figure class="shot"><div class="im crop" style="aspect-ratio:1150/637"><img src="hinh/atvsld-hn-b4.png" style="width:100.00%" alt="Bước 4 kê khai số liệu lao động" loading="lazy"></div><figcaption class="cap"><b>Bước 4. Kê khai số liệu.</b> Lần lượt các mục: 1. Lao động, 2. Tai nạn lao động, 3. Bệnh nghề nghiệp… đến hết. <b>Điền tất cả các ô; ô không phát sinh ghi 0</b>, không bỏ trống. Cách lấy số liệu từng mục xem mục 5.</figcaption></figure>
+    <figure class="shot"><div class="im crop" style="aspect-ratio:783/555"><img src="hinh/atvsld-hn-b5.png" style="width:146.87%" alt="Bước 5 tải báo cáo, ký và tải lên" loading="lazy"></div><figcaption class="cap"><b>Bước 5. Tải – ký – tải lên.</b> Bấm <b>"Tải báo cáo"</b> (PDF A4 đúng mẫu Phụ lục II) → in, ký, đóng dấu rồi scan, hoặc ký số file PDF → kéo thả vào ô <b>"Tài liệu đính kèm"</b> (ảnh hoặc PDF, tối đa 20MB) → <b>"Xác nhận nộp báo cáo"</b>.</figcaption></figure>
+    <figure class="shot"><div class="im crop" style="aspect-ratio:698/727"><img src="hinh/atvsld-hn-b6.png" style="width:164.76%" alt="Bước 6 nộp báo cáo thành công" loading="lazy"></div><figcaption class="cap"><b>Bước 6. Hoàn tất.</b> Màn hình <b>"Nộp báo cáo thành công"</b> hiện mã hồ sơ, lần nộp, thời gian nộp. Chụp lại làm bằng chứng. Cần sửa: bấm <b>"Cập nhật báo cáo đã nộp"</b>; lần nộp mới nhất là bản có hiệu lực.</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div class="box p"><h4>Nơi nhận, hỗ trợ Hà Nội</h4><ul><li>Sở Nội vụ Hà Nội, 18B Lê Thánh Tông, phường Cửa Nam (Phòng Việc làm – An toàn lao động).</li><li>Lỗi tài khoản hces.vn: liên hệ Trung tâm Dịch vụ việc làm Hà Nội.</li><li>Doanh nghiệp trong khu công nghiệp, khu công nghệ cao: theo hướng dẫn thêm của Ban Quản lý.</li></ul></div>
+    <div class="box e"><h4>Lỗi hay gặp trên hces.vn</h4><ul><li>Không nhận được mã xác minh: kiểm tra thư rác, email đúng email doanh nghiệp.</li><li>Bỏ trống ô không có số liệu → hệ thống không cho đi tiếp. Ghi 0.</li><li>Tải lên bản chưa ký, đóng dấu → bị coi là chưa hợp lệ.</li><li>Chi nhánh nhập mã số thuế công ty mẹ thay vì mã chi nhánh.</li></ul></div>
+  </div>
+</section>
+
+<section class="blk" id="hcm">
+  <h2><span class="n">3</span>TP. Hồ Chí Minh: nộp trên phần mềm của Sở Nội vụ</h2>
+  <p class="lead">TP.HCM nhận báo cáo tai nạn lao động và <b>báo cáo công tác ATVSLĐ</b> qua "Phần mềm quản lý khai báo an toàn vệ sinh lao động" tại <a href="https://atld-sldtbxh.tphcm.gov.vn/" target="_blank" rel="noopener">atld-sldtbxh.tphcm.gov.vn</a>. Hỗ trợ kỹ thuật: <a href="tel:02835352524">028.3535.2524</a> – <a href="tel:02835352523">028.3535.2523</a>. Áp dụng cho cả doanh nghiệp khu vực Bình Dương, Bà Rịa – Vũng Tàu cũ (mã số thuế đầu 37, 35) nay thuộc TP.HCM.</p>
+  <div class="note r"><b>Việc phải làm ngay trước 22/12/2026:</b> hệ thống đang yêu cầu mọi doanh nghiệp <b>đã có tài khoản</b> bấm "Xác minh &amp; Cập nhật" để xác minh và cài lại mật khẩu. Chưa có tài khoản thì đăng ký mới. Kỳ nhận báo cáo năm 2026 sẽ mở theo công văn của Sở Nội vụ (kỳ trước Sở cho nộp qua phần mềm theo CV 5092/SNV-VLATLĐ năm 2025); hạn theo quy định là trước 10/01/2027.</div>
+  <div class="shots">
+    <figure class="shot"><div class="im"><img src="hinh/atvsld-hcm-trang-chu.png" alt="Trang chủ phần mềm ATVSLĐ TP.HCM" loading="lazy"></div><figcaption class="cap"><b>Bước 1. Vào phần mềm.</b> Mở atld-sldtbxh.tphcm.gov.vn. Góc phải có <b>"Đăng ký"</b> (chưa có tài khoản) và <b>"Đăng nhập"</b>. Dòng "Thời gian tiếp nhận báo cáo" cho biết kỳ đang mở.</figcaption></figure>
+    <figure class="shot"><div class="im"><img src="hinh/atvsld-hcm-dang-ky-1.png" alt="Đăng ký tài khoản doanh nghiệp bước thông tin doanh nghiệp" loading="lazy"></div><figcaption class="cap"><b>Bước 2. Đăng ký (doanh nghiệp mới).</b> Bấm "Đăng ký" → <b>"Tạo tài khoản doanh nghiệp"</b>: tên doanh nghiệp, mã số thuế, loại hình kinh doanh (ví dụ Công ty TNHH), ngành nghề kinh doanh chính (chọn theo mã ngành, ví dụ 4322), ngày cấp GPKD.</figcaption></figure>
+    <figure class="shot"><div class="im"><img src="hinh/atvsld-hcm-dang-ky-2.png" alt="Đăng ký tài khoản: địa chỉ và người đứng đầu" loading="lazy"></div><figcaption class="cap"><b>Bước 3. Địa chỉ, liên hệ.</b> Chọn <b>Phường/Xã theo đơn vị hành chính mới</b> (ví dụ Phường Rạch Dừa), địa chỉ chi tiết, email, điện thoại, người đứng đầu doanh nghiệp, số điện thoại liên hệ → bấm <b>"Lưu"</b> để sang bước xác nhận.</figcaption></figure>
+    <figure class="shot" style="margin:0"><div class="scr"><div class="bar"><i></i><i></i><i></i><span>atld-sldtbxh.tphcm.gov.vn</span></div><div class="hdr">Tạo tài khoản doanh nghiệp · 2. Xác nhận đăng ký</div><div class="in"><div class="fk hit">Mã số thuế (tên đăng nhập): 3502177415</div><div class="fk">Tên DN: CÔNG TY TNHH CƠ ĐIỆN LẠNH KỸ THUẬT VIỆT</div><div class="fk">Ngành nghề: [4322] Lắp đặt hệ thống cấp, thoát nước…</div><div class="fk">Địa chỉ: 458C Nguyễn Hữu Cảnh, TP.HCM</div><span class="fb">Lưu</span></div><span class="tag">4</span></div><figcaption class="cap"><b>Bước 4. Xác nhận đăng ký.</b> <i>(Hình minh họa)</i> Kiểm tra lại: <b>mã số thuế chính là tên đăng nhập</b>, tên, ngành nghề, địa chỉ, người liên hệ. Đúng thì bấm "Lưu" để hoàn tất đăng ký.</figcaption></figure>
+    <figure class="shot"><div class="im"><img src="hinh/atvsld-hcm-xac-minh.png" alt="Thông báo xác minh và cập nhật tài khoản" loading="lazy"></div><figcaption class="cap"><b>Bước 5. Tài khoản cũ: xác minh.</b> Khi bấm "Đăng nhập", hệ thống hiện thông báo <b>"Bảo mật tài khoản &amp; Cập nhật thông tin"</b> → bấm <b>"Xác minh &amp; Cập nhật"</b>, làm theo hướng dẫn để đặt lại mật khẩu, hạn trước 22/12/2026.</figcaption></figure>
+    <figure class="shot"><div class="im"><img src="hinh/atvsld-hcm-dang-nhap.png" alt="Màn hình đăng nhập phần mềm ATVSLĐ TP.HCM" loading="lazy"></div><figcaption class="cap"><b>Bước 6. Đăng nhập.</b> Tài khoản = mã số thuế, nhập mật khẩu → "Đăng nhập". Quên mật khẩu: bấm "Quên mật khẩu?" hoặc gọi hotline 028.3535.2524.</figcaption></figure>
+    <figure class="shot" style="margin:0"><div class="scr"><div class="bar"><i></i><i></i><i></i><span>atld-sldtbxh.tphcm.gov.vn</span></div><div class="hdr">Báo cáo công tác an toàn, vệ sinh lao động · Năm 2026</div><div class="in"><div class="fk">1. Lao động: tổng số 25 · nữ 9 · người làm ATVSLĐ 1</div><div class="fk">2. Tai nạn lao động: 0 · 3. Bệnh nghề nghiệp: 0</div><div class="fk">4. Phân loại sức khỏe · 5. Huấn luyện…</div><span class="fb hit">+ Tạo báo cáo</span></div><span class="tag">7</span></div><figcaption class="cap"><b>Bước 7. Khai báo cáo ATVSLĐ.</b> <i>(Hình minh họa)</i> Khi Sở mở kỳ năm 2026: chọn mục báo cáo công tác ATVSLĐ → tạo báo cáo → nhập đủ 12 nhóm chỉ tiêu Phụ lục II, ô không có ghi 0.</figcaption></figure>
+    <figure class="shot" style="margin:0"><div class="scr"><div class="bar"><i></i><i></i><i></i><span>atld-sldtbxh.tphcm.gov.vn</span></div><div class="hdr">Kiểm tra và gửi báo cáo</div><div class="in"><div class="fk">Trạng thái: Đã lưu nháp</div><span class="fb w">Lưu</span> <span class="fb w">In / Tải về</span><br><span class="fb g hit">Gửi báo cáo</span><div style="color:#1F7A4D;margin-top:6px;font-weight:600">Trạng thái: Đã gửi Sở Nội vụ</div></div><span class="tag">8</span></div><figcaption class="cap"><b>Bước 8. Lưu và gửi.</b> <i>(Hình minh họa)</i> Bấm "Lưu" → kiểm tra → <b>"Gửi báo cáo"</b> lên Sở. Báo cáo chỉ được tính khi trạng thái là đã gửi. Tải bản báo cáo, chụp màn hình lưu hồ sơ.</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div class="box p"><h4>Cách 2: nộp giấy (không dùng phần mềm)</h4><ul><li>Gửi trực tiếp hoặc bưu điện về <b>Sở Nội vụ TP.HCM</b>: 159 Pasteur, phường Xuân Hòa (hoặc cơ sở đường Lê Lợi, phường Bình Dương; số 01 Phạm Văn Đồng, phường Bà Rịa).</li><li>Gửi 01 bản cho <b>Sở Y tế TP.HCM</b>.</li><li>Ghi địa chỉ trụ sở theo phường, xã mới (đơn vị hành chính 2 cấp).</li></ul></div>
+    <div class="box n"><h4>Lưu ý TP.HCM</h4><ul><li>Doanh nghiệp trong khu chế xuất, khu công nghiệp: theo dõi thêm thông báo của Ban Quản lý.</li><li>Ngành nghề trên phần mềm chọn theo mã ngành kinh tế (mã 4 số), lấy ngành chính trên giấy đăng ký doanh nghiệp.</li><li>Số liệu phải khớp báo cáo tai nạn lao động nộp trên cùng phần mềm.</li></ul></div>
+  </div>
+</section>
+
+<section class="blk" id="tinh">
+  <h2><span class="n">4</span>Cách nộp và nơi nhận của 34 tỉnh, thành</h2>
+  <p class="lead">Chọn tỉnh, thành để xem công văn, hạn, cách nộp và địa chỉ, email Sở Nội vụ. Tỉnh chưa có công văn riêng thì áp dụng quy định chung: gửi Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế trước 10/01/2027. "Chưa thấy công văn riêng" không có nghĩa là tỉnh đó không yêu cầu báo cáo.</p>
+  <div class="card">
+    <label class="fld" for="tsel">Tỉnh, thành nơi đặt trụ sở</label>
+    <select id="tsel" class="ip"><option value="">— Chọn tỉnh, thành —</option></select>
+    <div id="tout" style="margin-top:12px"></div>
+  </div>
+  <div class="cols" style="margin-top:14px">
+    <div class="box p"><h4>Cách nộp chung (tỉnh chưa có kênh riêng)</h4><ul><li>Lập Phụ lục II, sửa "Kính gửi" thành Sở Nội vụ và Sở Y tế tỉnh.</li><li>Giám đốc ký, đóng dấu; scan PDF.</li><li>Gửi email Sở Nội vụ (tiêu đề: "Báo cáo công tác ATVSLĐ năm 2026 – Tên DN – MST") hoặc bưu điện, nộp trực tiếp.</li><li>Gửi 01 bản đến Sở Y tế tỉnh.</li><li>Lưu email đã gửi, phiếu gửi bưu điện, giấy biên nhận.</li></ul></div>
+    <div class="box n"><h4>Trước khi gửi, gọi hỏi Sở Nội vụ</h4><ul><li>Tỉnh có mở biểu mẫu trực tuyến cho đợt cuối năm không.</li><li>Hạn riêng (có tỉnh yêu cầu sớm hơn 10/01).</li><li>Doanh nghiệp trong khu công nghiệp, khu kinh tế có gửi thêm Ban Quản lý không.</li></ul></div>
+  </div>
+  <details class="rp" style="margin-top:14px"><summary><span class="ico">34</span><span><h3>Bảng đầy đủ 34 tỉnh, thành</h3><span class="meta">Bấm để mở</span></span><span></span></summary><div class="body"><div class="tw"><table><thead><tr><th>#</th><th>Tỉnh, thành</th><th>Công văn · hạn</th><th>Cách nộp</th><th>Sở Nội vụ</th></tr></thead><tbody id="tbody"></tbody></table></div></div></details>
+</section>
+
+<section class="blk" id="cach-dien">
+  <h2><span class="n">5</span>Cách điền 12 nhóm chỉ tiêu Phụ lục II</h2>
+  <p class="lead">Phần đầu ghi tên doanh nghiệp, ngành nghề, loại hình, cơ quan cấp trên (nếu có), địa chỉ, điện thoại. Sau đó điền 12 nhóm chỉ tiêu. Ví dụ ở cột cuối là công ty văn phòng 25 lao động, không có tai nạn.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Nhóm chỉ tiêu</th><th>Lấy số liệu từ đâu, cách ghi</th><th>Ví dụ văn phòng 25 người</th></tr></thead>
+    <tbody>
+    <tr><td><b>1. Lao động</b></td><td>Tổng số lao động; trong đó người làm công tác ATVSLĐ, người làm y tế, lao động nữ, nghề nặng nhọc độc hại (loại IV–VI), chưa thành niên, dưới 15 tuổi, khuyết tật, cao tuổi. Lấy từ danh sách lao động, sổ quản lý lao động.</td><td>25; ATVSLĐ 1 (kiêm nhiệm); y tế 0; nữ 9; còn lại 0</td></tr>
+    <tr><td><b>2. Tai nạn lao động</b></td><td>Số vụ, số vụ có người chết, số người bị nạn, số người chết, chi phí tai nạn, số ngày nghỉ. Khớp báo cáo Phụ lục XII NĐ 39/2016.</td><td>0 tất cả</td></tr>
+    <tr><td><b>3. Bệnh nghề nghiệp</b></td><td>Số người mắc mới, cộng dồn, nghỉ chế độ, chi phí. Lấy từ hồ sơ sức khỏe, kết quả khám bệnh nghề nghiệp.</td><td>0</td></tr>
+    <tr><td><b>4. Phân loại sức khỏe</b></td><td>Số người loại I, II, III, IV, V theo kết quả khám sức khỏe định kỳ năm 2026.</td><td>Loại I: 10, II: 13, III: 2</td></tr>
+    <tr><td><b>5. Huấn luyện ATVSLĐ</b></td><td>Số người được huấn luyện theo nhóm 1 đến 6, người được cấp thẻ an toàn (nhóm 3), tổng chi phí huấn luyện. Lấy từ hồ sơ huấn luyện.</td><td>Nhóm 1: 1, nhóm 4: 24; chi phí theo hóa đơn</td></tr>
+    <tr><td><b>6. Máy, thiết bị yêu cầu nghiêm ngặt</b></td><td>Tổng số máy, thiết bị; đã kiểm định, chưa kiểm định; đã khai báo, chưa khai báo (thang máy, nồi hơi, bình áp lực, xe nâng…).</td><td>0 (thang máy tòa nhà do chủ tòa nhà quản lý)</td></tr>
+    <tr><td><b>7. Thời giờ làm việc, nghỉ ngơi</b></td><td>Tổng số người làm thêm giờ trong năm, tổng số giờ làm thêm, số giờ làm thêm cao nhất trong tháng. Lấy từ bảng chấm công.</td><td>Theo bảng chấm công thực tế</td></tr>
+    <tr><td><b>8. Bồi dưỡng bằng hiện vật</b></td><td>Số người được bồi dưỡng chống độc hại, tổng chi phí. Chỉ có khi làm nghề độc hại.</td><td>0</td></tr>
+    <tr><td><b>9. Quan trắc môi trường lao động</b></td><td>Số mẫu quan trắc, số mẫu không đạt theo từng yếu tố (nhiệt độ, bụi, ồn, rung, hơi khí độc…). Lấy từ báo cáo quan trắc năm 2026.</td><td>Theo báo cáo quan trắc; chưa quan trắc ghi 0</td></tr>
+    <tr><td><b>10. Chi phí thực hiện kế hoạch ATVSLĐ</b></td><td>Các khoản (triệu đồng): biện pháp kỹ thuật an toàn, kỹ thuật vệ sinh, trang cấp phương tiện bảo vệ cá nhân, chăm sóc sức khỏe, huấn luyện, đánh giá nguy cơ rủi ro, chi khác. Lấy từ sổ kế toán.</td><td>Khám sức khỏe 15; huấn luyện 6; bảo hộ 2</td></tr>
+    <tr><td><b>11. Tổ chức dịch vụ đã thuê</b></td><td>Tên tổ chức dịch vụ ATVSLĐ, dịch vụ y tế đã ký hợp đồng (nếu có).</td><td>Tên đơn vị khám sức khỏe, đơn vị huấn luyện</td></tr>
+    <tr><td><b>12. Đánh giá nguy cơ rủi ro</b></td><td>Thời điểm tổ chức đánh giá định kỳ nguy cơ rủi ro về ATVSLĐ: có hoặc không, hiệu quả cải thiện.</td><td>Không / ghi tháng đã đánh giá</td></tr>
+    </tbody></table></div>
+  <div class="note">Cuối báo cáo: <b>người đại diện theo pháp luật ký, ghi rõ họ tên, đóng dấu</b>; ghi ngày tháng báo cáo. Nơi nhận: Sở Nội vụ, Sở Y tế, lưu hồ sơ.</div>
+</section>
+
+<section class="blk" id="loi">
+  <h2><span class="n">6</span>Lỗi hay gặp và xử phạt</h2>
+  <div class="cols">
+    <div class="box e"><h4>Lỗi hay gặp</h4><ul><li>Nghĩ công ty văn phòng không phải nộp.</li><li>Dùng mẫu cũ "Kính gửi Sở Lao động – Thương binh và Xã hội".</li><li>Chỉ gửi Sở Nội vụ, quên Sở Y tế (khi nộp giấy, email).</li><li>Bỏ qua công văn địa phương có hạn sớm (Hà Nội 05/12, Đồng Nai 25/12).</li><li>Số lao động, tai nạn lệch với báo cáo tai nạn lao động, báo cáo y tế lao động, báo cáo sử dụng lao động.</li><li>Ghi địa chỉ theo quận, huyện cũ thay vì phường, xã mới.</li><li>Không lưu bằng chứng đã nộp.</li></ul></div>
+    <div class="box n"><h4>Xử phạt (Nghị định 283/2026/NĐ-CP)</h4><ul><li>Không báo cáo hoặc báo cáo không đúng hạn về công tác ATVSLĐ: <b>1–3 triệu đồng</b> (cá nhân); tổ chức <b>2–6 triệu đồng</b>.</li><li>Không thống kê, không báo cáo hoặc báo cáo sai, chậm về tai nạn lao động, bệnh nghề nghiệp, sự cố nghiêm trọng: 5–10 triệu đồng (cá nhân).</li><li>Nộp muộn vẫn tốt hơn không nộp: nộp bổ sung ngay khi phát hiện.</li></ul></div>
+  </div>
+</section>
+
+<section class="blk" id="lien-he">
+  <div class="card" style="background:var(--navy);color:#fff;border:0">
+    <h2 style="color:#fff;margin-top:0">Cần hỗ trợ lập, nộp báo cáo ATVSLĐ?</h2>
+    <p style="color:#D5DCEA">Nhóm BHXH SOS hỗ trợ biểu mẫu, quy trình, báo cáo HR, nội quy lao động, thang bảng lương, giải trình BHXH truy thu, lệch lao động.</p>
+    <div class="acts"><a class="btn pri" href="https://zalo.me/g/vrytgzvrfmytgoshboa9" target="_blank" rel="noopener">Nhóm Zalo hỗ trợ (100.000đ/tháng)</a><a class="btn" href="https://zalo.me/0915268096" target="_blank" rel="noopener">Zalo / ĐT 0915.268.096</a><a class="btn" href="https://www.facebook.com/profile.php?id=61591517202323" target="_blank" rel="noopener">Facebook</a></div>
+  </div>
+</section>
+<p class="foot">Cập nhật 09/12/2026 · <a href="bao-cao-cuoi-nam.html">Báo cáo cuối năm</a> · <a href="index.html#home">Về trang chính</a></p>
+</main>
+<script>
+const T=[{"n":"Hà Nội","cv":"Công văn 8933/SNV-VLATLĐ ngày 18/11/2026","han":"Trước 05/12/2026 (đã qua, nộp bổ sung ngay)","cach":"Nộp trực tuyến trên hces.vn (kênh chuyên trách của Cổng thông tin việc làm Hà Nội). Xem 6 bước ở mục 2.","dc":"18B Lê Thánh Tông, phường Cửa Nam, thành phố Hà Nội","em":"vanthu_sonv@hanoi.gov.vn","lk":"https://hces.vn/","hot":1},{"n":"Lạng Sơn","cv":"Công văn 4093/SNV-LĐVL (Sở Nội vụ)","han":"Trước 10/01/2027","cach":"Gửi Sở Nội vụ và Sở Y tế theo Công văn 4093/SNV-LĐVL (báo cáo định kỳ lao động, tiền lương, ATVSLĐ, TNLĐ).","dc":"Số 4 đường Quang Trung, phường Chi Lăng, tỉnh Lạng Sơn","em":"sonoivu@langson.gov.vn","lk":"","hot":1},{"n":"TP Huế","cv":"Công văn 7026/SNV-LĐVL (Sở Nội vụ)","han":"Trước 10/01/2027","cach":"Gửi Sở Nội vụ và Sở Y tế theo hướng dẫn tại Công văn 7026/SNV-LĐVL (bản giấy, bưu điện hoặc email).","dc":"18 Nguyễn Sinh Sắc, phường Vỹ Dạ, thành phố Huế","em":"snv@hue.gov.vn","lk":"","hot":1},{"n":"TP Hồ Chí Minh","cv":"Phần mềm ATVSLĐ của Sở Nội vụ (CV 5092/SNV-VLATLĐ năm 2025; chờ công văn kỳ 2026)","han":"Trước 10/01/2027 (theo Thông tư 07/2016, chờ công văn của Sở)","cach":"Nộp trên phần mềm atld-sldtbxh.tphcm.gov.vn hoặc gửi trực tiếp, bưu điện về Sở Nội vụ. Tài khoản cũ phải xác minh, đặt lại mật khẩu trước 22/12/2026. Xem mục 3.","dc":"Trụ sở 1: 159 Pasteur, phường Xuân Hòa, TP Hồ Chí Minh. Trụ sở 2: Đường Lê Lợi, phường Bình Dương, TP Hồ Chí Minh. Trụ sở 3: Số 01 đường Phạm Văn Đồng, phường Bà Rịa, TP Hồ Chí Minh.","em":"snv@tphcm.gov.vn","lk":"https://atld-sldtbxh.tphcm.gov.vn/","hot":1},{"n":"Đồng Nai","cv":"Công văn 9881/SNV-LĐ (Sở Nội vụ)","han":"Trước 25/12/2026","cach":"Khai qua biểu mẫu trực tuyến của Sở Nội vụ theo Công văn 9881/SNV-LĐ (gộp 3 báo cáo: sử dụng lao động, ATVSLĐ, tai nạn lao động).","dc":"Số 108, đường Hà Huy Giáp, phường Trấn Biên Thành phố Đồng Nai","em":"sonoivu@dongnai.gov.vn","lk":"https://docs.google.com/forms/d/e/1FAIpQLSdLUtOIVpDFGHUOZSjXy19XA4Yz9Y5TtfbVGWzQMjxtKLlnpw/viewform","hot":1},{"n":"An Giang","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Số 09 Mạc Đĩnh Chi, phường Rạch Giá, tỉnh An Giang","em":"snvtagiang.snv@angiang.gov.vn","lk":"","hot":0},{"n":"Bắc Ninh","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Tầng 2-3-4-5 Nhà A, Khu liên cơ quan tỉnh Bắc Ninh, Quảng trường 3/2, phường Bắc Giang, tỉnh Bắc Ninh","em":"snv@bacninh.gov.vn","lk":"","hot":0},{"n":"Cao Bằng","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Tầng 7, 8, 9, tòa B, Trụ sở làm việc các sở, ban, ngành tỉnh Cao Bằng, khu đô thị mới, phường Thục Phán, tỉnh Cao Bằng","em":"sonoivu@caobang.gov.vn","lk":"","hot":0},{"n":"Cà Mau","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Số 91-93 đường Lý Thường Kiệt, phường Tân Thành, tỉnh Cà Mau","em":"snv.bbt@camau.gov.vn","lk":"","hot":0},{"n":"Cần Thơ","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"51 Lý Tự Trọng, phường Ninh Kiều, thành phố Cần Thơ","em":"sonv@cantho.gov.vn","lk":"","hot":0},{"n":"Gia Lai","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"180 Tăng Bạt Hổ, phường Quy Nhơn, tỉnh Gia Lai","em":"snv@gialai.gov.vn","lk":"","hot":0},{"n":"Hà Tĩnh","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Số 187, đường Nguyễn Huy Tự, phường Thành Sen, tỉnh Hà Tĩnh","em":"sonoivu@hatinh.gov.vn","lk":"","hot":0},{"n":"Hưng Yên","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Trụ sở chính: Số 6 đường Chùa Chuông, phường Phố Hiến, tỉnh Hưng Yên. Cơ sở 2: Số 8 đường Lê Lợi, phường Thái Bình, tỉnh Hưng Yên. Cơ sở 3: Số 19 đường Lê Lợi, phường Thái Bình, tỉnh Hưng Yên.","em":"sonv@hungyen.gov.vn","lk":"","hot":0},{"n":"Hải Phòng","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Trụ sở 1: Tòa J - 5 Trung tâm Chính trị - Hành chính, Khu đô thị Bắc sông Cấm, phường Thủy Nguyên, thành phố Hải Phòng. Trụ sở 2: Tòa I - 6 Trung tâm Chính trị - Hành chính, Khu đô thị Bắc sông Cấm, phường Thủy Nguyên, thành phố Hải Phòng.","em":"sonoivu@haiphong.gov.vn","lk":"","hot":0},{"n":"Khánh Hòa","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"05 Pasteur, Nha Trang, Khánh Hòa","em":"snv@khanhhoa.gov.vn","lk":"","hot":0},{"n":"Lai Châu","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Tầng 1, 2 nhà D khu Trung tâm Hành chính - Chính trị tỉnh Lai Châu, phường Tân Phong, tỉnh Lai Châu","em":"sonoivu@laichau.gov.vn","lk":"","hot":0},{"n":"Lào Cai","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Số 159 Đinh Tiên Hoàng, phường Yên Bái, tỉnh Lào Cai","em":"","lk":"","hot":0},{"n":"Lâm Đồng","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Số 36 Trần Phú, phường Xuân Hương - Đà Lạt, tỉnh Lâm Đồng (Tầng 7 TTHC)","em":"","lk":"","hot":0},{"n":"Nghệ An","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Số 30, đường Phan Đăng Lưu, phường Trường Vinh, tỉnh Nghệ An","em":"nv@nghean.gov.vn","lk":"","hot":0},{"n":"Ninh Bình","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Km số 2, đường Trần Hưng Đạo, phường Hoa Lư, tỉnh Ninh Bình","em":"snv@ninhbinh.gov.vn","lk":"","hot":0},{"n":"Phú Thọ","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Số 370, đường Nguyễn Tất Thành, phường Việt Trì, tỉnh Phú Thọ","em":"sonv@phutho.gov.vn","lk":"","hot":0},{"n":"Quảng Ngãi","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"55 Nguyễn Nghiêm, phường Cẩm Thành, tỉnh Quảng Ngãi","em":"snv@quangngai.gov.vn","lk":"","hot":0},{"n":"Quảng Ninh","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Tầng 3, Trụ sở Liên cơ quan số 2, phường Hạ Long, tỉnh Quảng Ninh","em":"snv@quangninh.gov.vn","lk":"","hot":0},{"n":"Quảng Trị","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Số 72 Ngô Quyền, phường Đồng Hới, tỉnh Quảng Trị","em":"snv@quangtri.gov.vn","lk":"","hot":0},{"n":"Sơn La","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Tầng 4, tòa nhà 9 tầng - Khu Trụ sở HĐND - UBND - UBMTTQVN tỉnh và một số sở, ban, ngành của tỉnh, phường Chiềng Cơi, tỉnh Sơn La","em":"snv@sonla.gov.vn","lk":"","hot":0},{"n":"Thanh Hóa","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"44 Đại lộ Lê Lợi, phường Hạc Thành, tỉnh Thanh Hóa","em":"snv@thanhhoa.gov.vn","lk":"","hot":0},{"n":"Thái Nguyên","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Số 17, đường Đội Cấn, phường Phan Đình Phùng, tỉnh Thái Nguyên","em":"sonoivu@thainguyen.gov.vn","lk":"","hot":0},{"n":"Tuyên Quang","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Đường Lý Thánh Tông, phường Minh Xuân, tỉnh Tuyên Quang","em":"noivu@tuyenquang.gov.vn","lk":"","hot":0},{"n":"Tây Ninh","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"19 Trần Hưng Đạo, phường Long An, tỉnh Tây Ninh","em":"snv@tayninh.gov.vn","lk":"","hot":0},{"n":"Vĩnh Long","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Số 42 Nguyễn Huệ, phường Long Châu, tỉnh Vĩnh Long","em":"snoivu@vinhlong.gov.vn","lk":"","hot":0},{"n":"Điện Biên","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Thôn Thanh Xuân, xã Thanh Nưa, tỉnh Điện Biên","em":"snv@dienbien.gov.vn","lk":"","hot":0},{"n":"Đà Nẵng","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Tầng 9, 10, 19 Trung tâm hành chính thành phố Đà Nẵng, 24 Trần Phú, phường Hải Châu, thành phố Đà Nẵng","em":"snv@danang.gov.vn","lk":"","hot":0},{"n":"Đắk Lắk","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Số 23, Trường Chinh, phường Buôn Ma Thuột, tỉnh Đắk Lắk","em":"sonoivu@noivu.daklak.gov.vn","lk":"","hot":0},{"n":"Đồng Tháp","cv":"Chưa thấy công văn riêng năm 2026","han":"Trước 10/01/2027 (Thông tư 07/2016)","cach":"Gửi báo cáo Phụ lục II đã ký, đóng dấu đến Sở Nội vụ và Sở Y tế tỉnh: trực tiếp, bưu điện hoặc email. Gọi Sở Nội vụ hỏi trước nếu tỉnh mở biểu mẫu trực tuyến.","dc":"Số 375-379 đường Hùng Vương, phường Đạo Thạnh, tỉnh Đồng Tháp","em":"snv@dongthap.gov.vn","lk":"","hot":0}];
+const e=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const lk=u=>u?`<a href="${e(u)}" target="_blank" rel="noopener">${e(u.replace(/^https?:\/\//,'').slice(0,46))}${u.length>54?'…':''}</a>`:'';
+const sel=document.getElementById('tsel'),out=document.getElementById('tout');
+T.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=t.n+(t.hot?' ★':'');sel.appendChild(o)});
+sel.onchange=()=>{const t=T[sel.value];if(!t){out.innerHTML='';return}
+out.innerHTML=`<dl class="kv" style="margin:0"><dt>Công văn</dt><dd>${e(t.cv)}</dd><dt>Hạn nộp</dt><dd><b>${e(t.han)}</b></dd><dt>Cách nộp</dt><dd>${e(t.cach)}${t.lk?'<br>Link nộp: '+lk(t.lk):''}</dd><dt>Sở Nội vụ</dt><dd>${e(t.dc)}${t.em?`<br>Email: <a href="mailto:${e(t.em)}">${e(t.em)}</a>`:''}</dd><dt>Gửi thêm</dt><dd>Sở Y tế ${e(t.n)} (01 bản)</dd></dl>`};
+document.getElementById('tbody').innerHTML=T.map((t,i)=>`<tr><td>${i+1}</td><td><b>${e(t.n)}</b></td><td>${e(t.cv)}<br><b>${e(t.han)}</b></td><td>${e(t.cach)}${t.lk?'<br>'+lk(t.lk):''}</td><td>${e(t.dc)}${t.em?'<br>'+e(t.em):''}</td></tr>`).join('');
+document.querySelectorAll('.im img').forEach(i=>i.onclick=()=>window.open(i.src,'_blank'));
+(function(){const d=Math.ceil((new Date('2027-01-08T23:59:59+07:00')-Date.now())/864e5);document.getElementById('cd').textContent=d>0?'còn '+d+' ngày':'đã đến hạn'})();
+</script>
+</body>
+</html>
