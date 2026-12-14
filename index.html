@@ -1429,6 +1429,41 @@ const _b3=VW.bcd;
 VW.bcd=c=>{let h=_b3(c);if(/^HCM-0/.test(c)){h=h.replace(/Tỉnh, thành không có trong danh sách:[^<]*/,'Địa chỉ, hạn và kênh nộp lấy theo công văn của Sở Nội vụ TP.HCM đính kèm ở trên.');h=h.split('Nơi nộp theo tỉnh').join('Nơi nộp tại TP.HCM')}return h};
 }
 
+/* Bổ sung mẫu BHTN và Phụ lục III Nghị định 352/2025 */
+{
+const U=n=>'tai-lieu/'+encodeURIComponent(n);
+MAUX.hcm2=[['Mẫu báo cáo tình hình tham gia bảo hiểm thất nghiệp năm (file Word .doc)','tai-lieu/tt-33-2026.doc']];
+MAUX.hcm3=[['Nghị định 352/2025/NĐ-CP (file Word) – Phụ lục III, Mẫu số 01 và Mẫu số 02, ở cuối văn bản',U('Nghị-định-352-2025-NĐ-CP.docx')]];
+MAUX.r07=[MAUX.hcm2[0]].concat(MAUX.r07||[]);
+const f2=(a,b,c)=>'<tr><td><b>'+a+'</b></td><td>'+b+'</td><td>'+c+'</td></tr>';
+const th='<div class="scroll"><table class="t stack"><thead><tr><th style="width:24%">Phần của mẫu</th><th>Điền gì</th><th style="width:26%">Lấy số liệu ở đâu</th></tr></thead><tbody>';
+const bhFill='<div class="box"><h2><span class="num">★</span>Hướng dẫn điền mẫu báo cáo tình hình tham gia bảo hiểm thất nghiệp</h2><p style="margin:6px 0 10px">Mẫu Word có 4 phần. Ô nào không có số liệu thì ghi 0.</p>'+th
++f2('Đầu mẫu','Tên doanh nghiệp, cơ quan, tổ chức; số văn bản, địa danh, ngày tháng. Tiêu đề ghi năm 2026. Kính gửi: Sở Nội vụ TP. Hồ Chí Minh (chú thích cuối mẫu còn ghi tên cũ là Sở Lao động – Thương binh và Xã hội thì dùng tên hiện hành). Đoạn dẫn nhập ghi tên đơn vị và năm báo cáo.','Giấy chứng nhận đăng ký doanh nghiệp')
++f2('I. Tổng số người giao kết hợp đồng lao động, hợp đồng làm việc','Mục 1, số người giao kết hợp đồng lao động, chia theo: mùa vụ hoặc một công việc nhất định từ đủ 03 tháng đến dưới 12 tháng; từ đủ 12 tháng đến 36 tháng; không xác định thời hạn. Mục 2, số người giao kết hợp đồng làm việc (dành cho đơn vị sự nghiệp), chia theo: từ đủ 12 tháng đến 36 tháng; không xác định thời hạn. Doanh nghiệp không có hợp đồng làm việc thì ghi 0 ở mục 2. Tổng ở đầu phần bằng mục 1 cộng mục 2.','Danh sách hợp đồng lao động đang có hiệu lực, sổ quản lý lao động')
++f2('II. Tổng số người tham gia bảo hiểm thất nghiệp','Chia giống phần I: mục 1 hợp đồng lao động (3 loại), mục 2 hợp đồng làm việc (2 loại). Chỉ tính người đang thuộc diện và đã được kê khai tham gia bảo hiểm thất nghiệp, nên không lớn hơn số tương ứng ở phần I.','Danh sách lao động tham gia BHXH, bảo hiểm thất nghiệp đã kê khai với cơ quan BHXH')
++f2('III. Số tiền đóng bảo hiểm thất nghiệp','Ghi một số tổng, đơn vị đồng: số tiền bảo hiểm thất nghiệp đã đóng trong năm báo cáo. Mẫu không tách riêng phần người sử dụng lao động và người lao động, nên ghi tổng số tiền thực nộp cho cơ quan BHXH.','Chứng từ nộp tiền, thông báo số tiền phải đóng của cơ quan BHXH, kế toán')
++f2('IV. Đánh giá tình hình đóng','Nêu ngắn gọn kết quả, tồn tại, nguyên nhân và kiến nghị. Không có thì ghi không có tồn tại, không có kiến nghị.','Tự đánh giá của phòng nhân sự, kế toán')
++f2('Cuối mẫu','Người đại diện ký, đóng dấu, ghi rõ họ tên. Báo cáo gửi trước ngày 15/01 của năm sau.','')
++'</tbody></table></div></div>';
+const dvFill='<div class="box"><h2><span class="num">★</span>Hướng dẫn điền Mẫu số 02 (doanh nghiệp, chi nhánh hoạt động dịch vụ việc làm)</h2><p style="margin:6px 0 10px">Các mẫu của Phụ lục III nằm ở cuối file Word Nghị định 352/2025 (nút tải ở khung Biểu mẫu). Chọn Mẫu số 02 nếu là doanh nghiệp hoặc chi nhánh; Mẫu số 01 dành cho tổ chức dịch vụ việc làm công.</p>'+th
++f2('Đầu mẫu','Tên doanh nghiệp hoặc chi nhánh; số báo cáo, địa danh, ngày tháng. Tiêu đề chọn Cả năm 2026 và xóa phần 6 tháng đầu năm. Kính gửi: Sở Nội vụ và tên tỉnh, thành nơi đặt trụ sở chính (chú thích 1). Dòng dẫn nhập ghi tên doanh nghiệp, chi nhánh (chú thích 2) và năm 2026. Loại hình (chú thích 3): đánh dấu X vào một ô doanh nghiệp nhà nước, ngoài nhà nước hoặc đầu tư nước ngoài.','Giấy chứng nhận đăng ký doanh nghiệp, giấy phép dịch vụ việc làm')
++f2('Hai cột số liệu','Thực hiện kỳ trước: số liệu của kỳ báo cáo liền trước, chưa có thì ghi 0. Thực hiện kỳ báo cáo: số liệu từ 15/12/2025 đến hết 14/12/2026. Đơn vị tính là lượt người.','Sổ theo dõi hoạt động dịch vụ việc làm')
++f2('1. Người lao động được tư vấn','Ba dòng: a) số người được tư vấn việc làm; b) số người được tư vấn chính sách lao động, việc làm; c) số người được tư vấn có trình độ từ trung cấp trở lên.','Phiếu, sổ tư vấn')
++f2('2. Người sử dụng lao động được tư vấn','Một dòng: số người sử dụng lao động đã được tư vấn.','Sổ tư vấn')
++f2('3. Người đăng ký tìm việc làm','a) số người đăng ký tìm việc có trình độ từ trung cấp trở lên; b) số người được giới thiệu việc làm, trong đó có trình độ từ trung cấp trở lên; c) số người được tuyển dụng do doanh nghiệp, chi nhánh giới thiệu, trong đó có trình độ từ trung cấp trở lên.','Phiếu đăng ký tìm việc, sổ giới thiệu việc làm')
++f2('4. Lao động theo đề nghị của người sử dụng lao động','a) số người có trình độ từ trung cấp trở lên; b) số lao động đã cung ứng, tuyển theo đề nghị, trong đó có trình độ từ trung cấp trở lên; c) số lao động cung ứng, tuyển được người sử dụng lao động tuyển dụng, trong đó số người có trình độ chuyên môn kỹ thuật (từ trung cấp trở lên) và số người được ký hợp đồng lao động không xác định thời hạn.','Hợp đồng cung ứng, danh sách lao động đã tuyển')
++f2('Cuối mẫu','Đại diện doanh nghiệp hoặc chi nhánh ký, đóng dấu, ghi rõ họ tên. Nơi nhận: Sở Nội vụ, lưu văn thư.','')
++'</tbody></table></div></div>';
+G['HCM-02'].mk='hcm2';
+G['HCM-02'].mau='Mẫu báo cáo tình hình tham gia bảo hiểm thất nghiệp năm (file Word kèm theo) theo khoản 7 Điều 32 Nghị định 374/2025/NĐ-CP';
+G['HCM-02'].dien=['Dùng file Word mẫu ở khung Biểu mẫu bên dưới: 4 phần gồm số người giao kết hợp đồng, số người tham gia bảo hiểm thất nghiệp, số tiền đóng và đánh giá. Chi tiết từng phần xem bảng hướng dẫn điền bên dưới.','Chốt kỳ số liệu năm 2026 (ví dụ 01/01/2026 – 31/12/2026) và ghi rõ trên báo cáo.','Số liệu phải khớp với dữ liệu đã kê khai trên hệ thống BHXH, không ghi số ước tính.','Báo cáo có người đại diện ký tên, đóng dấu đỏ; xuất PDF và giữ bản mềm Word để đính kèm Google Form.'];
+G['HCM-02'].ex=G['HCM-02'].ex+bhFill;
+BCX['HCM-02'].faq=[['Báo cáo này có mẫu số riêng không?','Công văn và khoản 7 Điều 32 Nghị định 374/2025/NĐ-CP không đánh số mẫu; đơn vị dùng file Word mẫu báo cáo tình hình tham gia bảo hiểm thất nghiệp ở khung Biểu mẫu. Mẫu số 34 là của Trung tâm Dịch vụ việc làm, doanh nghiệp không dùng.'],BCX['HCM-02'].faq[1]];
+G['HCM-03'].mk='hcm3';
+G['HCM-03'].ex=G['HCM-03'].ex+dvFill;
+if(G['LD-04'])G['LD-04'].luu=G['LD-04'].luu.map(x=>/không có mẫu riêng/.test(x)?'Doanh nghiệp dùng file Word mẫu báo cáo tình hình tham gia bảo hiểm thất nghiệp ở khung Biểu mẫu.':x);
+}
+
 })();
 
 /* mẫu báo cáo: chỉ dùng file chính thức, không dùng form tự soạn */
